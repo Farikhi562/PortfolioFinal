@@ -6,10 +6,13 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const VERIFY = process.argv.includes("--verify");
+const DRAFTS = process.argv.includes("--drafts");   // pratinjau makalah draft (noindex) — jangan di-commit hasilnya
 global.window = {}; require(path.join(ROOT, "content.js"));
 const C = window.CONTENT, P = C.person;
 const D = require("./pages-data.js");
 const { BASE, BUILD_DATE, UI } = D;
+const RESEARCH = (D.RESEARCH || []).filter(r => !r.draft || DRAFTS);
+const HAS_RESEARCH = RESEARCH.length > 0;
 
 /* ---------- util ---------- */
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -81,6 +84,7 @@ function layout(o) {
     "@type": "BreadcrumbList", "itemListElement": crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: BASE + c[1] }))
   }] : []) }];
   const nav = [[T.projects, url(lang, "/projects/")], [T.achievements, url(lang, "/achievements/")], [T.writing, url(lang, "/writing/")]]
+    .concat(HAS_RESEARCH ? [[T.research, url(lang, "/research/")]] : [])
     .map(n => '<a href="' + n[1] + '"' + (o.section && n[1] === o.section ? ' aria-current="page"' : "") + ">" + esc(n[0]) + "</a>").join("");
   const homeHref = lang === "id" ? "/id/" : "/";
   const crumbHtml = crumbs.length > 1 ? '<nav class="crumbs" aria-label="' + esc(T.breadcrumb) + '"><ol>' + crumbs.map((c, i) =>
@@ -236,6 +240,79 @@ function writingHub(lang) {
     crumbs: [[T.home, lang === "id" ? "/id/" : "/"], [T.writing, url(lang, pth)]] })); track(pth);
 }
 
+
+/* ---------- Riset / preprint ---------- */
+const authorName = a => a.given + " " + a.family;
+const apaAuthor = a => a.family + ", " + a.given.split(/\s+/).map(w => w[0] + ".").join(" ");
+const lastVer = r => r.versions[r.versions.length - 1];
+function citeAPA(r, lang) {
+  const names = r.authors.map(apaAuthor), au = names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + ", & " + names[names.length - 1];
+  const t = r[r.lang].title, y = r.date.slice(0, 4);
+  const where = r.doi ? "Zenodo. https://doi.org/" + r.doi : abs(lang, "/research/" + r.slug + "/");
+  return au + " (" + y + "). " + t + " [Preprint]. " + where;
+}
+function citeBib(r, lang) {
+  const key = r.authors[0].family.toLowerCase().replace(/[^a-z]/g, "") + r.date.slice(0, 4) + r.slug.split("-")[0];
+  const lines = ["@misc{" + key, "  author       = {" + r.authors.map(a => a.family + ", " + a.given).join(" and ") + "}",
+    "  title        = {" + r[r.lang].title + "}", "  year         = {" + r.date.slice(0, 4) + "}",
+    "  howpublished = {" + (r.doi ? "Zenodo" : "Personal website") + "}", "  note         = {Preprint, " + lastVer(r).v + "}"];
+  if (r.doi) lines.push("  doi          = {" + r.doi + "}");
+  lines.push("  url          = {" + (r.doi ? "https://doi.org/" + r.doi : abs(lang, "/research/" + r.slug + "/")) + "}");
+  return lines.join(",\n") + "\n}";
+}
+function researchPage(lang, r) {
+  const T = UI[lang], t = r[lang], pth = "/research/" + r.slug + "/", v = lastVer(r);
+  const dateFmt = d => new Date(d + "T00:00:00Z").toLocaleDateString(lang === "id" ? "id-ID" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const pdfAbs = r.pdf ? BASE + "/" + r.pdf : null;
+  // Meta tag Google Scholar (Highwire Press). Judul & penulis = naskah PDF.
+  let head = '<meta name="citation_title" content="' + esc(r[r.lang].title) + '">\n' +
+    r.authors.map(a => '<meta name="citation_author" content="' + esc(a.family + ", " + a.given) + '">\n' + (a.affiliation ? '<meta name="citation_author_institution" content="' + esc(a.affiliation) + '">\n' : "")).join("") +
+    '<meta name="citation_publication_date" content="' + r.date.replace(/-/g, "/") + '">\n<meta name="citation_online_date" content="' + v.date.replace(/-/g, "/") + '">\n' +
+    '<meta name="citation_language" content="' + r.lang + '">\n<meta name="citation_abstract_html_url" content="' + abs(lang, pth) + '">\n' +
+    '<meta name="citation_keywords" content="' + esc(r[r.lang].keywords.join("; ")) + '">\n' +
+    (pdfAbs ? '<meta name="citation_pdf_url" content="' + pdfAbs + '">\n' : "") +
+    (r.doi ? '<meta name="citation_doi" content="' + esc(r.doi) + '">\n' : "") +
+    '<meta property="article:published_time" content="' + r.date + '">\n<meta property="article:author" content="' + esc(r.authors.map(authorName).join(", ")) + '">\n';
+  let body = '<article class="pg pg--art"><header class="ph"><p class="ph__k">' + esc(T.research) + " · " + esc(T.preprint) + "</p><h1>" + esc(t.title) + '</h1><p class="ph__m"><span>' + esc(r.authors.map(authorName).join(", ")) + '</span><span><time datetime="' + r.date + '">' + esc(dateFmt(r.date)) + "</time></span><span>" + esc(T.version) + " " + esc(v.v) + "</span></p>";
+  const btns = [];
+  if (r.pdf) btns.push('<a class="btn" href="/' + esc(r.pdf) + '">' + esc(T.pdf) + ' <b aria-hidden="true">↓</b></a>');
+  if (r.doi) btns.push('<a class="btn" href="https://doi.org/' + esc(r.doi) + '" target="_blank" rel="noopener">' + esc(T.doi) + ' <b aria-hidden="true">↗</b></a>');
+  if (r.code) btns.push('<a class="btn" href="' + esc(r.code) + '" target="_blank" rel="noopener">' + esc(T.code) + ' <b aria-hidden="true">↗</b></a>');
+  if (btns.length) body += '<p class="cta">' + btns.join(" ") + "</p>";
+  body += '</header><div class="pc"><p class="tbd">' + esc(T.notReviewed) + "</p>";
+  body += "<h2>" + esc(T.abstract) + "</h2><p>" + esc(t.abstract) + "</p>";
+  body += "<h2>" + esc(T.keywords) + '</h2><ul class="chips">' + t.keywords.map(k => "<li>" + esc(k) + "</li>").join("") + "</ul>";
+  if (r.doi) body += '<dl class="facts"><div><dt>' + esc(T.doi) + '</dt><dd><a href="https://doi.org/' + esc(r.doi) + '" target="_blank" rel="noopener">' + esc(r.doi) + "</a></dd></div></dl>";
+  if (r.data && r.data.length) body += "<h2>" + esc(T.data) + '</h2><ul class="plain">' + r.data.map(d => '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.label) + " ↗</a></li>").join("") + "</ul>";
+  body += "<h2>" + esc(T.cite) + '</h2><p class="cite">' + esc(citeAPA(r, lang)) + '</p><pre class="bib"><code>' + esc(citeBib(r, lang)) + "</code></pre>";
+  body += "<h2>" + esc(T.versions) + '</h2><ul class="plain">' + r.versions.slice().reverse().map(x => "<li><strong>" + esc(x.v) + '</strong> — <time datetime="' + x.date + '">' + esc(dateFmt(x.date)) + "</time> — " + esc(x.note[lang]) + "</li>").join("") + "</ul>";
+  const rel = [];
+  if (r.project) { const pr = C.projects.find(p => p.id === r.project); if (pr) rel.push([pr.name, url(lang, "/projects/" + pr.id + "/")]); }
+  rel.push([T.allResearch, url(lang, "/research/")]);
+  body += '<aside class="rel"><h2>' + esc(T.related) + "</h2><ul>" + rel.map(x => '<li><a href="' + x[1] + '">' + esc(x[0]) + "</a></li>").join("") + "</ul></aside></div></article>";
+  const ldo = [{ "@type": "ScholarlyArticle", "@id": abs(lang, pth) + "#article", headline: t.title.length > 110 ? t.title.slice(0, 107) + "…" : t.title, name: r[r.lang].title, abstract: t.abstract,
+    keywords: t.keywords.join(", "), inLanguage: r.lang, url: abs(lang, pth), mainEntityOfPage: abs(lang, pth), datePublished: r.date, dateModified: v.date,
+    creativeWorkStatus: "Preprint", isAccessibleForFree: true, version: v.v,
+    author: r.authors.map((a, i) => Object.assign({ "@type": "Person", name: authorName(a), affiliation: a.affiliation ? { "@type": "CollegeOrUniversity", name: a.affiliation } : undefined }, i === 0 ? { url: BASE + "/" } : {})),
+    identifier: r.doi ? { "@type": "PropertyValue", propertyID: "DOI", value: r.doi } : undefined, sameAs: r.doi ? "https://doi.org/" + r.doi : undefined,
+    encoding: pdfAbs ? { "@type": "MediaObject", contentUrl: pdfAbs, encodingFormat: "application/pdf" } : undefined }];
+  write((lang === "id" ? "id/" : "") + "research/" + r.slug + "/index.html", layout({ lang, path: pth, title: (t.short || (t.title.length > 62 ? t.title.slice(0, 61).replace(/\s+\S*$/, "") + "…" : t.title)), desc: t.abstract.length > 160 ? t.abstract.slice(0, 157) + "…" : t.abstract,
+    h1: t.title, body, og: null, ogType: "article", ld: ldo, section: url(lang, "/research/"), extraHead: head, robots: r.draft ? "noindex,nofollow" : undefined,
+    crumbs: [[T.home, lang === "id" ? "/id/" : "/"], [T.research, url(lang, "/research/")], [t.title, url(lang, pth)]] }));
+  if (!r.draft) track(pth);
+}
+function researchHub(lang) {
+  const T = UI[lang], pth = "/research/";
+  const items = RESEARCH.map(r => '<li class="card"><p class="card__k">' + r.date + " · " + esc(T.preprint) + " " + esc(lastVer(r).v) + '</p><h2><a href="' + url(lang, "/research/" + r.slug + "/") + '">' + esc(r[lang].title) + "</a></h2><p>" + esc(r.authors.map(authorName).join(", ")) + '</p><p class="card__f"><a href="' + url(lang, "/research/" + r.slug + "/") + '">' + esc(T.readPaper) + " →</a></p></li>").join("");
+  const title = lang === "id" ? "Riset | Muhamad Fauzan Al Farikhi" : "Research | Muhamad Fauzan Al Farikhi";
+  const body = '<section class="pg"><header class="ph"><p class="ph__k">' + esc(T.portfolio) + "</p><h1>" + esc(T.research) + '</h1><p class="ph__lede">' + esc(T.researchLede) + '</p></header><div class="pc"><ul class="cards">' + items + "</ul></div></section>";
+  const allDraft = RESEARCH.every(r => r.draft);
+  write((lang === "id" ? "id/" : "") + "research/index.html", layout({ lang, path: pth, title, desc: T.researchLede, h1: T.research, body, og: null, section: url(lang, pth), robots: allDraft ? "noindex,follow" : undefined,
+    ld: [{ "@type": "CollectionPage", name: T.research, url: abs(lang, pth), inLanguage: lang, about: personRef, hasPart: RESEARCH.filter(r => !r.draft).map(r => ({ "@type": "ScholarlyArticle", name: r[lang].title, url: abs(lang, "/research/" + r.slug + "/") })) }],
+    crumbs: [[T.home, lang === "id" ? "/id/" : "/"], [T.research, url(lang, pth)]] }));
+  if (!allDraft) track(pth);
+}
+
 /* ---------- Beranda Indonesia (/id/) ---------- */
 function idHome() {
   const lang = "id", T = UI.id, I = D.ID_PERSON;
@@ -268,11 +345,12 @@ function notFound() {
 }
 
 /* ---------- Jalankan ---------- */
-["projects", "achievements", "writing", "id"].forEach(rmrf);
+["projects", "achievements", "writing", "research", "id"].forEach(rmrf);
 ["en", "id"].forEach(lang => {
   projectsHub(lang); C.projects.forEach(p => projectPage(lang, p));
   achievementsHub(lang); Object.keys(D.ACH_PAGES).forEach(k => achievementPage(lang, k));
   writingHub(lang); D.ARTICLES.forEach(a => articlePage(lang, a));
+  if (HAS_RESEARCH) { researchHub(lang); RESEARCH.forEach(r => researchPage(lang, r)); }
 });
 idHome(); notFound();
 
@@ -303,7 +381,7 @@ let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.site
 sm += "  <url>\n    <loc>" + BASE + "/</loc>\n    <lastmod>" + lastmodFor("/") + "</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n" + alt("/") + "    <image:image><image:loc>" + BASE + "/assets/og-image.jpg</image:loc></image:image>\n  </url>\n";
 sm += "  <url>\n    <loc>" + BASE + "/id/</loc>\n    <lastmod>" + lastmodFor("/") + "</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n" + alt("/") + "  </url>\n";
 written.filter(w => w.p !== "/").forEach(w => {
-  const hub = /^\/(projects|achievements|writing)\/$/.test(w.p), pr = hub ? "0.8" : "0.7";
+  const hub = /^\/(projects|achievements|writing|research)\/$/.test(w.p), pr = hub ? "0.8" : "0.7";
   const lm = lastmodFor(w.p);
   ["en", "id"].forEach(l => { sm += "  <url>\n    <loc>" + abs(l, w.p) + "</loc>\n    <lastmod>" + lm + "</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>" + pr + "</priority>\n" + alt(w.p) + "  </url>\n"; });
 });

@@ -20,7 +20,11 @@ const UI = {
     factComp: "Competition", factOrg: "Organizer", factDate: "Final presentation", factTheme: "Theme", factResult: "Result", factRole: "Role", factProject: "Project",
     factEvent: "Event", factDivision: "Division", factStatus: "Status", factSelection: "Selection",
     notFoundT: "Page not found", notFoundP: "The page you are looking for does not exist or has moved. Return to the homepage to browse projects, achievements, and writing.",
-    aboutH: "About", skillsH: "Skills", projectsH: "Projects", achievementsH: "Highlights", pathH: "Experience and education", moreH: "Explore"
+    aboutH: "About", skillsH: "Skills", projectsH: "Projects", achievementsH: "Highlights", pathH: "Experience and education", moreH: "Explore",
+    research: "Research", allResearch: "All research", readPaper: "Read paper", abstract: "Abstract", keywords: "Keywords", authors: "Authors",
+    pdf: "Download PDF", doi: "DOI", code: "Code", data: "Data source", cite: "How to cite", versions: "Version history", version: "Version",
+    preprint: "Preprint", notReviewed: "This is a preprint. It has not been peer-reviewed and may change in later versions.",
+    researchLede: "Independent research papers and preprints, written to practice the scientific method. Status is stated as it is."
   },
   id: {
     htmlLang: "id", ogLocale: "id_ID", home: "Beranda", portfolio: "Portofolio", projects: "Project", achievements: "Prestasi", writing: "Tulisan",
@@ -34,7 +38,11 @@ const UI = {
     factComp: "Kompetisi", factOrg: "Penyelenggara", factDate: "Presentasi final", factTheme: "Tema", factResult: "Hasil", factRole: "Peran", factProject: "Project",
     factEvent: "Acara", factDivision: "Divisi", factStatus: "Status", factSelection: "Seleksi",
     notFoundT: "Halaman tidak ditemukan", notFoundP: "Halaman yang kamu cari tidak ada atau sudah dipindahkan. Kembali ke beranda untuk menelusuri project, prestasi, dan tulisan.",
-    aboutH: "Tentang", skillsH: "Skill", projectsH: "Project", achievementsH: "Sorotan", pathH: "Pengalaman dan pendidikan", moreH: "Jelajahi"
+    aboutH: "Tentang", skillsH: "Skill", projectsH: "Project", achievementsH: "Sorotan", pathH: "Pengalaman dan pendidikan", moreH: "Jelajahi",
+    research: "Riset", allResearch: "Semua riset", readPaper: "Baca makalah", abstract: "Abstrak", keywords: "Kata kunci", authors: "Penulis",
+    pdf: "Unduh PDF", doi: "DOI", code: "Kode", data: "Sumber data", cite: "Cara mengutip", versions: "Riwayat versi", version: "Versi",
+    preprint: "Preprint", notReviewed: "Ini adalah preprint. Belum ditelaah sejawat (peer-review) dan bisa berubah pada versi berikutnya.",
+    researchLede: "Makalah riset mandiri dan preprint, ditulis untuk berlatih metode ilmiah. Status ditulis apa adanya."
   }
 };
 
@@ -352,4 +360,42 @@ const ARTICLES = [
   }
 ];
 
-module.exports = { BASE, BUILD_DATE, UI, RANK_EN, LEVEL_EN, LEVEL_ID, GROUP_EN, ID_PERSON, ID_PROJECTS, ACH_PAGES, ARTICLES };
+
+/* ---------- Riset / preprint ----------
+   Satu objek = satu makalah. Halaman: /research/<slug>/ (EN) dan /id/research/<slug>/ (ID).
+   draft: true  -> TIDAK dipublikasikan. Pratinjau lokal: node tools/build-pages.js --drafts (jangan di-commit hasilnya).
+   pdf          -> taruh file di assets/research/, isi path-nya (wajib sebelum draft: false).
+   doi          -> isi setelah unggah ke Zenodo, mis. "10.5281/zenodo.1234567" (tanpa https://doi.org/).
+   lang         -> bahasa naskah PDF ("id" atau "en"). Judul & abstrak tetap diisi dua bahasa untuk halaman EN/ID.
+   versions     -> tambah baris baru setiap revisi; versi terakhir = versi yang tampil. */
+const RESEARCH = [
+  {
+    slug: "titik-api-pm25-palangka-raya-2026",
+    draft: true,
+    date: "2027-01-31",                       // tanggal terbit v1 (YYYY-MM-DD)
+    status: "preprint",
+    lang: "id",
+    authors: [{ given: "Muhamad Fauzan", family: "Al Farikhi", affiliation: "Universitas Gunadarma" }],
+    pdf: null,                                // mis. "assets/research/titik-api-pm25-palangka-raya-2026-v1.pdf"
+    doi: null,
+    code: null,                               // mis. "https://github.com/Farikhi562/pm25-palangkaraya"
+    data: [
+      { label: "NASA FIRMS (titik api)", url: "https://firms.modaps.eosdis.nasa.gov/" },
+      { label: "BMKG Data Online (cuaca)", url: "https://dataonline.bmkg.go.id/" }
+    ],
+    project: "breathsafe",                    // id project terkait di content.js (boleh null)
+    versions: [{ v: "v1", date: "2027-01-31", note: { en: "First public version.", id: "Versi publik pertama." } }],
+    en: {
+      title: "[TODO] Relationship Between Hotspot Counts and PM2.5 Concentration in Palangka Raya During the 2026 Fire Season",
+      abstract: "[TODO] Background, problem, method and data, main result in numbers, conclusion. 150–250 words.",
+      keywords: ["PM2.5", "forest and land fires", "hotspots", "Palangka Raya", "correlation analysis"]
+    },
+    id: {
+      title: "[TODO] Hubungan Jumlah Titik Api dan Konsentrasi PM2.5 di Palangka Raya Selama Musim Karhutla 2026",
+      abstract: "[TODO] Latar belakang, masalah, metode dan data, hasil utama dalam angka, kesimpulan. 150–250 kata.",
+      keywords: ["PM2.5", "kebakaran hutan dan lahan", "titik api", "Palangka Raya", "analisis korelasi"]
+    }
+  }
+];
+
+module.exports = { BASE, BUILD_DATE, UI, RANK_EN, LEVEL_EN, LEVEL_ID, GROUP_EN, ID_PERSON, ID_PROJECTS, ACH_PAGES, ARTICLES, RESEARCH };
