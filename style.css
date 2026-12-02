@@ -509,28 +509,6 @@ dialog[open]{animation:dlg .35s var(--ease)}
 .gal__th:hover{opacity:.9}
 .gal__th[aria-current="true"]{opacity:1;border-color:var(--lime)}
 :root[data-theme="light"] .gal__th[aria-current="true"]{border-color:var(--border)}
-.snaps{margin-top:clamp(3rem,7vw,5.5rem);scroll-margin-top:6rem}
-.snaps__head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1.5rem;flex-wrap:wrap;margin-bottom:1.25rem;padding-top:1.25rem;border-top:2px solid var(--border)}
-.snaps__t{font-family:var(--f-head);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.03em}
-.snaps__t::after{content:" 📸"}
-.snaps__h{font-size:.85rem;color:var(--text-2)}
-.snaps__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.5vw,1.25rem)}
-.snap{display:flex;flex-direction:column;gap:.7rem;min-width:0}
-.snap__fig{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;border-radius:var(--r);border:2px solid var(--border);background:var(--surface-2);isolation:isolate}
-.snap__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.snap:hover .snap__fig img{transform:scale(1.045)}
-.snap__fig::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,10,12,.94) 0,rgba(10,10,12,.7) 30%,rgba(10,10,12,0) 62%)}
-.snap__txt{position:absolute;z-index:2;left:1rem;right:1rem;bottom:1rem;display:block}
-.snap__meta{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#C6FF3D;margin-bottom:.4rem}
-.snap__card{display:block;font-family:var(--f-head);font-weight:700;font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.15;letter-spacing:-.02em;color:#F5F5F7;text-wrap:balance}
-.snap__acts{display:flex;flex-direction:column;gap:.45rem}
-.snap__wa,.snap__save{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.6rem 1rem;border-radius:.7rem;font-size:.85rem;font-weight:600;border:2px solid transparent;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s}
-.snap__wa{background:#25D366;color:#0E0E12}
-.snap__wa:hover{transform:translateY(-2px)}
-.snap__save{border-color:var(--border-strong);background:var(--surface)}
-.snap__save:hover{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
-.toast{position:fixed;left:50%;bottom:1.25rem;z-index:90;max-width:min(92vw,30rem);translate:-50% 160%;padding:.85rem 1.2rem;border-radius:.8rem;background:var(--text);color:var(--bg);font-size:.9rem;font-weight:500;line-height:1.4;text-align:center;box-shadow:4px 4px 0 var(--lime);transition:translate .4s var(--ease);pointer-events:none}
-.toast.on{translate:-50% 0}
 
 /* ==========================================================================
    09 / Connect (blok lime)
@@ -595,9 +573,6 @@ dialog[open]{animation:dlg .35s var(--ease)}
   .gal__stage{aspect-ratio:4/3}
   .bigarrow{justify-self:start;width:8rem;font-size:4.5rem}
   .clink{grid-template-columns:5.2rem minmax(0,1fr) auto}
-  .snaps__row{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) .6rem;scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .snaps__row::-webkit-scrollbar{display:none}
-  .snap{flex:0 0 min(72%,18rem);scroll-snap-align:start}
 }
 @media (max-width:640px){
   .pgrid{grid-template-columns:1fr}
