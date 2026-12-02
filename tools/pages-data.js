@@ -239,7 +239,7 @@ const ARTICLES = [
         { h: "Research question" },
         { p: "How strong is the relationship between the number of fire hotspots within 50 km of Palangka Raya and the city's daily PM2.5 AQI from June to November 2026, and at what time lag is it strongest?" },
         { h: "Initial hypothesis" },
-        { p: "Hotspot counts are positively correlated with PM2.5 AQI, and the relationship is strongest at a **1–2 day lag**, because smoke needs time to be carried by the wind and build up over the city." },
+        { q: { k: "Initial hypothesis — not confirmed", t: "Hotspot counts are positively correlated with PM2.5 AQI, and the relationship is strongest at a **1–2 day lag**, because smoke needs time to be carried by the wind and build up over the city." } },
         { h: "Data and method" },
         { ul: [
           "Fire hotspots: NASA FIRMS, VIIRS sensor on NOAA-20. 147,140 detections after cleaning; 28,360 of them within 50 km of the station",
@@ -247,15 +247,28 @@ const ARTICLES = [
           "Analysis in Python: Spearman correlation at lags of 0–7 days, plus sensitivity tests (excluding low-confidence detections, and a 100 km radius)"
         ] },
         { h: "Preliminary findings" },
+        { stats: [["0.807", "Highest ρ, 50 km radius", "at a 3-day lag"], ["0.871", "Highest ρ, 100 km radius", "at a 1-day lag"], ["183 days", "Full daily data", "Jun–Nov 2026"], ["28,360", "Hotspots within 50 km"]] },
+        { p: "Spearman correlation (ρ) between daily hotspot counts and PM2.5 AQI, at lags of 0 to 7 days:" },
+        { lag: { k: "Correlation by lag (ρ)", note: "Y-axis starts at 0.70, not 0 — so day-to-day differences aren't exaggerated", yMin: 0.70, yMax: 0.90, rowLabel: "Lag (days)",
+          from: "Fire hotspots detected", to: "Strongest link with PM2.5 AQI", series: [{ label: "Radius 50 km" }, { label: "Radius 100 km" }],
+          bars: [
+            { d: "Day 0", t: "same day", v: [0.794, 0.860] },
+            { d: "Day +1", t: "+1 day", v: [0.804, 0.871] },
+            { d: "Day +2", t: "+2 days", v: [0.805, 0.865] },
+            { d: "Day +3", t: "+3 days", v: [0.807, 0.859], hot: true, tag: "Highest — but barely" },
+            { d: "Day +4", t: "+4 days", v: [0.794, 0.846] },
+            { d: "Day +5", t: "+5 days", v: [0.795, 0.838] },
+            { d: "Day +6", t: "+6 days", v: [0.786, 0.827] },
+            { d: "Day +7", t: "+7 days", v: [0.779, 0.815] }
+          ] } },
         { ul: [
-          "A strong positive relationship: ρ = 0.779–0.807 across lags of 0–7 days",
-          "The 1–2 day lag hypothesis is not confirmed. The highest correlation is at a 3-day lag (0.807), only 0.013 above the same-day value",
           "The smoke is regional: with a 100 km radius the correlation rises to 0.871 (1-day lag)",
           "October was the worst month: mean AQI 514, peaking at 882 on 14 October 2026"
         ] },
-        { p: "These numbers come from the draft and may still change before the preprint is published." },
+        { note: "These numbers come from the draft and may still change before the preprint is published." },
         { h: "Status" },
-        { p: "The draft is complete through Chapter 5 (Conclusions and Recommendations). What remains is the abstract and a final check; then the paper will be published here as a **preprint** with the PDF, the analysis code, and a DOI. A preprint is not peer-reviewed, and the paper page will say so." },
+        { prog: [{ t: "Data", done: true }, { t: "Analysis", done: true }, { t: "Draft Chapters 1–5", done: true }, { t: "Abstract", done: false }, { t: "Preprint", done: false }] },
+        { p: "What remains is the abstract and a final check; then the paper will be published here as a **preprint** with the PDF, the analysis code, and a DOI. A preprint is not peer-reviewed, and the paper page will say so." },
         { h: "Why write it in the open" },
         { p: "I am an Informatics student at Universitas Gunadarma practicing the scientific method before my final papers. These findings also feed my next project: forecasting next-day PM2.5 AQI with an LSTM model, using hotspot counts as one of the inputs." }
       ]
@@ -272,7 +285,7 @@ const ARTICLES = [
         { h: "Pertanyaan penelitian" },
         { p: "Seberapa kuat hubungan antara jumlah titik panas dalam radius 50 km dari Kota Palangka Raya dan nilai AQI PM2.5 harian di kota tersebut selama Juni–November 2026, dan pada jeda waktu berapa hari hubungan itu paling kuat?" },
         { h: "Hipotesis awal" },
-        { p: "Jumlah titik panas berkorelasi positif dengan AQI PM2.5, dan hubungannya paling kuat pada **jeda 1–2 hari**, karena asap butuh waktu untuk terbawa angin dan menumpuk di atas kota." },
+        { q: { k: "Hipotesis awal — belum terbukti", t: "Jumlah titik panas berkorelasi positif dengan AQI PM2.5, dan hubungannya paling kuat pada **jeda 1–2 hari**, karena asap butuh waktu untuk terbawa angin dan menumpuk di atas kota." } },
         { h: "Data dan metode" },
         { ul: [
           "Titik panas: NASA FIRMS, sensor VIIRS satelit NOAA-20. Ada 147.140 deteksi setelah dibersihkan; 28.360 di antaranya berada dalam radius 50 km dari stasiun",
@@ -280,15 +293,28 @@ const ARTICLES = [
           "Analisis di Python: korelasi Spearman pada jeda 0–7 hari, ditambah uji sensitivitas (tanpa deteksi berkepercayaan rendah, dan radius 100 km)"
         ] },
         { h: "Temuan sementara" },
+        { stats: [["0,807", "ρ tertinggi, radius 50 km", "pada jeda 3 hari"], ["0,871", "ρ tertinggi, radius 100 km", "pada jeda 1 hari"], ["183 hari", "Data harian lengkap", "Jun–Nov 2026"], ["28.360", "Titik panas dalam radius 50 km"]] },
+        { p: "Korelasi Spearman (ρ) antara jumlah titik panas harian dan AQI PM2.5, pada jeda 0 sampai 7 hari:" },
+        { lag: { k: "Korelasi per jeda (ρ)", note: "Sumbu Y mulai dari 0,70, bukan 0 — jadi selisih antar hari tidak terlihat dramatis", yMin: 0.70, yMax: 0.90, rowLabel: "Jeda (hari)",
+          from: "Titik panas terdeteksi", to: "Hubungan terkuat dengan AQI PM2.5", series: [{ label: "Radius 50 km" }, { label: "Radius 100 km" }],
+          bars: [
+            { d: "Hari 0", t: "hari sama", v: [0.794, 0.860] },
+            { d: "Hari +1", t: "+1 hari", v: [0.804, 0.871] },
+            { d: "Hari +2", t: "+2 hari", v: [0.805, 0.865] },
+            { d: "Hari +3", t: "+3 hari", v: [0.807, 0.859], hot: true, tag: "Tertinggi — tapi tipis" },
+            { d: "Hari +4", t: "+4 hari", v: [0.794, 0.846] },
+            { d: "Hari +5", t: "+5 hari", v: [0.795, 0.838] },
+            { d: "Hari +6", t: "+6 hari", v: [0.786, 0.827] },
+            { d: "Hari +7", t: "+7 hari", v: [0.779, 0.815] }
+          ] } },
         { ul: [
-          "Hubungannya positif dan kuat: ρ = 0,779–0,807 pada jeda 0–7 hari",
-          "Hipotesis jeda 1–2 hari belum terbukti. Korelasi tertinggi ada di jeda 3 hari (0,807), tetapi selisihnya dengan jeda 0 hari hanya 0,013",
           "Asapnya bersifat regional: dengan radius 100 km, korelasi naik menjadi 0,871 (jeda 1 hari)",
           "Oktober paling parah: rata-rata AQI 514, dengan puncak 882 pada 14 Oktober 2026"
         ] },
-        { p: "Angka-angka di atas berasal dari draf dan masih bisa berubah sampai versi preprint terbit." },
+        { note: "Angka-angka di atas berasal dari draf dan masih bisa berubah sampai versi preprint terbit." },
         { h: "Status" },
-        { p: "Draf makalah sudah selesai sampai Bab 5 (Kesimpulan dan Saran). Tinggal abstrak dan pemeriksaan akhir, lalu makalahnya terbit di sini sebagai **preprint** lengkap dengan PDF, kode analisis, dan DOI. Preprint belum melalui telaah sejawat (peer review), dan hal itu akan saya tulis di halaman makalahnya." },
+        { prog: [{ t: "Data", done: true }, { t: "Analisis", done: true }, { t: "Draf Bab 1–5", done: true }, { t: "Abstrak", done: false }, { t: "Preprint", done: false }] },
+        { p: "Tinggal abstrak dan pemeriksaan akhir, lalu makalahnya terbit di sini sebagai **preprint** lengkap dengan PDF, kode analisis, dan DOI. Preprint belum melalui telaah sejawat (peer review), dan hal itu akan saya tulis di halaman makalahnya." },
         { h: "Kenapa ditulis terbuka" },
         { p: "Saya mahasiswa Informatika Universitas Gunadarma yang sedang melatih metode ilmiah sebelum Penulisan Ilmiah dan skripsi. Temuan ini juga menjadi bekal proyek berikutnya: memprediksi AQI PM2.5 hari berikutnya dengan model LSTM, dengan jumlah titik panas sebagai salah satu masukan." }
       ]

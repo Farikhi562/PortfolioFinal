@@ -127,25 +127,45 @@ const pill = (p, lang) => '<span class="pill pill--' + p.status.toLowerCase() + 
 /* ---------- Blok isi dipakai ulang ---------- */
 function blocks(list, subs) {
   return list.map(b => b.h ? "<h2>" + esc(b.h) + "</h2>" : b.p ? "<p>" + md(b.p, subs) + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + md(x, subs) + "</li>").join("") + "</ul>"
-    : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
+    : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps)
+    : b.prog ? richProg(b.prog) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
 }
-/* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda, kartu sumber data, linimasa. */
+/* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda (data asli), kartu sumber data, linimasa, progres. */
 function richStats(s, subs) {
   return '<dl class="stats">' + s.map(x => "<div><dt>" + esc(x[1]) + "</dt><dd>" + esc(x[0]) + (x[2] ? "<small>" + md(x[2], subs) + "</small>" : "") + "</dd></div>").join("") + "</dl>";
 }
 function richQuote(q, subs) {
   return '<figure class="rq"><figcaption>' + esc(q.k) + "</figcaption><blockquote><p>" + md(q.t, subs) + "</p></blockquote></figure>";
 }
-function richLag(l) {  // batang ilustratif (bukan data): tinggi = kekuatan hubungan yang dihipotesiskan
-  return '<figure class="lag"><figcaption><span>' + esc(l.k) + "</span><small>" + esc(l.note) + '</small></figcaption><ol class="lag__bars">' +
-    l.bars.map(x => '<li' + (x.hot ? ' class="is-hot"' : "") + ' style="--h:' + x.v + '"><span class="lag__bar" aria-hidden="true"></span><b>' + esc(x.d) + "</b><small>" + esc(x.t) + "</small></li>").join("") +
-    '</ol><p class="lag__axis"><span>' + esc(l.from) + '</span><i aria-hidden="true"></i><span>' + esc(l.to) + "</span></p></figure>";
+/* l = { k, note, yMin, yMax, unit, from, to, series:[{label,cls}], bars:[{d,t,v:[v_series0,v_series1,...],hot,tag}] }
+   Tinggi batang = (nilai - yMin) / (yMax - yMin) * 100, jadi rentang sumbu Y bisa dibuat lebar (lihat yMin/yMax)
+   agar selisih kecil antar jeda tidak terlihat dramatis. Tabel di bawah grafik = versi teks, data persis sama. */
+function richLag(l) {
+  const span = l.yMax - l.yMin;
+  const pct = v => Math.max(2, Math.round((v - l.yMin) / span * 100));
+  const bars = l.bars.map(x => {
+    const vals = x.v.map((v, i) => '<i style="--h:' + pct(v) + '" data-s="' + i + '"></i>').join("");
+    return '<li' + (x.hot ? ' class="is-hot"' : "") + '><span class="lag__grp" aria-hidden="true">' + vals + "</span><b>" + esc(x.d)
+      + (x.tag ? ' <small class="lag__tag">' + esc(x.tag) + "</small>" : "") + "</b><small>" + esc(x.t) + "</small></li>";
+  }).join("");
+  const legend = l.series.map((s, i) => '<li data-k="' + i + '">' + esc(s.label) + "</li>").join("");
+  const thead = "<tr><th>" + esc(l.rowLabel || "") + "</th>" + l.bars.map(x => "<th>" + esc(x.d) + "</th>").join("") + "</tr>";
+  const rows = l.series.map((s, i) => "<tr><th>" + esc(s.label) + "</th>" + l.bars.map(x => "<td>" + esc(x.v[i].toFixed(3)) + "</td>").join("") + "</tr>").join("");
+  return '<figure class="lag"><figcaption><span>' + esc(l.k) + "</span><small>" + esc(l.note) + '</small></figcaption>' +
+    '<p class="lag__axis"><span>' + esc(l.yMax.toFixed(2)) + "</span><i aria-hidden=\"true\"></i><span>" + esc(l.yMin.toFixed(2)) + "</span></p>" +
+    '<ol class="lag__bars">' + bars + "</ol>" +
+    '<ul class="lag__legend">' + legend + "</ul>" +
+    '<p class="lag__axis"><span>' + esc(l.from) + '</span><i aria-hidden="true"></i><span>' + esc(l.to) + "</span></p>" +
+    '<div class="tbl lag__table"><table><caption class="sr">' + esc(l.k) + ", data lengkap</caption>" + thead + rows + "</table></div></figure>";
 }
 function richSrc(s, subs) {
   return '<ul class="src">' + s.map(x => '<li><p class="src__k">' + esc(x.k) + "</p><h3>" + esc(x.t) + "</h3><p>" + md(x.d, subs) + "</p></li>").join("") + "</ul>";
 }
 function richSteps(s) {
   return '<ol class="steps">' + s.items.map((x, i) => '<li class="' + (i < s.at ? "is-done" : i === s.at ? "is-now" : "") + '"' + (i === s.at ? ' aria-current="step"' : "") + "><b>" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></li>").join("") + "</ol>";
+}
+function richProg(items) {   // [{t, done}] — linimasa ringkas: Data ✓ · Analisis ✓ · Draf Bab 1–5 ✓ · Abstrak ⏳ · Preprint ⏳
+  return '<ul class="progress-line">' + items.map(x => "<li " + (x.done ? "data-done" : "data-pending") + ">" + (x.done ? "✓" : "⏳") + " " + esc(x.t) + "</li>").join("") + "</ul>";
 }
 function field(T, title, v) {
   if (v == null) return '<section class="fld"><h2>' + esc(title) + '</h2><p class="tbd">' + esc(T.tbd) + "</p></section>";
