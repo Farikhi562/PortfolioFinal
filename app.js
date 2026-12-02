@@ -178,13 +178,20 @@
   function canRun() { return heroVisible && !document.hidden; }
   function wantsFrame() { return canRun() && ((!userPaused && !dragging) || dragging || tween); }
   function kick() { if (!raf && canRun()) { last = 0; raf = requestAnimationFrame(tick); } }
+  /* Auto-putar hanya satu putaran penuh lalu berhenti sendiri (sekali saja): cukup untuk
+     memperlihatkan potret 3D-nya tanpa membuat CPU/GPU sibuk tanpa henti selamanya.
+     Potongan, tombol Play/Pause, drag, dan panah tetap berfungsi penuh sesudahnya. */
+  var autoSpun = 0, autoStopped = false;
   function tick(ts) {
     raf = 0;
     var dt = last ? Math.min((ts - last) / 1000, 0.1) : 0; last = ts;
     if (tween) {
       var p = Math.min((ts - tween.t0) / tween.dur, 1), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       angle = tween.from + (tween.to - tween.from) * e; if (p >= 1) { angle = norm(tween.to); tween = null; }
-    } else if (!userPaused && !dragging) { angle += H.autoRotateDegPerSec * dt; }
+    } else if (!userPaused && !dragging) {
+      var d = H.autoRotateDegPerSec * dt; angle += d;
+      if (!autoStopped) { autoSpun += d; if (autoSpun >= 360) { autoStopped = true; setPaused(true); } }
+    }
     draw();
     if (wantsFrame()) raf = requestAnimationFrame(tick);
   }
