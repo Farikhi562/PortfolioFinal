@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Muhamad Fauzan Al Farikhi, semester 3 Informatics student at Universitas Gunadarma and NEXA Tech Labs founder. ICBC 2026 Top 4.">
   <meta name="author" content="Muhamad Fauzan Al Farikhi">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#0A0A09">
+  <meta name="theme-color" content="#0E0E12">
   <meta name="google-site-verification" content="Y7BpeDW5TohKKX9_R_ppuDmaHM_XgKBuARMBU8TFckc" />
   <link rel="canonical" href="https://frikhii.my.id/">
   <link rel="alternate" hreflang="en" href="https://frikhii.my.id/">
@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Fauzan">
   <meta name="application-name" content="Fauzan">
-  <script>document.documentElement.className+=" js"</script>
+  <script>document.documentElement.className+=" js";try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -73,9 +73,9 @@
   }
   </script>
 
-  <link rel="preload" href="assets/fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261101">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261202">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -84,6 +84,7 @@
   <header class="nav" data-nav>
     <a class="nav__mark" href="#top" aria-label="Muhamad Fauzan Al Farikhi — back to top">FA<span>.</span></a>
     <nav class="nav__links" id="navLinks" aria-label="Primary"></nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Light mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
   </header>
   <div class="menu" id="menu" hidden>
@@ -95,28 +96,31 @@
     <!-- HERO -->
     <section class="hero" id="top" aria-label="Introduction">
       <div class="hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow" data-reveal>Portfolio · 2026</p>
+        <div class="hero__copy tile glow" data-reveal>
+          <p class="chip status"><span class="status__dot" aria-hidden="true"></span><span>currently building: <b id="building">BreathSafe</b></span></p>
           <h1 class="hero__name" aria-label="Muhamad Fauzan Al Farikhi">
             <span class="line"><span class="line__in" id="nameFirst">Muhamad Fauzan</span></span>
             <span class="line"><span class="line__in serif" id="nameLast">Al Farikhi</span></span>
           </h1>
+          <p class="hero__hook">I turn messy data into <em>decisions</em> — lately, about the air we breathe.</p>
+          <p class="hero__rot"><span aria-hidden="true">Mode:</span> <span class="rot" id="rot" aria-hidden="true"></span></p>
           <ul class="roles" id="roles" aria-label="Roles"></ul>
-          <p class="hero__edu" id="edu" data-reveal></p>
-          <p class="hero__tag" id="tagline" data-reveal></p>
-          <div class="hero__cta" data-reveal>
-            <a class="btn btn--solid" href="#person" data-magnetic><span>Meet me</span><b aria-hidden="true">↓</b></a>
-            <a class="btn btn--line" href="#craft" data-magnetic><span>See the skills</span><b aria-hidden="true">↗</b></a>
+          <p class="hero__tag" id="tagline"></p>
+          <p class="hero__edu" id="edu"></p>
+          <div class="hero__cta">
+            <a class="btn btn--solid" id="ctaResearch" href="/writing/hotspots-pm25-palangka-raya-coming-soon/"><span>Lihat Riset</span><b aria-hidden="true">→</b></a>
+            <a class="btn btn--line" href="#connect"><span>Hubungi Saya</span><b aria-hidden="true">↘</b></a>
           </div>
+          <div class="hero__social" id="social"></div>
         </div>
 
-        <div class="hero__stage" id="heroStage" data-reveal>
+        <div class="hero__stage tile" id="heroStage" data-reveal>
+          <div class="stage__top"><span class="stage__hint">360° · drag to rotate</span><span aria-hidden="true">🌀</span></div>
           <div class="ring" aria-hidden="true"></div>
           <div class="tilt" data-tilt-soft>
             <canvas id="turn" width="640" height="480" role="img" aria-label="" tabindex="0"></canvas>
             <img id="fallback" class="fallback" alt="Portrait of Muhamad Fauzan Al Farikhi" hidden>
           </div>
-          <p class="stage__hint" aria-hidden="true">360° · drag to rotate</p>
           <div class="ctrl" role="group" aria-label="3D portrait controls">
             <button type="button" id="pp" class="ctrl__btn" aria-pressed="false">Pause</button>
             <span class="ctrl__sep" aria-hidden="true"></span>
@@ -129,14 +133,13 @@
               <output id="angleOut" for="angle">000°</output>
             </label>
           </div>
+          <p class="clock"><span class="clock__dot" aria-hidden="true"></span><span id="city"></span> <time id="clock" datetime=""></time></p>
         </div>
       </div>
-
-      <div class="hero__foot">
-        <p class="clock"><span class="clock__dot" aria-hidden="true"></span><span id="city"></span> <time id="clock" datetime=""></time></p>
-        <p class="scrollcue" aria-hidden="true">Scroll</p>
-      </div>
     </section>
+
+    <!-- MARQUEE skill (dari content.js → skills[].keywords) -->
+    <section class="marquee" id="marquee" aria-label="Skills and tools"></section>
 
     <!-- AFFILIATIONS -->
     <section class="aff" aria-label="Affiliations">
@@ -177,9 +180,10 @@
     <nav class="foot__nav" aria-label="More pages"><a href="/projects/">Projects</a><a href="/achievements/">Achievements</a><a href="/writing/">Writing</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></nav>
   </footer>
 
-  <script src="content.js?v=20261101"></script>
-  <script src="motion.js?v=20261101"></script>
-  <script src="app.js?v=20261101"></script>
+  <script src="theme.js?v=20261202"></script>
+  <script src="content.js?v=20261202"></script>
+  <script src="motion.js?v=20261202"></script>
+  <script src="app.js?v=20261202"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bf16e1e51c5b46dea311ddee54bcda96"}'></script>
   <!-- End Cloudflare Web Analytics -->

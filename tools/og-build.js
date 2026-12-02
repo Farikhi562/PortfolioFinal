@@ -22,7 +22,7 @@ const html = it => `<!doctype html><meta charset="utf-8"><style>
 </style><div class="c"></div><p class="k">${esc(it.kicker)}</p><h1 class="t">${esc(it.title)}</h1><p class="m">FA<i>.</i></p><p class="n">frikhii.my.id</p><p class="s">Muhamad Fauzan Al Farikhi</p>`;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  const b = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined }), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   for (const it of items) {
     const f = path.join(ROOT, "tools", ".og.html"); fs.writeFileSync(f, html(it));
     await p.goto("file://" + f); await p.evaluate(() => document.fonts.ready);
