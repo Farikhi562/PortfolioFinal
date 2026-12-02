@@ -186,9 +186,38 @@
     scope.querySelectorAll("[data-tilt-soft]").forEach(function (el) { Motion.tilt(el, { max: 5, area: el.closest("[data-tilt-area]") || el.parentElement }); });
     scope.querySelectorAll("[data-magnetic]").forEach(Motion.magnetic);
     scope.querySelectorAll(".glow").forEach(Motion.glow);
+    scope.querySelectorAll("video[data-bgvideo]").forEach(Motion.bgVideo);
     Motion.parallax(scope);
     Motion.reveal(scope);
     schedule();
+  };
+
+  /* ---------- Video loop abstrak di hero: pause di luar layar/tab, mati di
+     reduced-motion atau Save-Data (CSS juga menyembunyikannya lewat kelas ini),
+     pilih sumber potret di layar sempit/tinggi. ---------- */
+  Motion.bgVideo = function (v) {
+    if (v.__bg) return; v.__bg = true;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (saveData) root.classList.add("save-data");
+    if (Motion.reduced || saveData) { v.pause(); return; }
+    var base = v.getAttribute("data-bgvideo");
+    function sources(tag) {
+      return '<source src="' + base + "-" + tag + '.webm" type="video/webm"><source src="' + base + "-" + tag + '.mp4" type="video/mp4">';
+    }
+    var tag = "1280x720";
+    function applyTag(next) {
+      if (next === tag) return; tag = next;
+      var playing = !v.paused;
+      v.innerHTML = sources(tag); v.poster = base + "-" + tag + ".jpg"; v.load();
+      if (playing) v.play().catch(function () {});
+    }
+    function pickTag() { applyTag(window.matchMedia("(max-aspect-ratio:4/5)").matches ? "720x1280" : "1280x720"); }
+    pickTag();
+    var rT; window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(pickTag, 250); });
+    var vis = true, inView = true;
+    function sync() { if (vis && inView) v.play().catch(function () {}); else v.pause(); }
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.1 }).observe(v);
+    Motion.onVisibility(function (visible) { vis = visible; sync(); });
   };
 
   window.Motion = Motion;

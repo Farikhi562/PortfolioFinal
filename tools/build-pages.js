@@ -89,10 +89,10 @@ function layout(o) {
   const homeHref = lang === "id" ? "/id/" : "/";
   const crumbHtml = crumbs.length > 1 ? '<nav class="crumbs" aria-label="' + esc(T.breadcrumb) + '"><ol>' + crumbs.map((c, i) =>
     "<li>" + (i < crumbs.length - 1 ? '<a href="' + c[1] + '">' + esc(c[0]) + "</a>" : '<span aria-current="page">' + esc(c[0]) + "</span>") + "</li>").join("") + "</ol></nav>" : "";
-  return '<!doctype html>\n<html lang="' + T.htmlLang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+  return '<!doctype html>\n<html lang="' + T.htmlLang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     "<title>" + esc(o.title) + "</title>\n" +
     '<meta name="description" content="' + esc(o.desc) + '">\n<meta name="author" content="Muhamad Fauzan Al Farikhi">\n' +
-    '<meta name="robots" content="' + (o.robots || "index,follow,max-image-preview:large") + '">\n<meta name="theme-color" content="#0A0A09">\n' +
+    '<meta name="robots" content="' + (o.robots || "index,follow,max-image-preview:large") + '">\n<meta name="theme-color" content="#0E0E12">\n' +
     '<link rel="canonical" href="' + canonical + '">\n' +
     (o.robots && o.robots.indexOf("noindex") >= 0 ? "" :
       '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n<link rel="alternate" hreflang="id" href="' + idUrl + '">\n<link rel="alternate" hreflang="x-default" href="' + enUrl + '">\n') +
@@ -103,14 +103,15 @@ function layout(o) {
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(o.title) + '">\n<meta name="twitter:description" content="' + esc(o.desc) + '">\n<meta name="twitter:image" content="' + ogImg + '">\n' +
     (o.extraHead || "") +
     '<script type="application/ld+json">' + jsonld(ld[0]) + "</script>\n" +
-    '<link rel="preload" href="/assets/fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/pages.css">\n</head>\n<body>\n' +
+    '<script>document.documentElement.className+=" js";try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>\n' +
+    '<link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/pages.css">\n</head>\n<body>\n' +
     '<a class="skip" href="#main">' + esc(T.skip) + "</a>\n" +
     '<header class="pnav"><a class="pnav__mark" href="' + homeHref + '" aria-label="' + esc(T.portfolio) + ' — Muhamad Fauzan Al Farikhi">FA<span>.</span></a>' +
-    '<nav class="pnav__links" aria-label="Primary">' + nav + '<a class="pnav__lang" href="' + url(alt, o.path === "/" ? "/" : o.path).replace(/^\/id\/\/$/, "/id/") + '" hreflang="' + alt + '" lang="' + alt + '" title="' + esc(T.langName) + '">' + esc(T.langShort) + "</a></nav></header>\n" +
+    '<nav class="pnav__links" aria-label="Primary">' + nav + '<a class="pnav__lang" href="' + url(alt, o.path === "/" ? "/" : o.path).replace(/^\/id\/\/$/, "/id/") + '" hreflang="' + alt + '" lang="' + alt + '" title="' + esc(T.langName) + '">' + esc(T.langShort) + '</a><button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Light mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' + "</nav></header>\n" +
     '<main id="main">\n' + crumbHtml + o.body + "\n</main>\n" +
     '<footer class="pfoot"><div class="pfoot__in"><p class="pfoot__t">' + esc(T.contact) + '</p><p class="pfoot__l">' + esc(T.contactLead) + '</p>' +
     '<ul class="pfoot__links"><li><a href="mailto:' + esc(P.email) + '">' + esc(T.email) + '</a></li><li><a href="' + esc(P.linkedin) + '" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="' + esc(P.github) + '" target="_blank" rel="noopener me">GitHub</a></li><li><a href="' + esc(P.instagram.url) + '" target="_blank" rel="noopener me">Instagram</a></li><li><a href="/' + esc(P.cv.file) + '">' + esc(T.cv) + '</a></li></ul>' +
-    '<p class="pfoot__c">© 2026 Muhamad Fauzan Al Farikhi · <a href="' + homeHref + '">' + esc(T.fullPortfolio) + "</a></p></div></footer>\n" + CF_BEACON + "</body>\n</html>\n";
+    '<p class="pfoot__c">© 2026 Muhamad Fauzan Al Farikhi · <a href="' + homeHref + '">' + esc(T.fullPortfolio) + "</a></p></div></footer>\n" + CF_BEACON + '<script src="/theme.js"></script></body>\n</html>\n';
 }
 
 function register(lang, p, title, kicker, ogOverride) {
