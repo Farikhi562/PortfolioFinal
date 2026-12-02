@@ -8,17 +8,17 @@ const items = JSON.parse(fs.readFileSync(path.join(__dirname, "og-manifest.json"
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const F = "file://" + path.join(ROOT, "assets", "fonts") + "/";
 const html = it => `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:A;font-weight:900;src:url(${F}archivo-latin-900-normal.woff2)}
-@font-face{font-family:A;font-weight:700;src:url(${F}archivo-latin-700-normal.woff2)}
-@font-face{font-family:S;font-style:italic;src:url(${F}instrument-serif-latin-400-italic.woff2)}
-@font-face{font-family:D;font-weight:500;src:url(${F}dm-sans-latin-500-normal.woff2)}
-*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#0A0A09;color:#ECE9E1;font-family:D;position:relative;overflow:hidden}
-.c{position:absolute;right:-170px;top:-170px;width:560px;height:560px;border-radius:50%;background:#EE4B3B}
-.k{position:absolute;left:72px;top:72px;font:700 24px A;letter-spacing:.16em;color:#EE4B3B}
-.t{position:absolute;left:72px;right:72px;top:150px;font:900 ${it.title.length > 70 ? 54 : it.title.length > 38 ? 66 : 84}px/1.04 A;letter-spacing:-.025em}
-.m{position:absolute;left:72px;bottom:64px;font:900 44px A}.m i{color:#EE4B3B;font-style:normal}
-.n{position:absolute;left:150px;bottom:72px;font:500 24px D;color:#999993}
-.s{position:absolute;right:72px;bottom:68px;font:400 34px S;font-style:italic;color:#ECE9E1}
+@font-face{font-family:A;font-weight:700;src:url(${F}space-grotesk-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(${F}space-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:D;font-weight:500;src:url(${F}inter-latin-500-normal.woff2)}
+@font-face{font-family:D;font-weight:400;src:url(${F}inter-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#0E0E12;color:#F5F5F7;font-family:D;position:relative;overflow:hidden}
+.c{position:absolute;right:-170px;top:-170px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#C6FF3D,#9B85FF 70%);opacity:.9}
+.k{position:absolute;left:72px;top:72px;font:700 24px A;letter-spacing:.06em;color:#C6FF3D}
+.t{position:absolute;left:72px;right:72px;top:150px;font:700 ${it.title.length > 70 ? 54 : it.title.length > 38 ? 66 : 84}px/1.08 A;letter-spacing:-.02em}
+.m{position:absolute;left:72px;bottom:64px;font:700 44px A}.m i{color:#C6FF3D;font-style:normal}
+.n{position:absolute;left:150px;bottom:72px;font:500 24px D;color:#A1A1AA}
+.s{position:absolute;right:72px;bottom:68px;font:500 32px A;color:#F5F5F7}
 </style><div class="c"></div><p class="k">${esc(it.kicker)}</p><h1 class="t">${esc(it.title)}</h1><p class="m">FA<i>.</i></p><p class="n">frikhii.my.id</p><p class="s">Muhamad Fauzan Al Farikhi</p>`;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
