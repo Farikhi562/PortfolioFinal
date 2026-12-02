@@ -125,7 +125,26 @@ const pill = (p, lang) => '<span class="pill pill--' + p.status.toLowerCase() + 
 
 /* ---------- Blok isi dipakai ulang ---------- */
 function blocks(list, subs) {
-  return list.map(b => b.h ? "<h2>" + esc(b.h) + "</h2>" : b.p ? "<p>" + md(b.p, subs) + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + md(x, subs) + "</li>").join("") + "</ul>" : "").join("\n");
+  return list.map(b => b.h ? "<h2>" + esc(b.h) + "</h2>" : b.p ? "<p>" + md(b.p, subs) + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + md(x, subs) + "</li>").join("") + "</ul>"
+    : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
+}
+/* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda, kartu sumber data, linimasa. */
+function richStats(s, subs) {
+  return '<dl class="stats">' + s.map(x => "<div><dt>" + esc(x[1]) + "</dt><dd>" + esc(x[0]) + (x[2] ? "<small>" + md(x[2], subs) + "</small>" : "") + "</dd></div>").join("") + "</dl>";
+}
+function richQuote(q, subs) {
+  return '<figure class="rq"><figcaption>' + esc(q.k) + "</figcaption><blockquote><p>" + md(q.t, subs) + "</p></blockquote></figure>";
+}
+function richLag(l) {  // batang ilustratif (bukan data): tinggi = kekuatan hubungan yang dihipotesiskan
+  return '<figure class="lag"><figcaption><span>' + esc(l.k) + "</span><small>" + esc(l.note) + '</small></figcaption><ol class="lag__bars">' +
+    l.bars.map(x => '<li' + (x.hot ? ' class="is-hot"' : "") + ' style="--h:' + x.v + '"><span class="lag__bar" aria-hidden="true"></span><b>' + esc(x.d) + "</b><small>" + esc(x.t) + "</small></li>").join("") +
+    '</ol><p class="lag__axis"><span>' + esc(l.from) + '</span><i aria-hidden="true"></i><span>' + esc(l.to) + "</span></p></figure>";
+}
+function richSrc(s, subs) {
+  return '<ul class="src">' + s.map(x => '<li><p class="src__k">' + esc(x.k) + "</p><h3>" + esc(x.t) + "</h3><p>" + md(x.d, subs) + "</p></li>").join("") + "</ul>";
+}
+function richSteps(s) {
+  return '<ol class="steps">' + s.items.map((x, i) => '<li class="' + (i < s.at ? "is-done" : i === s.at ? "is-now" : "") + '"' + (i === s.at ? ' aria-current="step"' : "") + "><b>" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></li>").join("") + "</ol>";
 }
 function field(T, title, v) {
   if (v == null) return '<section class="fld"><h2>' + esc(title) + '</h2><p class="tbd">' + esc(T.tbd) + "</p></section>";
@@ -214,9 +233,10 @@ function articlePage(lang, a) {
   const ogKey = register(lang, pth, t.title, T.writing.toUpperCase() + " · " + a.read + " " + T.minRead.toUpperCase());
   const subs = { "URL_ICBC": D.ACH_PAGES["icbc-2026"].url };
   const dateStr = new Date(a.date + "T00:00:00Z").toLocaleDateString(lang === "id" ? "id-ID" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-  let body = '<article class="pg pg--art"><header class="ph"><p class="ph__k">' + esc(T.writing) + '</p><h1>' + esc(t.title) + '</h1><p class="ph__m"><span>' + esc(T.by) + " Muhamad Fauzan Al Farikhi</span><span><time datetime=\"" + a.date + '">' + esc(dateStr) + "</time></span><span>" + a.read + " " + esc(T.minRead) + '</span></p><p class="ph__lede">' + esc(t.desc) + "</p></header><div class=\"pc\">";
+  let body = '<article class="pg pg--art"><header class="ph"><p class="ph__k">' + esc(T.writing) + '</p><h1>' + esc(t.title) + '</h1><p class="ph__m"><span>' + esc(T.by) + " Muhamad Fauzan Al Farikhi</span><span><time datetime=\"" + a.date + '">' + esc(dateStr) + "</time></span><span>" + a.read + " " + esc(T.minRead) + "</span>" + (t.badge ? '<span class="pill pill--ongoing"><i></i>' + esc(t.badge) + "</span>" : "") + '</p><p class="ph__lede">' + esc(t.desc) + "</p></header><div class=\"pc\">";
   body += blocks(t.body, subs);
   const pr = a.project ? C.projects.find(p => p.id === a.project) : null, rel = pr ? [[pr.name, url(lang, "/projects/" + pr.id + "/")]] : [];
+  if (a.relProject) { const rp = C.projects.find(p => p.id === a.relProject); if (rp) rel.push([rp.name, url(lang, "/projects/" + rp.id + "/")]); }
   if (a.ach) rel.push([D.ACH_PAGES[a.ach][lang].h1, url(lang, "/achievements/" + a.ach + "/")]);
   rel.push([T.allWriting, url(lang, "/writing/")]);
   body += '<aside class="rel"><h2>' + esc(T.related) + "</h2><ul>" + rel.map(r => '<li><a href="' + r[1] + '">' + esc(r[0]) + "</a></li>").join("") + "</ul></aside></div></article>";
