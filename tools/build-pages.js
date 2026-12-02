@@ -216,13 +216,13 @@ function articlePage(lang, a) {
   const dateStr = new Date(a.date + "T00:00:00Z").toLocaleDateString(lang === "id" ? "id-ID" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   let body = '<article class="pg pg--art"><header class="ph"><p class="ph__k">' + esc(T.writing) + '</p><h1>' + esc(t.title) + '</h1><p class="ph__m"><span>' + esc(T.by) + " Muhamad Fauzan Al Farikhi</span><span><time datetime=\"" + a.date + '">' + esc(dateStr) + "</time></span><span>" + a.read + " " + esc(T.minRead) + '</span></p><p class="ph__lede">' + esc(t.desc) + "</p></header><div class=\"pc\">";
   body += blocks(t.body, subs);
-  const pr = C.projects.find(p => p.id === a.project), rel = [[pr.name, url(lang, "/projects/" + pr.id + "/")]];
+  const pr = a.project ? C.projects.find(p => p.id === a.project) : null, rel = pr ? [[pr.name, url(lang, "/projects/" + pr.id + "/")]] : [];
   if (a.ach) rel.push([D.ACH_PAGES[a.ach][lang].h1, url(lang, "/achievements/" + a.ach + "/")]);
   rel.push([T.allWriting, url(lang, "/writing/")]);
   body += '<aside class="rel"><h2>' + esc(T.related) + "</h2><ul>" + rel.map(r => '<li><a href="' + r[1] + '">' + esc(r[0]) + "</a></li>").join("") + "</ul></aside></div></article>";
   const ldo = [{ "@type": "BlogPosting", "@id": abs(lang, pth) + "#article", headline: t.title.length > 110 ? t.title.slice(0, 107) + "…" : t.title, description: t.desc, inLanguage: lang, url: abs(lang, pth), mainEntityOfPage: abs(lang, pth),
     datePublished: a.date, dateModified: BUILD_DATE, author: Object.assign({}, personRef, { sameAs: [P.linkedin, P.github] }), publisher: personRef, image: [BASE + "/assets/og/" + ogKey + ".jpg"],
-    about: { "@type": "CreativeWork", name: pr.name, url: abs(lang, "/projects/" + pr.id + "/") } }];
+    about: pr ? { "@type": "CreativeWork", name: pr.name, url: abs(lang, "/projects/" + pr.id + "/") } : undefined }];
   write((lang === "id" ? "id/" : "") + "writing/" + a.slug + "/index.html", layout({ lang, path: pth, title: t.seo || t.title, desc: t.desc, h1: t.title, body, og: ogKey, ogType: "article", ld: ldo, section: url(lang, "/writing/"),
     extraHead: '<meta property="article:published_time" content="' + a.date + '">\n<meta property="article:author" content="Muhamad Fauzan Al Farikhi">\n',
     crumbs: [[T.home, lang === "id" ? "/id/" : "/"], [T.writing, url(lang, "/writing/")], [t.title, url(lang, pth)]] })); track(pth);
