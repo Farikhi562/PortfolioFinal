@@ -348,6 +348,7 @@ window.CONTENT = {
   ],
 
   publications: [
+    { title: "Coming soon: hotspots and PM2.5 in Palangka Raya, my first research paper", publisher: "frikhii.my.id", year: 2026, url: "/writing/hotspots-pm25-palangka-raya-coming-soon/", internal: true },
     { title: "NEXA-Sphere: an AI-SaaS concept for multi-outlet F&B inventory, and the road to ICBC 2026 Top 4", publisher: "frikhii.my.id", year: 2026, url: "/writing/nexa-sphere-icbc-2026/", internal: true },
     { title: "BreathSafe: a clip-on PM2.5 monitor for ojol drivers (STACK 2026 by GDGoC ITB)", publisher: "frikhii.my.id", year: 2026, url: "/writing/breathsafe-pm25-monitor-ojol/", internal: true },
     { title: "My 2026 learning path: from Python fundamentals to data science and cloud AI", publisher: "frikhii.my.id", year: 2026, url: "/writing/python-to-ai-learning-path-2026/", internal: true },
