@@ -55,7 +55,7 @@ const GROUP_EN = { "Kompetisi": "Competition", "Kursus": "Course", "Olimpiade": 
 /* ---------- Terjemahan Indonesia: profil ---------- */
 const ID_PERSON = {
   tagline: "Saya tidak hanya membangun teknologi. Saya membangun apa yang akan menjalankan masa depan.",
-  roles: ["Entrepreneur", "Product Management", "Data Scientist"],
+  roles: ["AI Enthusiast", "Data Explorer", "Researcher"],
   edu: "Mahasiswa Informatika · Semester 3 · Universitas Gunadarma · 2025–sekarang",
   bio: [
     "Saya mahasiswa Informatika Universitas Gunadarma, berkuliah sejak 2025 dan kini di semester 3, sekaligus founder dan antusias di bidang teknologi, dengan fokus pada Product Management, AI Engineering & Data Science, dan Software Development. Saya senang mengubah masalah yang rumit menjadi solusi praktis dengan memadukan rekayasa, pemikiran strategis, dan pemahaman mendalam tentang kebutuhan pengguna. Bagi saya, teknologi bukan sekadar menulis kode, tetapi menciptakan sesuatu yang bermakna, skalabel, dan berdampak.",
@@ -230,7 +230,7 @@ const ARTICLES = [
     en: {
       title: "In progress: hotspots and PM2.5 air quality in Palangka Raya, my first research paper",
       seo: "In Progress: Hotspots and PM2.5 AQI in Palangka Raya",
-      desc: "An update on my first independent research paper. The draft now reaches its conclusions: fire hotspots around Palangka Raya are strongly correlated with the city's daily PM2.5 AQI during the 2026 fire season.",
+      desc: "Draft complete: fire hotspots around Palangka Raya strongly track daily PM2.5 AQI in the 2026 fire season (ρ up to 0.807).",
       badge: "Research in progress",
       body: [
         { h: "Why this topic" },
@@ -263,7 +263,7 @@ const ARTICLES = [
     id: {
       title: "Sedang ditulis: titik panas dan kualitas udara PM2.5 di Palangka Raya, makalah riset pertama saya",
       seo: "Sedang Ditulis: Titik Panas dan AQI PM2.5 di Palangka Raya",
-      desc: "Perkembangan makalah riset mandiri pertama saya. Drafnya sudah sampai kesimpulan: jumlah titik panas di sekitar Palangka Raya berkorelasi kuat dengan AQI PM2.5 harian selama musim karhutla 2026.",
+      desc: "Draf selesai: titik panas di sekitar Palangka Raya berkorelasi kuat dengan AQI PM2.5 harian selama karhutla 2026 (ρ hingga 0,807).",
       badge: "Riset sedang berjalan",
       body: [
         { h: "Kenapa topik ini" },
