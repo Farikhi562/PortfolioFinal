@@ -109,8 +109,21 @@
     mqSec.appendChild(mqBtn);
   }
 
-  /* ---------- Section shells ---------- */
-  document.querySelectorAll("[data-sec]").forEach(function (sec) {
+  /* ---------- Hero, nav, afiliasi, marquee: wire animasi sekarang juga (tidak menunggu
+     section-section di bawah, yang baru dibangun bertahap sebentar lagi). ---------- */
+  M.init(document);
+  M.heroIntro();
+
+  /* ---------- Section shells ----------
+     Dibangun satu-persatu lewat requestIdleCallback (bukan satu forEach sinkron besar):
+     di HP kelas bawah, membangun 9 section sekaligus adalah satu "long task" yang berat
+     (bikin skor Lighthouse TBT jelek dan halaman terasa macet sesaat). Dipecah begini,
+     browser bisa menyisipkan paint/input di sela-sela tiap section. Tiap section baru
+     diikuti M.init(sec) sendiri supaya reveal/tilt/magnetic kontennya tetap kepasang
+     (M.init(document) untuk hero/nav/afiliasi/marquee sudah dijalankan lebih awal). */
+  var secQueue = Array.prototype.slice.call(document.querySelectorAll("[data-sec]"));
+  var ric = window.requestIdleCallback || function (fn) { return setTimeout(fn, 0); };
+  function buildOneSection(sec) {
     var k = sec.dataset.sec, S = C.sections[k];
     var label = el("p", "sec__label"); label.setAttribute("data-reveal", "");
     var b = el("b", null, S.no); label.appendChild(b); label.appendChild(document.createTextNode(" / " + S.label.toUpperCase()));
@@ -122,7 +135,24 @@
       sec.appendChild(hint);
     }
     sec.setAttribute("data-stagger", "");
-  });
+    /* document, bukan sec: data-stagger ada di sec sendiri, dan querySelectorAll tidak
+       pernah mencocokkan elemen pemanggilnya sendiri. M.init idempoten (flag __seen/__tilt/dst),
+       jadi section yang sudah kepasang sebelumnya tidak diproses ulang. */
+    M.init(document);
+  }
+  function buildNextSection() {
+    var sec = secQueue.shift(); if (!sec) return;
+    buildOneSection(sec);
+    if (secQueue.length) ric(buildNextSection, { timeout: 200 });
+  }
+  /* "person" & "craft" ada tepat di bawah hero dan bisa saja sudah kelihatan sebagian
+     tanpa scroll (hero tidak lagi dipaksa 100vh) -> bangun langsung, tanpa jeda, biar
+     tidak ada lompatan layout (CLS) di konten yang sudah di layar. Sisanya (lebih jauh
+     di bawah, pasti belum terlihat) baru digilir lewat requestIdleCallback. */
+  while (secQueue.length && (secQueue[0].dataset.sec === "person" || secQueue[0].dataset.sec === "craft")) {
+    buildOneSection(secQueue.shift());
+  }
+  ric(buildNextSection, { timeout: 200 });
 
   $("#footTxt").textContent = "© 2026 " + P.first + " " + P.last + " · " + P.city;
 
@@ -847,9 +877,4 @@
     var s = el("span", null, "↗"); s.setAttribute("aria-hidden", "true"); big.appendChild(s);
     box.appendChild(ul); box.appendChild(big); sec.appendChild(box);
   }
-
-
-  /* ---------- Mulai animasi ---------- */
-  M.init(document);
-  M.heroIntro();
 })();
