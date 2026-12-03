@@ -819,7 +819,15 @@
     stage.addEventListener("pointerup", function (e) { if (sx == null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else if (Math.abs(dx) < 6) openItem(); });
     stage.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); openItem(); } });
     stage.appendChild(slide(0)); label(0);
-    G.forEach(function (g) { var p = new Image(); p.src = g.src; });
+    /* Pra-muat semua foto galeri (buat transisi ←/→ mulus) HANYA saat galeri sudah
+       dekat layar, bukan sejak halaman dibuka — section ini jauh di bawah dan foto-fotonya
+       bisa >1 MB totalnya. Dilewati sepenuhnya kalau Data Saver aktif. */
+    function prefetchGallery() { G.forEach(function (g) { var p = new Image(); p.src = g.src; }); }
+    if (navigator.connection && navigator.connection.saveData) { /* lewati */ }
+    else if ("IntersectionObserver" in window) {
+      var galIO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { galIO.disconnect(); prefetchGallery(); } }, { rootMargin: "600px 0px" });
+      galIO.observe(box);
+    } else prefetchGallery();
   }
 
   /* ---------- 07 / Connect ---------- */
