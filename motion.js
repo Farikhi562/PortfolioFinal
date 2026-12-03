@@ -29,8 +29,8 @@
     if (el.__shown) return; el.__shown = true;
     if (Motion.reduced || !el.animate) { showNow(el); return; }
     var a = el.animate(
-      [{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 900, delay: delay || 0, easing: EASE, fill: "both" }
+      [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 500, delay: delay || 0, easing: EASE, fill: "both" }
     );
     a.onfinish = function () { showNow(el); try { a.cancel(); } catch (e) {} };
   }
@@ -44,7 +44,7 @@
         var el = e.target;
         var base = parseInt(el.getAttribute("data-reveal-delay") || "0", 10);
         var idx = el.__stagger != null ? el.__stagger : i;
-        playReveal(el, base + idx * 90);
+        playReveal(el, base + idx * 70);
         io.unobserve(el);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
@@ -73,7 +73,7 @@
     if (Motion.reduced || !document.body.animate) { lines.forEach(clear); roles.forEach(clear); return; }
     lines.forEach(function (el, i) {
       var a = el.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }],
-        { duration: 1100, delay: 150 + i * 140, easing: EASE, fill: "both" });
+        { duration: 800, delay: 120 + i * 110, easing: EASE, fill: "both" });
       a.onfinish = function () { clear(el); try { a.cancel(); } catch (e) {} };
     });
     roles.forEach(function (el, i) {
@@ -110,6 +110,17 @@
       inside = true; kick();
     });
     area.addEventListener("pointerleave", function () { tx = 0; ty = 0; inside = false; kick(); });
+  };
+
+  /* ---------- Glow mengikuti kursor (.glow → --gx/--gy) ---------- */
+  Motion.glow = function (el) {
+    if (!Motion.finePointer || el.__glow) return; el.__glow = true;
+    el.addEventListener("pointermove", function (e) {
+      if (Motion.reduced) return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--gx", (e.clientX - r.left).toFixed(0) + "px");
+      el.style.setProperty("--gy", (e.clientY - r.top).toFixed(0) + "px");
+    }, { passive: true });
   };
 
   /* ---------- Magnetic ---------- */
@@ -174,9 +185,39 @@
     scope.querySelectorAll("[data-tilt]").forEach(function (el) { Motion.tilt(el, { max: 8, glare: true }); });
     scope.querySelectorAll("[data-tilt-soft]").forEach(function (el) { Motion.tilt(el, { max: 5, area: el.closest("[data-tilt-area]") || el.parentElement }); });
     scope.querySelectorAll("[data-magnetic]").forEach(Motion.magnetic);
+    scope.querySelectorAll(".glow").forEach(Motion.glow);
+    scope.querySelectorAll("video[data-bgvideo]").forEach(Motion.bgVideo);
     Motion.parallax(scope);
     Motion.reveal(scope);
     schedule();
+  };
+
+  /* ---------- Video loop abstrak di hero: pause di luar layar/tab, mati di
+     reduced-motion atau Save-Data (CSS juga menyembunyikannya lewat kelas ini),
+     pilih sumber potret di layar sempit/tinggi. ---------- */
+  Motion.bgVideo = function (v) {
+    if (v.__bg) return; v.__bg = true;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (saveData) root.classList.add("save-data");
+    if (Motion.reduced || saveData) { v.pause(); return; }
+    var base = v.getAttribute("data-bgvideo");
+    function sources(tag) {
+      return '<source src="' + base + "-" + tag + '.webm" type="video/webm"><source src="' + base + "-" + tag + '.mp4" type="video/mp4">';
+    }
+    var tag = "1280x720";
+    function applyTag(next) {
+      if (next === tag) return; tag = next;
+      var playing = !v.paused;
+      v.innerHTML = sources(tag); v.poster = base + "-" + tag + ".jpg"; v.load();
+      if (playing) v.play().catch(function () {});
+    }
+    function pickTag() { applyTag(window.matchMedia("(max-aspect-ratio:4/5)").matches ? "720x1280" : "1280x720"); }
+    pickTag();
+    var rT; window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(pickTag, 250); });
+    var vis = true, inView = true;
+    function sync() { if (vis && inView) v.play().catch(function () {}); else v.pause(); }
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.1 }).observe(v);
+    Motion.onVisibility(function (visible) { vis = visible; sync(); });
   };
 
   window.Motion = Motion;

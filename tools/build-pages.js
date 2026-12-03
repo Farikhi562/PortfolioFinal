@@ -89,10 +89,10 @@ function layout(o) {
   const homeHref = lang === "id" ? "/id/" : "/";
   const crumbHtml = crumbs.length > 1 ? '<nav class="crumbs" aria-label="' + esc(T.breadcrumb) + '"><ol>' + crumbs.map((c, i) =>
     "<li>" + (i < crumbs.length - 1 ? '<a href="' + c[1] + '">' + esc(c[0]) + "</a>" : '<span aria-current="page">' + esc(c[0]) + "</span>") + "</li>").join("") + "</ol></nav>" : "";
-  return '<!doctype html>\n<html lang="' + T.htmlLang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+  return '<!doctype html>\n<html lang="' + T.htmlLang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     "<title>" + esc(o.title) + "</title>\n" +
     '<meta name="description" content="' + esc(o.desc) + '">\n<meta name="author" content="Muhamad Fauzan Al Farikhi">\n' +
-    '<meta name="robots" content="' + (o.robots || "index,follow,max-image-preview:large") + '">\n<meta name="theme-color" content="#0A0A09">\n' +
+    '<meta name="robots" content="' + (o.robots || "index,follow,max-image-preview:large") + '">\n<meta name="theme-color" content="#0E0E12">\n' +
     '<link rel="canonical" href="' + canonical + '">\n' +
     (o.robots && o.robots.indexOf("noindex") >= 0 ? "" :
       '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n<link rel="alternate" hreflang="id" href="' + idUrl + '">\n<link rel="alternate" hreflang="x-default" href="' + enUrl + '">\n') +
@@ -103,14 +103,15 @@ function layout(o) {
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(o.title) + '">\n<meta name="twitter:description" content="' + esc(o.desc) + '">\n<meta name="twitter:image" content="' + ogImg + '">\n' +
     (o.extraHead || "") +
     '<script type="application/ld+json">' + jsonld(ld[0]) + "</script>\n" +
-    '<link rel="preload" href="/assets/fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/pages.css">\n</head>\n<body>\n' +
+    '<script>document.documentElement.className+=" js";try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>\n' +
+    '<link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/pages.css">\n</head>\n<body>\n' +
     '<a class="skip" href="#main">' + esc(T.skip) + "</a>\n" +
     '<header class="pnav"><a class="pnav__mark" href="' + homeHref + '" aria-label="' + esc(T.portfolio) + ' — Muhamad Fauzan Al Farikhi">FA<span>.</span></a>' +
-    '<nav class="pnav__links" aria-label="Primary">' + nav + '<a class="pnav__lang" href="' + url(alt, o.path === "/" ? "/" : o.path).replace(/^\/id\/\/$/, "/id/") + '" hreflang="' + alt + '" lang="' + alt + '" title="' + esc(T.langName) + '">' + esc(T.langShort) + "</a></nav></header>\n" +
+    '<nav class="pnav__links" aria-label="Primary">' + nav + '<a class="pnav__lang" href="' + url(alt, o.path === "/" ? "/" : o.path).replace(/^\/id\/\/$/, "/id/") + '" hreflang="' + alt + '" lang="' + alt + '" title="' + esc(T.langName) + '">' + esc(T.langShort) + '</a><button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Light mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' + "</nav></header>\n" +
     '<main id="main">\n' + crumbHtml + o.body + "\n</main>\n" +
     '<footer class="pfoot"><div class="pfoot__in"><p class="pfoot__t">' + esc(T.contact) + '</p><p class="pfoot__l">' + esc(T.contactLead) + '</p>' +
     '<ul class="pfoot__links"><li><a href="mailto:' + esc(P.email) + '">' + esc(T.email) + '</a></li><li><a href="' + esc(P.linkedin) + '" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="' + esc(P.github) + '" target="_blank" rel="noopener me">GitHub</a></li><li><a href="' + esc(P.instagram.url) + '" target="_blank" rel="noopener me">Instagram</a></li><li><a href="/' + esc(P.cv.file) + '">' + esc(T.cv) + '</a></li></ul>' +
-    '<p class="pfoot__c">© 2026 Muhamad Fauzan Al Farikhi · <a href="' + homeHref + '">' + esc(T.fullPortfolio) + "</a></p></div></footer>\n" + CF_BEACON + "</body>\n</html>\n";
+    '<p class="pfoot__c">© 2026 Muhamad Fauzan Al Farikhi · <a href="' + homeHref + '">' + esc(T.fullPortfolio) + "</a></p></div></footer>\n" + CF_BEACON + '<script src="/theme.js"></script></body>\n</html>\n';
 }
 
 function register(lang, p, title, kicker, ogOverride) {
@@ -126,25 +127,45 @@ const pill = (p, lang) => '<span class="pill pill--' + p.status.toLowerCase() + 
 /* ---------- Blok isi dipakai ulang ---------- */
 function blocks(list, subs) {
   return list.map(b => b.h ? "<h2>" + esc(b.h) + "</h2>" : b.p ? "<p>" + md(b.p, subs) + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + md(x, subs) + "</li>").join("") + "</ul>"
-    : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
+    : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps)
+    : b.prog ? richProg(b.prog) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
 }
-/* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda, kartu sumber data, linimasa. */
+/* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda (data asli), kartu sumber data, linimasa, progres. */
 function richStats(s, subs) {
   return '<dl class="stats">' + s.map(x => "<div><dt>" + esc(x[1]) + "</dt><dd>" + esc(x[0]) + (x[2] ? "<small>" + md(x[2], subs) + "</small>" : "") + "</dd></div>").join("") + "</dl>";
 }
 function richQuote(q, subs) {
   return '<figure class="rq"><figcaption>' + esc(q.k) + "</figcaption><blockquote><p>" + md(q.t, subs) + "</p></blockquote></figure>";
 }
-function richLag(l) {  // batang ilustratif (bukan data): tinggi = kekuatan hubungan yang dihipotesiskan
-  return '<figure class="lag"><figcaption><span>' + esc(l.k) + "</span><small>" + esc(l.note) + '</small></figcaption><ol class="lag__bars">' +
-    l.bars.map(x => '<li' + (x.hot ? ' class="is-hot"' : "") + ' style="--h:' + x.v + '"><span class="lag__bar" aria-hidden="true"></span><b>' + esc(x.d) + "</b><small>" + esc(x.t) + "</small></li>").join("") +
-    '</ol><p class="lag__axis"><span>' + esc(l.from) + '</span><i aria-hidden="true"></i><span>' + esc(l.to) + "</span></p></figure>";
+/* l = { k, note, yMin, yMax, unit, from, to, series:[{label,cls}], bars:[{d,t,v:[v_series0,v_series1,...],hot,tag}] }
+   Tinggi batang = (nilai - yMin) / (yMax - yMin) * 100, jadi rentang sumbu Y bisa dibuat lebar (lihat yMin/yMax)
+   agar selisih kecil antar jeda tidak terlihat dramatis. Tabel di bawah grafik = versi teks, data persis sama. */
+function richLag(l) {
+  const span = l.yMax - l.yMin;
+  const pct = v => Math.max(2, Math.round((v - l.yMin) / span * 100));
+  const bars = l.bars.map(x => {
+    const vals = x.v.map((v, i) => '<i style="--h:' + pct(v) + '" data-s="' + i + '"></i>').join("");
+    return '<li' + (x.hot ? ' class="is-hot"' : "") + '><span class="lag__grp" aria-hidden="true">' + vals + "</span><b>" + esc(x.d)
+      + (x.tag ? ' <small class="lag__tag">' + esc(x.tag) + "</small>" : "") + "</b><small>" + esc(x.t) + "</small></li>";
+  }).join("");
+  const legend = l.series.map((s, i) => '<li data-k="' + i + '">' + esc(s.label) + "</li>").join("");
+  const thead = "<tr><th>" + esc(l.rowLabel || "") + "</th>" + l.bars.map(x => "<th>" + esc(x.d) + "</th>").join("") + "</tr>";
+  const rows = l.series.map((s, i) => "<tr><th>" + esc(s.label) + "</th>" + l.bars.map(x => "<td>" + esc(x.v[i].toFixed(3)) + "</td>").join("") + "</tr>").join("");
+  return '<figure class="lag"><figcaption><span>' + esc(l.k) + "</span><small>" + esc(l.note) + '</small></figcaption>' +
+    '<p class="lag__axis"><span>' + esc(l.yMax.toFixed(2)) + "</span><i aria-hidden=\"true\"></i><span>" + esc(l.yMin.toFixed(2)) + "</span></p>" +
+    '<ol class="lag__bars">' + bars + "</ol>" +
+    '<ul class="lag__legend">' + legend + "</ul>" +
+    '<p class="lag__axis"><span>' + esc(l.from) + '</span><i aria-hidden="true"></i><span>' + esc(l.to) + "</span></p>" +
+    '<div class="tbl lag__table"><table><caption class="sr">' + esc(l.k) + ", data lengkap</caption>" + thead + rows + "</table></div></figure>";
 }
 function richSrc(s, subs) {
   return '<ul class="src">' + s.map(x => '<li><p class="src__k">' + esc(x.k) + "</p><h3>" + esc(x.t) + "</h3><p>" + md(x.d, subs) + "</p></li>").join("") + "</ul>";
 }
 function richSteps(s) {
   return '<ol class="steps">' + s.items.map((x, i) => '<li class="' + (i < s.at ? "is-done" : i === s.at ? "is-now" : "") + '"' + (i === s.at ? ' aria-current="step"' : "") + "><b>" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></li>").join("") + "</ol>";
+}
+function richProg(items) {   // [{t, done}] — linimasa ringkas: Data ✓ · Analisis ✓ · Draf Bab 1–5 ✓ · Abstrak ⏳ · Preprint ⏳
+  return '<ul class="progress-line">' + items.map(x => "<li " + (x.done ? "data-done" : "data-pending") + ">" + (x.done ? "✓" : "⏳") + " " + esc(x.t) + "</li>").join("") + "</ul>";
 }
 function field(T, title, v) {
   if (v == null) return '<section class="fld"><h2>' + esc(title) + '</h2><p class="tbd">' + esc(T.tbd) + "</p></section>";

@@ -18,6 +18,34 @@
   $("#tagline").textContent = P.tagline;
   var rolesEl = $("#roles");
   P.roles.forEach(function (r) { rolesEl.appendChild(el("li", null, r)); });
+  /* Kata peran bergantian: satu putaran (< 5 detik) lalu berhenti; statis bila reduced-motion */
+  var rot = $("#rot");
+  if (M.reduced) rot.textContent = P.roles.join(" / ");
+  else {
+    var words = P.roles.map(function (r, i) { var w = el("span", "rot__w" + (i === 0 ? " is-on" : ""), r); rot.appendChild(w); return w; });
+    var ri = 0, steps = 0, rotT = setInterval(function () {
+      var prev = words[ri]; ri = (ri + 1) % words.length; steps++;
+      prev.classList.remove("is-on"); prev.classList.add("is-out");
+      words[ri].classList.remove("is-out"); words[ri].classList.add("is-on");
+      if (steps >= words.length) clearInterval(rotT);
+    }, 1600);
+  }
+  /* Chip "currently building": project pertama berstatus Ongoing */
+  var building = C.projects.filter(function (p) { return p.status === "Ongoing"; })[0];
+  if (building) $("#building").textContent = building.name; else $(".status").hidden = true;
+  /* Ikon sosial */
+  var ICON = {
+    GitHub: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+    LinkedIn: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    Email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'
+  };
+  var social = $("#social");
+  [["GitHub", P.github], ["LinkedIn", P.linkedin], ["Email", "mailto:" + P.email]].forEach(function (l) {
+    var a = el("a", "btn btn--line btn--icon"); a.href = l[1]; a.setAttribute("aria-label", l[0] + (l[0] === "Email" ? " " + P.email : " (tab baru)"));
+    if (l[1].indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener me"; }
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICON[l[0]] + "</svg>";
+    social.appendChild(a);
+  });
   /* Tombol Download CV (hanya dibuat jika file CV terdaftar di content.js) */
   if (P.cv && P.cv.file) {
     var cvBtn = el("a", "btn btn--line btn--cv"); cvBtn.href = P.cv.file; cvBtn.setAttribute("download", P.cv.filename || "");
@@ -63,8 +91,39 @@
   });
   aff.setAttribute("data-stagger", "");
 
-  /* ---------- Section shells ---------- */
-  document.querySelectorAll("[data-sec]").forEach(function (sec) {
+  /* ---------- Marquee skill (keywords dari content.js) ---------- */
+  var mqSec = $("#marquee");
+  if (mqSec) {
+    var kw = []; C.skills.forEach(function (s) { s.keywords.forEach(function (k) { if (kw.indexOf(k) < 0) kw.push(k); }); });
+    var half = Math.ceil(kw.length / 2);
+    [kw.slice(0, half), kw.slice(half)].forEach(function (row, r) {
+      var box = el("div", "mq" + (r ? " mq--rev" : ""));
+      for (var c = 0; c < 2; c++) {
+        var ul = el("ul", "mq__track"); if (c) ul.setAttribute("aria-hidden", "true");
+        row.forEach(function (k) { ul.appendChild(el("li", null, k)); }); box.appendChild(ul);
+      }
+      mqSec.appendChild(box);
+    });
+    var mqBtn = el("button", "mq__pause", "Pause"); mqBtn.type = "button"; mqBtn.setAttribute("aria-pressed", "false"); mqBtn.setAttribute("aria-label", "Pause skill ticker");
+    mqBtn.addEventListener("click", function () { var on = mqSec.classList.toggle("is-paused"); mqBtn.textContent = on ? "Play" : "Pause"; mqBtn.setAttribute("aria-pressed", on ? "true" : "false"); });
+    mqSec.appendChild(mqBtn);
+  }
+
+  /* ---------- Hero, nav, afiliasi, marquee: wire animasi sekarang juga (tidak menunggu
+     section-section di bawah, yang baru dibangun bertahap sebentar lagi). ---------- */
+  M.init(document);
+  M.heroIntro();
+
+  /* ---------- Section shells ----------
+     Dibangun satu-persatu lewat requestIdleCallback (bukan satu forEach sinkron besar):
+     di HP kelas bawah, membangun 9 section sekaligus adalah satu "long task" yang berat
+     (bikin skor Lighthouse TBT jelek dan halaman terasa macet sesaat). Dipecah begini,
+     browser bisa menyisipkan paint/input di sela-sela tiap section. Tiap section baru
+     diikuti M.init(sec) sendiri supaya reveal/tilt/magnetic kontennya tetap kepasang
+     (M.init(document) untuk hero/nav/afiliasi/marquee sudah dijalankan lebih awal). */
+  var secQueue = Array.prototype.slice.call(document.querySelectorAll("[data-sec]"));
+  var ric = window.requestIdleCallback || function (fn) { return setTimeout(fn, 0); };
+  function buildOneSection(sec) {
     var k = sec.dataset.sec, S = C.sections[k];
     var label = el("p", "sec__label"); label.setAttribute("data-reveal", "");
     var b = el("b", null, S.no); label.appendChild(b); label.appendChild(document.createTextNode(" / " + S.label.toUpperCase()));
@@ -76,7 +135,24 @@
       sec.appendChild(hint);
     }
     sec.setAttribute("data-stagger", "");
-  });
+    /* document, bukan sec: data-stagger ada di sec sendiri, dan querySelectorAll tidak
+       pernah mencocokkan elemen pemanggilnya sendiri. M.init idempoten (flag __seen/__tilt/dst),
+       jadi section yang sudah kepasang sebelumnya tidak diproses ulang. */
+    M.init(document);
+  }
+  function buildNextSection() {
+    var sec = secQueue.shift(); if (!sec) return;
+    buildOneSection(sec);
+    if (secQueue.length) ric(buildNextSection, { timeout: 200 });
+  }
+  /* "person" & "craft" ada tepat di bawah hero dan bisa saja sudah kelihatan sebagian
+     tanpa scroll (hero tidak lagi dipaksa 100vh) -> bangun langsung, tanpa jeda, biar
+     tidak ada lompatan layout (CLS) di konten yang sudah di layar. Sisanya (lebih jauh
+     di bawah, pasti belum terlihat) baru digilir lewat requestIdleCallback. */
+  while (secQueue.length && (secQueue[0].dataset.sec === "person" || secQueue[0].dataset.sec === "craft")) {
+    buildOneSection(secQueue.shift());
+  }
+  ric(buildNextSection, { timeout: 200 });
 
   $("#footTxt").textContent = "© 2026 " + P.first + " " + P.last + " · " + P.city;
 
@@ -132,13 +208,20 @@
   function canRun() { return heroVisible && !document.hidden; }
   function wantsFrame() { return canRun() && ((!userPaused && !dragging) || dragging || tween); }
   function kick() { if (!raf && canRun()) { last = 0; raf = requestAnimationFrame(tick); } }
+  /* Auto-putar hanya satu putaran penuh lalu berhenti sendiri (sekali saja): cukup untuk
+     memperlihatkan potret 3D-nya tanpa membuat CPU/GPU sibuk tanpa henti selamanya.
+     Potongan, tombol Play/Pause, drag, dan panah tetap berfungsi penuh sesudahnya. */
+  var autoSpun = 0, autoStopped = false;
   function tick(ts) {
     raf = 0;
     var dt = last ? Math.min((ts - last) / 1000, 0.1) : 0; last = ts;
     if (tween) {
       var p = Math.min((ts - tween.t0) / tween.dur, 1), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       angle = tween.from + (tween.to - tween.from) * e; if (p >= 1) { angle = norm(tween.to); tween = null; }
-    } else if (!userPaused && !dragging) { angle += H.autoRotateDegPerSec * dt; }
+    } else if (!userPaused && !dragging) {
+      var d = H.autoRotateDegPerSec * dt; angle += d;
+      if (!autoStopped) { autoSpun += d; if (autoSpun >= 360) { autoStopped = true; setPaused(true); } }
+    }
     draw();
     if (wantsFrame()) raf = requestAnimationFrame(tick);
   }
@@ -528,10 +611,29 @@
     return v;
   }
   function pill(p) { var s = el("span", "pill pill--" + p.status.toLowerCase()); s.appendChild(el("i")); s.appendChild(document.createTextNode(p.status)); return s; }
+  function researchCard() {
+    var href = ($("#ctaResearch") || {}).getAttribute ? $("#ctaResearch").getAttribute("href") : null;
+    var pub = href && C.publications.filter(function (w) { return w.url === href; })[0];
+    if (!pub) return null;
+    var card = el("article", "prj prj--research glow");
+    var st = el("span", "sticker", "New"); card.appendChild(st);
+    var a = el("a", "prj__main"); a.href = pub.url;
+    var top = el("p", "rsc__top"); top.appendChild(el("span", "rsc__k", "Research"));
+    var pl = el("span", "pill pill--progress"); pl.appendChild(el("i")); pl.appendChild(document.createTextNode("In progress")); top.appendChild(pl);
+    a.appendChild(top);
+    a.appendChild(el("h3", "rsc__t", pub.title));
+    a.appendChild(el("p", "rsc__cap", pub.publisher + " · " + pub.year));
+    var go = el("span", "prj__go"); go.appendChild(el("span", null, "Lihat Riset")); var ar = el("b", null, "→"); ar.setAttribute("aria-hidden", "true"); go.appendChild(ar);
+    a.appendChild(go); card.appendChild(a);
+    return card;
+  }
   function buildProjects(sec) {
     var grid = el("div", "pgrid"); grid.setAttribute("data-reveal", "");
+    var rc = researchCard(); if (rc) grid.appendChild(rc);
+    var cards = [], cells = rc ? 4 : 0;
     C.projects.forEach(function (p, n) {
-      var card = el("article", "prj" + (p.featured ? " prj--feat" : "") + (p.thumb ? " prj--img" : ""));
+      var card = el("article", "prj glow" + (p.featured ? " prj--feat" : "") + (p.thumb ? " prj--img" : ""));
+      cells += p.featured ? 2 : 1; if (!p.featured) cards.push(card);
       var main = el("button", "prj__main"); main.type = "button"; main.setAttribute("aria-label", p.name + " — buka detail project");
       main.addEventListener("click", function () { openProject(p, main); });
       var vis = visual(p, "prj__vis"); vis.appendChild(pill(p)); main.appendChild(vis);
@@ -549,6 +651,8 @@
         var ar2 = el("b", null, "+"); ar2.setAttribute("aria-hidden", "true"); g.appendChild(ar2); g.addEventListener("click", function () { openProject(p, g); }); act.appendChild(g); }
       card.appendChild(act); grid.appendChild(card);
     });
+    /* isi lubang terakhir di grid 4 kolom: lebarkan kartu dari belakang */
+    for (var w = cards.length - 1; cells % 4 && w >= 0; w--) { cards[w].classList.add("prj--wide"); cells++; }
     sec.appendChild(grid);
   }
   var pd;
@@ -745,96 +849,15 @@
     stage.addEventListener("pointerup", function (e) { if (sx == null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else if (Math.abs(dx) < 6) openItem(); });
     stage.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); openItem(); } });
     stage.appendChild(slide(0)); label(0);
-    G.forEach(function (g) { var p = new Image(); p.src = g.src; });
-    buildSnaps(sec);
-  }
-
-  /* ---------- 08 / Life: photo dump (kartu story 9:16 + share ke WhatsApp) ---------- */
-  function buildSnaps(sec) {
-    var S = C.snaps; if (!S || !S.length) return;
-    var T = C.snapsIntro || {};
-    var canon = document.querySelector('link[rel="canonical"]');
-    var SITE = ((canon && canon.href) || location.origin + "/").replace(/#.*$/, "") + "#life";
-    var coarse = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
-    var wrap = el("div", "snaps"); wrap.setAttribute("data-reveal", "");
-    var head = el("div", "snaps__head"); head.appendChild(el("p", "snaps__t", T.label || "photo dump")); head.appendChild(el("p", "snaps__h", T.hint || ""));
-    var row = el("ul", "snaps__row"); row.setAttribute("aria-label", T.label || "photo dump");
-    var toast = el("p", "toast"); toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite"); document.body.appendChild(toast);
-    var toastT; function say(t) { toast.textContent = t; toast.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("on"); }, 3800); }
-
-    function slug(s) { return (s.title || "photo").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-    function loadImg(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
-    function lines(x, text, maxW) {
-      var w = text.split(" "), out = [], cur = "";
-      w.forEach(function (t) { var tr = cur ? cur + " " + t : t; if (x.measureText(tr).width > maxW && cur) { out.push(cur); cur = t; } else cur = tr; });
-      if (cur) out.push(cur); return out;
-    }
-    /* Kartu 1080×1920 (rasio Status WhatsApp): foto + vignette + grain film + caption serif + handle */
-    function renderCard(s) {
-      var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('italic 400 90px "Instrument Serif"'), document.fonts.load('500 30px "DM Sans"')]).catch(function () {}) : Promise.resolve();
-      return Promise.all([loadImg(s.src), fonts]).then(function (r) {
-        var img = r[0], W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
-        var x = c.getContext("2d"), k = Math.max(W / img.width, H / img.height), dw = img.width * k, dh = img.height * k;
-        x.imageSmoothingQuality = "high"; x.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        var v = x.createRadialGradient(W / 2, H * .42, H * .22, W / 2, H * .5, H * .78); v.addColorStop(0, "rgba(10,10,9,0)"); v.addColorStop(1, "rgba(10,10,9,.55)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
-        var g = x.createLinearGradient(0, H * .4, 0, H); g.addColorStop(0, "rgba(10,10,9,0)"); g.addColorStop(.45, "rgba(10,10,9,.62)"); g.addColorStop(.7, "rgba(10,10,9,.86)"); g.addColorStop(1, "rgba(10,10,9,.95)"); x.fillStyle = g; x.fillRect(0, H * .4, W, H * .6);
-        var n = document.createElement("canvas"); n.width = n.height = 220; var nx = n.getContext("2d"), d = nx.createImageData(220, 220);
-        for (var i = 0; i < d.data.length; i += 4) { var t = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = t; d.data[i + 3] = 255; }
-        nx.putImageData(d, 0, 0); x.save(); x.globalAlpha = .1; x.globalCompositeOperation = "overlay"; x.fillStyle = x.createPattern(n, "repeat"); x.fillRect(0, 0, W, H); x.restore();
-        function sp(px) { if ("letterSpacing" in x) x.letterSpacing = px + "px"; }
-        var PAD = 88;
-        x.textBaseline = "alphabetic"; x.fillStyle = "rgba(236,233,225,.85)"; x.textAlign = "right"; x.font = '500 28px "DM Sans", system-ui, sans-serif'; sp(7);
-        x.fillText((T.label || "photo dump").toUpperCase() + "  ✦", W - PAD, 196);
-        x.textAlign = "left";
-        x.font = 'italic 400 96px "Instrument Serif", Georgia, serif'; sp(-1);
-        var L = lines(x, s.card || s.title, W - PAD * 2), lh = 104, bottom = H - 360, top = bottom - (L.length - 1) * lh;
-        x.fillStyle = "#ECE9E1"; L.forEach(function (ln, j) { x.fillText(ln, PAD, top + j * lh); });
-        x.font = '700 27px "DM Sans", system-ui, sans-serif'; sp(6); x.fillStyle = "#EE4B3B"; x.fillText((s.meta || "").toUpperCase(), PAD, top - 96 - 10);
-        x.fillStyle = "rgba(236,233,225,.28)"; x.fillRect(PAD, H - 300, W - PAD * 2, 2);
-        x.font = '500 34px "DM Sans", system-ui, sans-serif'; sp(1); x.fillStyle = "#ECE9E1"; x.fillText(P.instagram.handle, PAD, H - 236);
-        x.textAlign = "right"; x.fillStyle = "rgba(236,233,225,.6)"; x.font = '400 30px "DM Sans", system-ui, sans-serif'; x.fillText(SITE.replace(/^https?:\/\//, "").replace(/\/?#life$/, ""), W - PAD, H - 236);
-        return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error("blob")); }, "image/jpeg", .92); });
-      });
-    }
-    function blobOf(s) { return s._p || (s._p = renderCard(s).then(function (b) { s._blob = b; return b; })); }
-    function fileOf(s) { return new File([s._blob], "fauzan-" + slug(s) + ".jpg", { type: "image/jpeg" }); }
-    function waLink(s) { return "https://wa.me/?text=" + encodeURIComponent(s.share + "\n\n" + SITE); }
-    function toWA(s) { window.open(waLink(s), "_blank", "noopener"); say("WhatsApp terbuka. Mau fotonya juga? Tekan “" + (T.save || "Simpan kartu") + "”, lalu lampirkan."); }
-
-    function share(s) {
-      var text = s.share + "\n\n" + SITE;
-      if (coarse && s._blob && navigator.canShare && navigator.share) {
-        var f = fileOf(s);
-        if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text }).catch(function (e) { if (e && e.name !== "AbortError") toWA(s); }); return; }
-      }
-      toWA(s);
-    }
-    function save(s) {
-      blobOf(s).then(function () {
-        var a = document.createElement("a"), u = URL.createObjectURL(s._blob); a.href = u; a.download = "fauzan-" + slug(s) + ".jpg";
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-        say("Kartu tersimpan. Pasang di Status WhatsApp-mu ✦");
-      }).catch(function () { say("Gagal membuat kartu. Coba lagi."); });
-    }
-
-    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { blobOf(e.target.__s).catch(function () {}); io.unobserve(e.target); } }); }, { rootMargin: "300px" }) : null;
-
-    S.forEach(function (s, i) {
-      var li = el("li", "snap"); li.__s = s;
-      var fig = el("figure", "snap__fig");
-      var im = new Image(); im.src = s.src; im.alt = s.alt || s.title; im.loading = "lazy"; im.decoding = "async"; im.width = 1080; im.height = 1920; fig.appendChild(im);
-      var tx = el("figcaption", "snap__txt"); tx.appendChild(el("span", "snap__meta", s.meta || "")); tx.appendChild(el("span", "snap__card", s.card || s.title)); fig.appendChild(tx);
-      var acts = el("div", "snap__acts");
-      var wa = el("button", "snap__wa"); wa.type = "button"; wa.setAttribute("aria-label", (T.cta || "Share ke WhatsApp") + ": " + s.title);
-      wa.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 3 2.6 5.6 6 6.5l1.3-1.6-2.2-1.1-.9.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.9-1.1-2.2z"/></svg>';
-      wa.appendChild(el("span", null, T.cta || "Share ke WhatsApp"));
-      var sv = el("button", "snap__save", T.save || "Simpan kartu"); sv.type = "button"; sv.setAttribute("aria-label", (T.save || "Simpan kartu") + ": " + s.title);
-      wa.addEventListener("click", function () { share(s); }); sv.addEventListener("click", function () { save(s); });
-      ["pointerenter", "touchstart"].forEach(function (ev) { li.addEventListener(ev, function () { blobOf(s).catch(function () {}); }, { passive: true, once: true }); });
-      acts.appendChild(wa); acts.appendChild(sv); li.appendChild(fig); li.appendChild(acts); row.appendChild(li);
-      if (io) io.observe(li);
-    });
-    wrap.appendChild(head); wrap.appendChild(row); sec.appendChild(wrap);
+    /* Pra-muat semua foto galeri (buat transisi ←/→ mulus) HANYA saat galeri sudah
+       dekat layar, bukan sejak halaman dibuka — section ini jauh di bawah dan foto-fotonya
+       bisa >1 MB totalnya. Dilewati sepenuhnya kalau Data Saver aktif. */
+    function prefetchGallery() { G.forEach(function (g) { var p = new Image(); p.src = g.src; }); }
+    if (navigator.connection && navigator.connection.saveData) { /* lewati */ }
+    else if ("IntersectionObserver" in window) {
+      var galIO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { galIO.disconnect(); prefetchGallery(); } }, { rootMargin: "600px 0px" });
+      galIO.observe(box);
+    } else prefetchGallery();
   }
 
   /* ---------- 07 / Connect ---------- */
@@ -854,26 +877,4 @@
     var s = el("span", null, "↗"); s.setAttribute("aria-hidden", "true"); big.appendChild(s);
     box.appendChild(ul); box.appendChild(big); sec.appendChild(box);
   }
-
-
-  /* ---------- Warna nav mengikuti section di bawahnya ---------- */
-  var navEl = $("[data-nav]"), toneTick = false;
-  function updateTone() {
-    toneTick = false;
-    if (burger.getAttribute("aria-expanded") === "true") { navEl.dataset.tone = "light"; return; }
-    var els = document.elementsFromPoint(Math.round(window.innerWidth / 2), 34), tone = "light";
-    for (var i = 0; i < els.length; i++) {
-      var s = els[i].closest && els[i].closest(".sec, .hero, .aff, .foot");
-      if (s) { tone = s.classList.contains("sec--cream") || s.classList.contains("sec--warm") || s.classList.contains("sec--red") || s.classList.contains("aff") ? "ink" : "light"; break; }
-    }
-    navEl.dataset.tone = tone === "ink" ? "ink" : "light";
-  }
-  function queueTone() { if (!toneTick) { toneTick = true; requestAnimationFrame(updateTone); } }
-  window.addEventListener("scroll", queueTone, { passive: true }); window.addEventListener("resize", queueTone);
-  burger.addEventListener("click", function () { setTimeout(updateTone, 0); });
-  updateTone();
-
-  /* ---------- Mulai animasi ---------- */
-  M.init(document);
-  M.heroIntro();
 })();

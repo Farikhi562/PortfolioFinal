@@ -55,7 +55,7 @@ const GROUP_EN = { "Kompetisi": "Competition", "Kursus": "Course", "Olimpiade": 
 /* ---------- Terjemahan Indonesia: profil ---------- */
 const ID_PERSON = {
   tagline: "Saya tidak hanya membangun teknologi. Saya membangun apa yang akan menjalankan masa depan.",
-  roles: ["Entrepreneur", "Product Management", "Data Scientist"],
+  roles: ["AI Enthusiast", "Data Explorer", "Researcher"],
   edu: "Mahasiswa Informatika · Semester 3 · Universitas Gunadarma · 2025–sekarang",
   bio: [
     "Saya mahasiswa Informatika Universitas Gunadarma, berkuliah sejak 2025 dan kini di semester 3, sekaligus founder dan antusias di bidang teknologi, dengan fokus pada Product Management, AI Engineering & Data Science, dan Software Development. Saya senang mengubah masalah yang rumit menjadi solusi praktis dengan memadukan rekayasa, pemikiran strategis, dan pemahaman mendalam tentang kebutuhan pengguna. Bagi saya, teknologi bukan sekadar menulis kode, tetapi menciptakan sesuatu yang bermakna, skalabel, dan berdampak.",
@@ -226,77 +226,97 @@ const ACH_PAGES = {
 /* ---------- Artikel ---------- */
 const ARTICLES = [
   {
-    slug: "hotspots-pm25-palangka-raya-coming-soon", date: "2026-12-02", read: 3, project: null, relProject: "breathsafe", ach: null, cover: null,
+    slug: "hotspots-pm25-palangka-raya-coming-soon", date: "2026-12-02", read: 4, project: null, relProject: "breathsafe", ach: null, cover: null,
     en: {
-      title: "Coming soon: hotspots and PM2.5 in Palangka Raya, my first research paper",
-      seo: "Coming Soon: Hotspots and PM2.5 in Palangka Raya",
-      desc: "A preview of my first independent research paper: how strongly fire hotspots around Palangka Raya relate to the city's daily PM2.5 during the 2026 fire season.",
+      title: "In progress: hotspots and PM2.5 air quality in Palangka Raya, my first research paper",
+      seo: "In Progress: Hotspots and PM2.5 AQI in Palangka Raya",
+      desc: "Draft complete: fire hotspots around Palangka Raya strongly track daily PM2.5 AQI in the 2026 fire season (ρ up to 0.807).",
       badge: "Research in progress",
       body: [
         { h: "Why this topic" },
         { p: "Palangka Raya, in Central Kalimantan, spent months of 2026 under haze from forest and land fires. On 6 November 2026 its air quality index (ISPU) reached 847, in the “Hazardous” category, according to Ministry of Environment data [reported by Katadata](https://katadata.co.id/ekonomi-hijau/investasi-hijau/6aed299d8c20e/polusi-udara-palangka-raya-masih-berbahaya-bagaimana-wilayah-lain)." },
-        { stats: [["847", "Peak ISPU, 6 Nov 2026", "“Hazardous” category"], ["50 km", "Hotspot search radius"], ["0–3 days", "Lag window being tested"]] },
         { p: "With [BreathSafe](/projects/breathsafe/) I have been thinking about measuring PM2.5 close to the person breathing it. This paper looks one step upstream: how quickly, and how strongly, smoke from fires shows up in a city's air." },
         { h: "Research question" },
-        { p: "How strong is the relationship between the number of fire hotspots within 50 km of Palangka Raya and the city's daily PM2.5 concentration from June to November 2026?" },
-        { h: "Hypothesis" },
-        { q: { k: "Hypothesis", t: "Hotspot counts are positively correlated with PM2.5, and the relationship is strongest with a **1–2 day lag**, because smoke needs time to be carried by the wind and build up over the city." } },
-        { lag: { k: "Hypothesized lag", note: "illustrative — not yet measured", from: "Fire hotspots detected", to: "Peak PM2.5 impact",
-          bars: [{ d: "Day 0", t: "same day", v: 30 }, { d: "Day +1", t: "+1 day", v: 75, hot: true }, { d: "Day +2", t: "+2 days", v: 85, hot: true }, { d: "Day +3", t: "+3 days", v: 45 }] } },
-        { p: "The hypothesis may turn out to be wrong; that is what the data is for." },
-        { h: "Planned data and method" },
-        { src: [
-          { k: "Satellite", t: "NASA FIRMS (VIIRS)", d: "Daily fire hotspot detections within 50 km of the city" },
-          { k: "Air quality", t: "PM2.5 monitoring", d: "Daily PM2.5 concentration from stations in Palangka Raya" },
-          { k: "Weather", t: "BMKG observations", d: "Wind, rainfall, and humidity as context, not as the main variable" },
-          { k: "Analysis", t: "Python", d: "Correlation between hotspots and PM2.5 at lags of 0 to 3 days" }
+        { p: "How strong is the relationship between the number of fire hotspots within 50 km of Palangka Raya and the city's daily PM2.5 AQI from June to November 2026, and at what time lag is it strongest?" },
+        { h: "Initial hypothesis" },
+        { q: { k: "Initial hypothesis — not confirmed", t: "Hotspot counts are positively correlated with PM2.5 AQI, and the relationship is strongest at a **1–2 day lag**, because smoke needs time to be carried by the wind and build up over the city." } },
+        { h: "Data and method" },
+        { ul: [
+          "Fire hotspots: NASA FIRMS, VIIRS sensor on NOAA-20. 147,140 detections after cleaning; 28,360 of them within 50 km of the station",
+          "Air quality: daily PM2.5 AQI (US EPA scale) from the AQICN Palangka Raya station, sourced from BMKG, complete for all 183 days",
+          "Analysis in Python: Spearman correlation at lags of 0–7 days, plus sensitivity tests (excluding low-confidence detections, and a 100 km radius)"
         ] },
+        { h: "Preliminary findings" },
+        { stats: [["0.807", "Highest ρ, 50 km radius", "at a 3-day lag"], ["0.871", "Highest ρ, 100 km radius", "at a 1-day lag"], ["183 days", "Full daily data", "Jun–Nov 2026"], ["28,360", "Hotspots within 50 km"]] },
+        { p: "Spearman correlation (ρ) between daily hotspot counts and PM2.5 AQI, at lags of 0 to 7 days:" },
+        { lag: { k: "Correlation by lag (ρ)", note: "Y-axis starts at 0.70, not 0 — so day-to-day differences aren't exaggerated", yMin: 0.70, yMax: 0.90, rowLabel: "Lag (days)",
+          from: "Fire hotspots detected", to: "Strongest link with PM2.5 AQI", series: [{ label: "Radius 50 km" }, { label: "Radius 100 km" }],
+          bars: [
+            { d: "Day 0", t: "same day", v: [0.794, 0.860] },
+            { d: "Day +1", t: "+1 day", v: [0.804, 0.871] },
+            { d: "Day +2", t: "+2 days", v: [0.805, 0.865] },
+            { d: "Day +3", t: "+3 days", v: [0.807, 0.859], hot: true, tag: "Highest — but barely" },
+            { d: "Day +4", t: "+4 days", v: [0.794, 0.846] },
+            { d: "Day +5", t: "+5 days", v: [0.795, 0.838] },
+            { d: "Day +6", t: "+6 days", v: [0.786, 0.827] },
+            { d: "Day +7", t: "+7 days", v: [0.779, 0.815] }
+          ] } },
+        { ul: [
+          "The smoke is regional: with a 100 km radius the correlation rises to 0.871 (1-day lag)",
+          "October was the worst month: mean AQI 514, peaking at 882 on 14 October 2026"
+        ] },
+        { note: "These numbers come from the draft and may still change before the preprint is published." },
         { h: "Status" },
-        { steps: { at: 1, items: [
-          ["Research design", "Question, hypothesis, and method defined"],
-          ["Data collection", "FIRMS, PM2.5, and BMKG data, June–November 2026"],
-          ["Analysis", "Correlation and lag analysis in Python"],
-          ["Preprint published", "PDF, analysis code, and DOI online"]
-        ] } },
-        { note: "No results yet. The paper will be published here as a **preprint**. A preprint is not peer-reviewed, and I will say so on the paper page." },
+        { prog: [{ t: "Data", done: true }, { t: "Analysis", done: true }, { t: "Draft Chapters 1–5", done: true }, { t: "Abstract", done: false }, { t: "Preprint", done: false }] },
+        { p: "What remains is the abstract and a final check; then the paper will be published here as a **preprint** with the PDF, the analysis code, and a DOI. A preprint is not peer-reviewed, and the paper page will say so." },
         { h: "Why write it in the open" },
-        { p: "I am an Informatics student at Universitas Gunadarma practicing the scientific method before my final papers. The lag found here should also inform a later project: forecasting next-day PM2.5 with an LSTM model." }
+        { p: "I am an Informatics student at Universitas Gunadarma practicing the scientific method before my final papers. These findings also feed my next project: forecasting next-day PM2.5 AQI with an LSTM model, using hotspot counts as one of the inputs." }
       ]
     },
     id: {
-      title: "Segera terbit: titik api dan PM2.5 di Palangka Raya, makalah riset pertama saya",
-      seo: "Segera Terbit: Titik Api dan PM2.5 di Palangka Raya",
-      desc: "Pratinjau makalah riset mandiri pertama saya: seberapa kuat hubungan titik api di sekitar Palangka Raya dengan PM2.5 harian kota selama musim karhutla 2026.",
+      title: "Sedang ditulis: titik panas dan kualitas udara PM2.5 di Palangka Raya, makalah riset pertama saya",
+      seo: "Sedang Ditulis: Titik Panas dan AQI PM2.5 di Palangka Raya",
+      desc: "Draf selesai: titik panas di sekitar Palangka Raya berkorelasi kuat dengan AQI PM2.5 harian selama karhutla 2026 (ρ hingga 0,807).",
       badge: "Riset sedang berjalan",
       body: [
         { h: "Kenapa topik ini" },
         { p: "Palangka Raya, Kalimantan Tengah, berbulan-bulan diselimuti asap kebakaran hutan dan lahan sepanjang 2026. Pada 6 November 2026, nilai ISPU kota ini mencapai 847 dalam kategori “Berbahaya”, berdasarkan data Kementerian Lingkungan Hidup yang [diberitakan Katadata](https://katadata.co.id/ekonomi-hijau/investasi-hijau/6aed299d8c20e/polusi-udara-palangka-raya-masih-berbahaya-bagaimana-wilayah-lain)." },
-        { stats: [["847", "ISPU tertinggi, 6 Nov 2026", "Kategori “Berbahaya”"], ["50 km", "Radius pencarian titik api"], ["0–3 hari", "Rentang jeda yang diuji"]] },
-        { p: "Lewat [BreathSafe](/id/projects/breathsafe/) saya memikirkan cara mengukur PM2.5 sedekat mungkin dengan orang yang menghirupnya. Makalah ini melihat satu langkah ke hulu: seberapa cepat dan seberapa kuat asap dari titik api muncul di udara sebuah kota." },
+        { p: "Lewat [BreathSafe](/id/projects/breathsafe/) saya memikirkan cara mengukur PM2.5 sedekat mungkin dengan orang yang menghirupnya. Makalah ini melihat satu langkah ke hulu: seberapa cepat dan seberapa kuat asap dari titik panas muncul di udara sebuah kota." },
         { h: "Pertanyaan penelitian" },
-        { p: "Seberapa kuat hubungan antara jumlah titik api dalam radius 50 km dari Kota Palangka Raya dan konsentrasi PM2.5 harian di kota tersebut selama Juni–November 2026?" },
-        { h: "Hipotesis" },
-        { q: { k: "Hipotesis", t: "Jumlah titik api berkorelasi positif dengan PM2.5, dan hubungan terkuat terjadi pada **jeda 1–2 hari**, karena asap memerlukan waktu untuk terbawa angin dan terakumulasi di wilayah kota." } },
-        { lag: { k: "Jeda yang dihipotesiskan", note: "ilustratif — belum diukur", from: "Titik api terdeteksi", to: "Dampak PM2.5 memuncak",
-          bars: [{ d: "Hari 0", t: "hari sama", v: 30 }, { d: "Hari +1", t: "+1 hari", v: 75, hot: true }, { d: "Hari +2", t: "+2 hari", v: 85, hot: true }, { d: "Hari +3", t: "+3 hari", v: 45 }] } },
-        { p: "Hipotesis ini bisa saja salah; justru itu gunanya data." },
-        { h: "Rencana data dan metode" },
-        { src: [
-          { k: "Satelit", t: "NASA FIRMS (VIIRS)", d: "Deteksi titik api harian dalam radius 50 km dari kota" },
-          { k: "Kualitas udara", t: "Pemantauan PM2.5", d: "Konsentrasi PM2.5 harian dari stasiun pemantau di Palangka Raya" },
-          { k: "Cuaca", t: "Observasi BMKG", d: "Angin, curah hujan, dan kelembapan sebagai konteks, bukan variabel utama" },
-          { k: "Analisis", t: "Python", d: "Korelasi titik api dan PM2.5 pada jeda 0 sampai 3 hari" }
+        { p: "Seberapa kuat hubungan antara jumlah titik panas dalam radius 50 km dari Kota Palangka Raya dan nilai AQI PM2.5 harian di kota tersebut selama Juni–November 2026, dan pada jeda waktu berapa hari hubungan itu paling kuat?" },
+        { h: "Hipotesis awal" },
+        { q: { k: "Hipotesis awal — belum terbukti", t: "Jumlah titik panas berkorelasi positif dengan AQI PM2.5, dan hubungannya paling kuat pada **jeda 1–2 hari**, karena asap butuh waktu untuk terbawa angin dan menumpuk di atas kota." } },
+        { h: "Data dan metode" },
+        { ul: [
+          "Titik panas: NASA FIRMS, sensor VIIRS satelit NOAA-20. Ada 147.140 deteksi setelah dibersihkan; 28.360 di antaranya berada dalam radius 50 km dari stasiun",
+          "Kualitas udara: AQI PM2.5 harian (skala US EPA) dari stasiun AQICN Palangka Raya yang bersumber dari BMKG, lengkap 183 hari",
+          "Analisis di Python: korelasi Spearman pada jeda 0–7 hari, ditambah uji sensitivitas (tanpa deteksi berkepercayaan rendah, dan radius 100 km)"
         ] },
+        { h: "Temuan sementara" },
+        { stats: [["0,807", "ρ tertinggi, radius 50 km", "pada jeda 3 hari"], ["0,871", "ρ tertinggi, radius 100 km", "pada jeda 1 hari"], ["183 hari", "Data harian lengkap", "Jun–Nov 2026"], ["28.360", "Titik panas dalam radius 50 km"]] },
+        { p: "Korelasi Spearman (ρ) antara jumlah titik panas harian dan AQI PM2.5, pada jeda 0 sampai 7 hari:" },
+        { lag: { k: "Korelasi per jeda (ρ)", note: "Sumbu Y mulai dari 0,70, bukan 0 — jadi selisih antar hari tidak terlihat dramatis", yMin: 0.70, yMax: 0.90, rowLabel: "Jeda (hari)",
+          from: "Titik panas terdeteksi", to: "Hubungan terkuat dengan AQI PM2.5", series: [{ label: "Radius 50 km" }, { label: "Radius 100 km" }],
+          bars: [
+            { d: "Hari 0", t: "hari sama", v: [0.794, 0.860] },
+            { d: "Hari +1", t: "+1 hari", v: [0.804, 0.871] },
+            { d: "Hari +2", t: "+2 hari", v: [0.805, 0.865] },
+            { d: "Hari +3", t: "+3 hari", v: [0.807, 0.859], hot: true, tag: "Tertinggi — tapi tipis" },
+            { d: "Hari +4", t: "+4 hari", v: [0.794, 0.846] },
+            { d: "Hari +5", t: "+5 hari", v: [0.795, 0.838] },
+            { d: "Hari +6", t: "+6 hari", v: [0.786, 0.827] },
+            { d: "Hari +7", t: "+7 hari", v: [0.779, 0.815] }
+          ] } },
+        { ul: [
+          "Asapnya bersifat regional: dengan radius 100 km, korelasi naik menjadi 0,871 (jeda 1 hari)",
+          "Oktober paling parah: rata-rata AQI 514, dengan puncak 882 pada 14 Oktober 2026"
+        ] },
+        { note: "Angka-angka di atas berasal dari draf dan masih bisa berubah sampai versi preprint terbit." },
         { h: "Status" },
-        { steps: { at: 1, items: [
-          ["Desain riset", "Pertanyaan, hipotesis, dan metode ditetapkan"],
-          ["Pengumpulan data", "Data FIRMS, PM2.5, dan BMKG, Juni–November 2026"],
-          ["Analisis", "Analisis korelasi dan jeda dengan Python"],
-          ["Preprint terbit", "PDF, kode analisis, dan DOI online"]
-        ] } },
-        { note: "Belum ada hasil. Makalah akan terbit di sini sebagai **preprint**. Preprint belum ditelaah sejawat (peer-review), dan hal itu akan saya tulis jelas di halaman makalahnya." },
+        { prog: [{ t: "Data", done: true }, { t: "Analisis", done: true }, { t: "Draf Bab 1–5", done: true }, { t: "Abstrak", done: false }, { t: "Preprint", done: false }] },
+        { p: "Tinggal abstrak dan pemeriksaan akhir, lalu makalahnya terbit di sini sebagai **preprint** lengkap dengan PDF, kode analisis, dan DOI. Preprint belum melalui telaah sejawat (peer review), dan hal itu akan saya tulis di halaman makalahnya." },
         { h: "Kenapa ditulis terbuka" },
-        { p: "Saya mahasiswa Informatika Universitas Gunadarma yang sedang berlatih metode ilmiah sebelum karya tulis akhir. Jeda waktu yang ditemukan di sini juga akan menjadi dasar project berikutnya: memprediksi PM2.5 esok hari dengan model LSTM." }
+        { p: "Saya mahasiswa Informatika Universitas Gunadarma yang sedang melatih metode ilmiah sebelum Penulisan Ilmiah dan skripsi. Temuan ini juga menjadi bekal proyek berikutnya: memprediksi AQI PM2.5 hari berikutnya dengan model LSTM, dengan jumlah titik panas sebagai salah satu masukan." }
       ]
     }
   },
@@ -445,30 +465,30 @@ const ARTICLES = [
    versions     -> tambah baris baru setiap revisi; versi terakhir = versi yang tampil. */
 const RESEARCH = [
   {
-    slug: "titik-api-pm25-palangka-raya-2026",
+    slug: "titik-panas-pm25-palangka-raya-2026",
     draft: true,
     date: "2027-01-31",                       // tanggal terbit v1 (YYYY-MM-DD)
     status: "preprint",
     lang: "id",
     authors: [{ given: "Muhamad Fauzan", family: "Al Farikhi", affiliation: "Universitas Gunadarma" }],
-    pdf: null,                                // mis. "assets/research/titik-api-pm25-palangka-raya-2026-v1.pdf"
+    pdf: null,                                // mis. "assets/research/titik-panas-pm25-palangka-raya-2026-v1.pdf"
     doi: null,
     code: null,                               // mis. "https://github.com/Farikhi562/pm25-palangkaraya"
     data: [
-      { label: "NASA FIRMS (titik api)", url: "https://firms.modaps.eosdis.nasa.gov/" },
-      { label: "BMKG Data Online (cuaca)", url: "https://dataonline.bmkg.go.id/" }
+      { label: "NASA FIRMS (titik panas)", url: "https://firms.modaps.eosdis.nasa.gov/" },
+      { label: "AQICN – stasiun Palangka Raya (AQI PM2.5)", url: "https://aqicn.org/" }
     ],
     project: "breathsafe",                    // id project terkait di content.js (boleh null)
     versions: [{ v: "v1", date: "2027-01-31", note: { en: "First public version.", id: "Versi publik pertama." } }],
     en: {
-      title: "[TODO] Relationship Between Hotspot Counts and PM2.5 Concentration in Palangka Raya During the 2026 Fire Season",
+      title: "Relationship Between Hotspot Counts and the PM2.5 Air Quality Index in Palangka Raya During the 2026 Forest and Land Fire Season",
       abstract: "[TODO] Background, problem, method and data, main result in numbers, conclusion. 150–250 words.",
-      keywords: ["PM2.5", "forest and land fires", "hotspots", "Palangka Raya", "correlation analysis"]
+      keywords: ["PM2.5", "AQI", "fire hotspots", "forest and land fires", "Palangka Raya", "Spearman correlation"]
     },
     id: {
-      title: "[TODO] Hubungan Jumlah Titik Api dan Konsentrasi PM2.5 di Palangka Raya Selama Musim Karhutla 2026",
+      title: "Hubungan Jumlah Titik Panas dan Indeks Kualitas Udara PM2.5 di Kota Palangka Raya selama Musim Kebakaran Hutan dan Lahan 2026",
       abstract: "[TODO] Latar belakang, masalah, metode dan data, hasil utama dalam angka, kesimpulan. 150–250 kata.",
-      keywords: ["PM2.5", "kebakaran hutan dan lahan", "titik api", "Palangka Raya", "analisis korelasi"]
+      keywords: ["PM2.5", "AQI", "titik panas", "kebakaran hutan dan lahan", "Palangka Raya", "korelasi Spearman"]
     }
   }
 ];
