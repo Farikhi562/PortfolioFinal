@@ -116,9 +116,40 @@ window.CONTENT = {
 
   /* ====== PROJECTS ======
      Field bernilai null otomatis tampil "To be documented" di modal detail (tidak ada data yang dikarang).
-     status: "Live" | "Ongoing". motif: ilustrasi vektor sederhana (BUKAN screenshot). tone: ink | cream | red.
+     status: "Live" | "Ongoing" | "Prototype" | "Concept". motif: ilustrasi vektor sederhana (BUKAN screenshot). tone: ink | cream | red.
      Ganti `thumb: "assets/projects/xxx.webp"` kalau sudah punya screenshot asli. */
   projects: [
+    { id: "telusur-kali", name: "Telusur Kali", category: "Environmental data · Web app concept", status: "Concept", motif: "chart", tone: "ink", thumb: "assets/projects/telusur-kali.webp", thumbRatio: "833/309", thumbAlt: "Sampul project Telusur Kali: skema Sungai Angke, BOD naik dari 3,4 kali batas di ANK-1 menjadi 5,5 kali batas di ANK-2, dengan logo Universitas Gunadarma dan GDG on Campus", featured: true,
+      program: "SUBMIT IDEA 2026 — GDGoC Universitas Gunadarma",
+      desc: "A web app concept that turns routine river water tests in DKI Jakarta into one priority list: which monitoring point, and which parameter, field officers should trace first.",
+      url: null, cta: "View Project Details",
+      problem: "Jakarta’s environmental agency (DLH) monitors 120 river points across dozens of parameters, but officers still have to decide where to start. Tracing sources in the field is heavy work: for the Ciliwung alone, a survey with 12 surveyors planned over 22 working days found 7,888 pollution sources.",
+      solution: "Officers upload routine test results. The app flags incomplete data, scores every point-and-parameter pair from 0 to 1, and maps the top points alongside others on the same river to find the stretch where pollution rises. The order updates with every new upload.",
+      role: "Author of the idea and proposal",
+      stack: ["Python and Streamlit — planned", "Open scoring formula adapted from the CCME Water Quality Index, not an AI model", "DLH DKI Jakarta open data, 2022 (Satu Data Jakarta)"],
+      statusNote: "Concept — entry for SUBMIT IDEA 2026 by Google Developer Group on Campus Universitas Gunadarma. The scoring formula has been tried on BOD data at three Angke River points; the app itself is not built yet.",
+      repo: null,
+      supports: ["AI Engineering & Data Science", "Product Management", "Software Development"],
+      extra: [
+        { title: "How the ranking works", label: "Design", items: [
+            "Flag incomplete rows first: in the 2022 data, 952 of 14,512 rows have no parameter name",
+            "Score each point-and-parameter pair as the average of how often the limit is exceeded and by how much, both on a 0–1 scale",
+            "Rank points within each parameter, so fecal coliform does not fill the whole list",
+            "Put points that reach the top ten on the most parameters first"] },
+        { title: "Eight-week plan", label: "Planned", items: [
+            "Weeks 1–2, research: check the 2022 open data and draw officer needs from DLH reports",
+            "Weeks 3–5, prototype: Python and Streamlit, with a formula officers can inspect",
+            "Weeks 6–8, testing and fixes"] },
+        { title: "How success will be measured", label: "Planned", items: [
+            "Scores match manual calculation 100%",
+            "At least seven of the top ten points stay the same when score weights shift from 30:70 to 70:30",
+            "Where DLH’s own five priority locations from 2021 land in the ranking",
+            "Three to five students set priorities faster with the app than by hand"] },
+        { title: "Known limits", label: "Unvalidated", items: [
+            "Pollution can drift from upstream, so a high score is a place to start tracing, not proof that the source is there",
+            "The trial data is from 2022, so the ranking does not describe current conditions",
+            "Officer needs come from documents so far; DLH feedback is still needed before real use"] }
+      ] },
     { id: "smarthomeai", name: "SmartHomeAI", category: "Web platform", status: "Live", motif: "home", tone: "ink", thumb: "assets/projects/smarthomeai.webp", thumbRatio: "833/309", thumbAlt: "Sampul project SmartHomeAI — Smarter Living, Simplified by AI",
       desc: "A smart home web platform designed to help users keep track of household items and make it easier to remember or locate where their belongings are stored.",
       url: "https://smarthome.frikhii.my.id", cta: "Visit Live Project",
@@ -261,6 +292,7 @@ window.CONTENT = {
   ],
 
   achievements: [
+    { year: 2026, name: "SUBMIT IDEA 2026 — GDGoC Universitas Gunadarma · proyek Telusur Kali", rank: "Peserta", level: "Universitas", page: "/projects/telusur-kali/" },
     { year: 2026, name: "STACK 2026 — GDGoC ITB · proyek BreathSafe", rank: "Semifinalis", level: "Universitas" },
     { year: 2026, name: "BPC FISIPRENEUR UNTIDAR · proyek RITMA", rank: "Tahap Penilaian Proposal · Pengumuman 27 Nov 2026", level: "Universitas" },
     { year: 2026, name: "8th Gunadarma Industrial Engineering Fair (GIEF) 2026 — Pameran Produk Inovasi Mahasiswa (sertifikat atas nama Tim Mahasiswa Informatika)", rank: "Peserta", level: "Universitas" },

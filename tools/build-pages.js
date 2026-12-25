@@ -128,11 +128,23 @@ const pill = (p, lang) => '<span class="pill pill--' + p.status.toLowerCase() + 
 function blocks(list, subs) {
   return list.map(b => b.h ? "<h2>" + esc(b.h) + "</h2>" : b.p ? "<p>" + md(b.p, subs) + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + md(x, subs) + "</li>").join("") + "</ul>"
     : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps)
+    : b.nums ? richNums(b.nums) : b.reach ? richReach(b.reach)
     : b.prog ? richProg(b.prog) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
 }
 /* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda (data asli), kartu sumber data, linimasa, progres. */
 function richStats(s, subs) {
   return '<dl class="stats">' + s.map(x => "<div><dt>" + esc(x[1]) + "</dt><dd>" + esc(x[0]) + (x[2] ? "<small>" + md(x[2], subs) + "</small>" : "") + "</dd></div>").join("") + "</dl>";
+}
+function richNums(s) {   // [[angka, label]] — angka besar, label kecil
+  return '<dl class="nums">' + s.map(x => "<div><dt>" + esc(x[1]) + "</dt><dd>" + esc(x[0]) + "</dd></div>").join("") + "</dl>";
+}
+function richReach(r) {  // skema dua titik pantau dan ruas sungai di antaranya
+  const pt = (x, w) => '<li class="reach__pt"><small>' + esc(w) + "</small><b>" + esc(x.n) + "</b><strong>" + esc(x.v) + "</strong><span>" + esc(x.d) + "</span><em>" + esc(r.score) + " " + esc(x.s) + "</em></li>";
+  return '<figure class="reach"><figcaption>' + esc(r.k) + '</figcaption><ol class="reach__row">' + pt(r.from, r.up) +
+    '<li class="reach__mid"><b>' + esc(r.mid) + '</b><i aria-hidden="true"></i><span>' + esc(r.act) + "</span></li>" + pt(r.to, r.down) + '</ol><p class="note">' + esc(r.note) + "</p></figure>";
+}
+function eventStrip(e) {
+  return '<div class="evt"><span class="evt__logos">' + e.logos.map(l => img(l[0], l[1])).join("") + '</span><p><b>' + esc(e.name) + "</b><span>" + esc(e.org) + "</span></p></div>";
 }
 function richQuote(q, subs) {
   return '<figure class="rq"><figcaption>' + esc(q.k) + "</figcaption><blockquote><p>" + md(q.t, subs) + "</p></blockquote></figure>";
@@ -175,15 +187,18 @@ function field(T, title, v) {
 /* ---------- Halaman project ---------- */
 function projectPage(lang, p0) {
   const T = UI[lang], p = projectView(p0, lang), pth = "/projects/" + p0.id + "/";
+  const X = (D.PROJECT_PAGES || {})[p0.id], xt = X ? X[lang] : {};
   const ogKey = register(lang, pth, p.name, T.projects.toUpperCase() + " · " + p0.status.toUpperCase());
   const art = D.ARTICLES.find(a => a.project === p0.id), ach = Object.keys(D.ACH_PAGES).find(k => D.ACH_PAGES[k].project === p0.id);
-  let body = '<article class="pg"><header class="ph"><p class="ph__k">' + esc(p.category) + '</p><h1>' + esc(p.name) + '</h1><p class="ph__m">' + pill(p0, lang) + (p0.program ? "<span>" + esc(p0.program) + "</span>" : "") + '</p><p class="ph__lede">' + esc(p.desc) + "</p></header>\n<div class=\"pc\">";
+  let body = '<article class="pg"><header class="ph"><p class="ph__k">' + esc(p.category) + '</p><h1>' + esc(p.name) + '</h1><p class="ph__m">' + pill(p0, lang) + (p0.program && !(X && X.event) ? "<span>" + esc(p0.program) + "</span>" : "") + '</p><p class="ph__lede">' + esc(p.desc) + "</p>" + (X && X.event ? eventStrip(X.event) : "") + "</header>\n<div class=\"pc\">";
   if (p0.thumb) body += '<figure class="pfig">' + img(p0.thumb, p0.thumbAlt || ("Sampul " + p0.name)) + "</figure>";
-  body += field(T, T.problem, p.problem) + field(T, T.solution, p.solution) + field(T, T.role, p.role || null);
+  if (xt.intro) body += blocks(xt.intro);
+  body += field(T, T.problem, p.problem) + field(T, T.solution, p.solution) + (xt.solution ? blocks(xt.solution) : "") + field(T, T.role, p.role || null);
   if (p.contribution) body += field(T, T.contribution, p.contribution);
   body += field(T, T.stack, p.stack) + field(T, T.status, p.statusNote);
   if (p0.supports && p0.supports.length) body += '<section class="fld"><h2>' + esc(T.supports) + '</h2><ul class="chips">' + p0.supports.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>";
   (p.extra || []).forEach(e => { body += '<section class="fld"><h2>' + esc(e.title) + (e.label ? ' <small class="lab">' + esc(e.label) + "</small>" : "") + "</h2>" + (e.items ? "<ul>" + e.items.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : '<p class="tbd">' + esc(T.tbd) + "</p>") + "</section>"; });
+  if (xt.outro) body += '<section class="xtra">' + blocks(xt.outro) + "</section>";
   if (p0.url) body += '<p class="cta"><a class="btn" href="' + esc(p0.url) + '" target="_blank" rel="noopener">' + esc(p.cta || T.visit) + ' <b aria-hidden="true">↗</b></a></p>';
   const rel = [];
   if (art) rel.push([D.ARTICLES.find(a => a.slug === art.slug)[lang].title, url(lang, "/writing/" + art.slug + "/")]);
@@ -201,7 +216,7 @@ function projectsHub(lang) {
   const ogKey = register(lang, pth, T.projects, "PORTFOLIO");
   const title = lang === "id" ? "Project | Muhamad Fauzan Al Farikhi" : "Projects | Muhamad Fauzan Al Farikhi";
   const desc = lang === "id" ? "Daftar project Muhamad Fauzan Al Farikhi: platform web, data forecasting, SaaS kampus NEXA Campus, konsep AI-SaaS NEXA-Sphere, dan monitor PM2.5 BreathSafe." : "Projects by Muhamad Fauzan Al Farikhi: web platforms, data forecasting, the NEXA Campus SaaS, the NEXA-Sphere AI-SaaS concept, and the BreathSafe PM2.5 monitor.";
-  const items = C.projects.map(p0 => { const p = projectView(p0, lang); return '<li class="card"><p class="card__k">' + esc(p0.category) + '</p><h2><a href="' + url(lang, "/projects/" + p0.id + "/") + '">' + esc(p0.name) + "</a></h2><p>" + esc(p.desc) + "</p><p class=\"card__f\">" + pill(p0, lang) + '<a href="' + url(lang, "/projects/" + p0.id + "/") + '">' + esc(T.details) + " →</a></p></li>"; }).join("");
+  const items = C.projects.map(p0 => { const p = projectView(p0, lang); return '<li class="card"><p class="card__k">' + esc(p.category) + '</p><h2><a href="' + url(lang, "/projects/" + p0.id + "/") + '">' + esc(p0.name) + "</a></h2><p>" + esc(p.desc) + "</p><p class=\"card__f\">" + pill(p0, lang) + '<a href="' + url(lang, "/projects/" + p0.id + "/") + '">' + esc(T.details) + " →</a></p></li>"; }).join("");
   const body = '<section class="pg"><header class="ph"><p class="ph__k">' + esc(T.portfolio) + "</p><h1>" + esc(T.projects) + '</h1><p class="ph__lede">' + esc(lang === "id" ? "Project yang sudah live, konsep yang sedang dikembangkan, dan prototipe — dengan status yang ditulis apa adanya." : "Live projects, concepts in development, and prototypes, with status stated as it is.") + '</p></header><div class="pc"><ul class="cards">' + items + "</ul></div></section>";
   write((lang === "id" ? "id/" : "") + "projects/index.html", layout({ lang, path: pth, title, desc, h1: T.projects, body, og: ogKey, section: url(lang, pth),
     ld: [{ "@type": "CollectionPage", name: T.projects, url: abs(lang, pth), inLanguage: lang, isPartOf: { "@type": "WebSite", url: BASE + "/" }, hasPart: C.projects.map(p => ({ "@type": "CreativeWork", name: p.name, url: abs(lang, "/projects/" + p.id + "/") })) }],
@@ -233,7 +248,7 @@ function achievementsHub(lang) {
   const ogKey = register(lang, pth, T.achievements, "PORTFOLIO");
   const rank = r => lang === "en" ? (D.RANK_EN[r] || r) : r, lvl = l => (lang === "en" ? D.LEVEL_EN : D.LEVEL_ID)[l] || l;
   const pageFor = a => a.url ? Object.keys(D.ACH_PAGES).find(k => D.ACH_PAGES[k].url === a.url) : null;
-  const rows = C.achievements.map(a => { const k = pageFor(a); return "<tr><td>" + a.year + "</td><td>" + esc(a.name) + (k ? ' <a class="more" href="' + url(lang, "/achievements/" + k + "/") + '">' + esc(T.details) + " →</a>" : "") + "</td><td>" + esc(rank(a.rank)) + "</td><td>" + esc(lvl(a.level)) + "</td></tr>"; }).join("");
+  const rows = C.achievements.map(a => { const k = pageFor(a); return "<tr><td>" + a.year + "</td><td>" + esc(a.name) + (k ? ' <a class="more" href="' + url(lang, "/achievements/" + k + "/") + '">' + esc(T.details) + " →</a>" : a.page ? ' <a class="more" href="' + url(lang, a.page) + '">' + esc(T.details) + " →</a>" : "") + "</td><td>" + esc(rank(a.rank)) + "</td><td>" + esc(lvl(a.level)) + "</td></tr>"; }).join("");
   const cg = lang === "en" ? D.GROUP_EN : {};
   const certs = C.certificates.map(c => "<tr><td>" + esc(c.date) + "</td><td>" + esc(c.title) + "</td><td>" + esc(c.issuer) + "</td><td>" + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(T.verify) + " ↗</a>" : "—") + "</td></tr>").join("");
   const press = C.publications.map(w => '<li><a href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(w.title) + "</a> — " + esc(w.publisher) + ", " + w.year + "</li>").join("");
@@ -360,7 +375,7 @@ function idHome() {
   const ogKey = null;
   const title = "Muhamad Fauzan Al Farikhi | Portofolio AI Engineering & Produk";
   const skills = C.skills.map(s => '<li class="card"><h3>' + esc(s.title) + "</h3><p>" + esc(skillLine(s, lang)) + '</p><ul class="chips">' + s.keywords.map(k => "<li>" + esc(k) + "</li>").join("") + "</ul></li>").join("");
-  const projects = C.projects.map(p0 => { const p = projectView(p0, lang); return '<li class="card"><p class="card__k">' + esc(p0.category) + '</p><h3><a href="/id/projects/' + p0.id + '/">' + esc(p0.name) + "</a></h3><p>" + esc(p.desc) + "</p></li>"; }).join("");
+  const projects = C.projects.map(p0 => { const p = projectView(p0, lang); return '<li class="card"><p class="card__k">' + esc(p.category) + '</p><h3><a href="/id/projects/' + p0.id + '/">' + esc(p0.name) + "</a></h3><p>" + esc(p.desc) + "</p></li>"; }).join("");
   const pageFor = a => a.url ? Object.keys(D.ACH_PAGES).find(k => D.ACH_PAGES[k].url === a.url) : null;
   const ach = C.achievements.slice(0, 6).map(a => { const k = pageFor(a); return "<li>" + a.year + " — " + (k ? '<a href="/id/achievements/' + k + '/">' + esc(a.name) + "</a>" : esc(a.name)) + " — <strong>" + esc(a.rank) + "</strong></li>"; }).join("");
   const path = C.path.map(r => "<li><strong>" + esc(r.years) + "</strong> — " + esc(r.role) + ", " + esc(r.place) + "</li>").join("");

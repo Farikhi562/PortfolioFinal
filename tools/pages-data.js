@@ -86,6 +86,22 @@ const ID_PERSON = {
 
 /* ---------- Terjemahan Indonesia: project ---------- */
 const ID_PROJECTS = {
+  "telusur-kali": {
+    cta: "Lihat detail project",
+    category: "Data lingkungan · Konsep aplikasi web",
+    desc: "Konsep aplikasi web yang mengubah hasil uji rutin air sungai di DKI Jakarta menjadi satu daftar prioritas: titik mana dan parameter apa yang ditelusuri petugas lebih dulu.",
+    problem: "Dinas Lingkungan Hidup (DLH) DKI Jakarta memantau 120 titik sungai dengan puluhan parameter, tetapi petugas tetap harus memutuskan mulai dari mana. Menelusuri sumber pencemar di lapangan juga berat: untuk Sungai Ciliwung saja, survei dengan 12 surveyor yang direncanakan 22 hari kerja menemukan 7.888 sumber pencemar.",
+    solution: "Petugas mengunggah hasil uji rutin. Aplikasi menandai data yang tidak lengkap, memberi skor 0 sampai 1 pada setiap pasangan titik dan parameter, lalu menampilkan titik teratas di peta bersama titik lain di sungai yang sama untuk mencari ruas tempat pencemaran naik. Urutannya diperbarui setiap kali hasil uji baru diunggah.",
+    role: "Penulis gagasan dan proposal",
+    stack: ["Python dan Streamlit — direncanakan", "Rumus skor terbuka yang diadaptasi dari CCME Water Quality Index, bukan model AI", "Data terbuka DLH DKI Jakarta 2022 (Satu Data Jakarta)"],
+    statusNote: "Konsep — karya untuk SUBMIT IDEA 2026 oleh Google Developer Group on Campus Universitas Gunadarma. Rumus skor sudah dicoba pada data BOD di tiga titik Sungai Angke; aplikasinya sendiri belum dibuat.",
+    extra: [
+      { title: "Cara pemeringkatan bekerja", label: "Desain", items: ["Tandai dulu baris yang tidak lengkap: pada data 2022, 952 dari 14.512 baris tidak memiliki nama parameter", "Skor tiap pasangan titik dan parameter adalah rata-rata dari seberapa sering batas dilampaui dan seberapa jauh pelampauannya, keduanya dalam skala 0–1", "Titik diperingkat per parameter agar fecal coliform tidak memenuhi seluruh daftar", "Titik yang masuk sepuluh besar pada paling banyak parameter ditempatkan teratas"] },
+      { title: "Rencana delapan minggu", label: "Rencana", items: ["Minggu 1–2, riset: memeriksa data terbuka 2022 dan menggali kebutuhan petugas dari laporan DLH", "Minggu 3–5, purwarupa: Python dan Streamlit, dengan rumus yang bisa diperiksa petugas", "Minggu 6–8, pengujian dan perbaikan"] },
+      { title: "Ukuran keberhasilan", label: "Rencana", items: ["Skor cocok 100% dengan hitungan manual", "Minimal tujuh dari sepuluh titik teratas tetap sama saat bobot skor diubah dari 30:70 hingga 70:30", "Posisi lima lokasi prioritas DLH tahun 2021 dalam peringkat", "3–5 mahasiswa menyusun prioritas lebih cepat dengan aplikasi daripada cara manual"] },
+      { title: "Batasan yang sudah diketahui", label: "Belum tervalidasi", items: ["Pencemar bisa terbawa dari hulu, sehingga skor tinggi adalah titik awal penelusuran, bukan bukti bahwa sumbernya ada di situ", "Data uji coba berasal dari 2022, sehingga peringkatnya belum menggambarkan kondisi sekarang", "Kebutuhan petugas baru digali dari dokumen; masukan DLH tetap diperlukan sebelum aplikasi dipakai"] }
+    ]
+  },
   smarthomeai: {
     cta: "Kunjungi project live",
     desc: "Platform web smart home yang membantu pengguna mencatat barang rumah tangga dan memudahkan mengingat atau menemukan di mana barang disimpan.",
@@ -144,6 +160,47 @@ const ID_PROJECTS = {
       { title: "MVP dan validasi yang direncanakan", label: "Rencana", items: ["PWA Chrome di Android dengan Web Bluetooth, dengan kelembapan dicatat untuk koreksi bias", "Uji bobot dan kecocokan di semua masker, konektor lepas-cepat, uji LED siang dan malam, serta validasi helm di jalan", "Dua iterasi: satu unit bench dan dua unit pilot", "Uji kesesuaian antarunit dan, jika akses referensi terkonfirmasi, R² > 0,90"] },
       { title: "Belum tervalidasi", label: "Belum tervalidasi", items: ["Keterbacaan LED dan tindak lanjut pengecekan masker", "Apakah ringkasan kelompok bisa disusun lebih cepat daripada menghitung manual", "Daya tahan baterai (3–5 jam belum terverifikasi dan perlu duty-cycling)"] }
     ]
+  }
+};
+
+const TK_REFS = [
+  "DLH Provinsi DKI Jakarta, [Data Kualitas Air Sungai 2022](https://satudata.jakarta.go.id/dataset/data-kualitas-air-sungai-2022)",
+  "IDN Times, [Sungai Jakarta membaik, tetapi 31 titik tetap tercemar berat](https://www.idntimes.com/news/indonesia/sungai-jakarta-membaik-tetapi-31-titik-tetap-tercemar-berat-00-481xk-6gfrpy)",
+  "DLH Provinsi DKI Jakarta, [Laporan Akhir Penyusunan Indeks Kualitas Lingkungan Hidup Tahun 2024](https://lingkunganhidup.jakarta.go.id/uploads/images/galery/iklh-2024-la_20250702125701.pdf)",
+  "DLH Provinsi DKI Jakarta, [Inventarisasi Sumber Pencemar Sungai Ciliwung (2024)](https://lingkunganhidup.jakarta.go.id/uploads/images/galery/final_laporan+inventarisasi+sumber+pencemar+lingkungan-compressed_20250730033007.pdf)",
+  "DLH Provinsi DKI Jakarta, [Rencana Strategis 2025–2029](https://lingkunganhidup.jakarta.go.id/renstra20252029.pdf)",
+  "DLH Provinsi DKI Jakarta, [Laporan Pemantauan Kualitas Lingkungan Air Sungai Tahun 2021](https://lingkunganhidup.jakarta.go.id/uploads/images/galery/final_laporan_pemantauan_sungai_dki_2021_101221_new_compressed_20250702121735.pdf)",
+  "CCME, [Water Quality Index User’s Manual: 2017 Update](https://ccme.ca/en/res/wqimanualen.pdf)"
+];
+/* Blok tambahan khusus halaman project (tidak tampil di modal beranda).
+   event = strip logo penyelenggara · intro = sebelum Masalah · outro = setelah bagian extra */
+const PROJECT_PAGES = {
+  "telusur-kali": {
+    event: { name: "SUBMIT IDEA 2026", org: "Google Developer Group on Campus Universitas Gunadarma", logos: [["assets/logos/gunadarma.webp", "Logo Universitas Gunadarma"], ["assets/logos/gdgoc.webp", "Logo Google Developer Group on Campus"]] },
+    en: {
+      intro: [
+        { nums: [["120", "river points monitored by DLH"], ["31", "points heavily polluted throughout 2022–2026"], ["14,512", "rows in the 2022 open dataset"], ["7,888", "pollution sources found in one Ciliwung survey"]] }
+      ],
+      solution: [
+        { reach: { k: "Example: BOD on the Angke River, 2022 data",
+          from: { n: "ANK-1", v: "3.4×", d: "the limit on average", s: "0.85" }, to: { n: "ANK-2", v: "5.5×", d: "the limit on average", s: "0.91" },
+          mid: "BOD rises here", act: "Check this stretch and its tributaries first", up: "Upstream", down: "Downstream", score: "Score",
+          note: "BOD marks organic pollution; the limit is 3 mg/L. A third Angke point scored 0.89. Schematic, not to scale." } }
+      ],
+      outro: [{ h: "References" }, { ul: TK_REFS }, { note: "AI use, as disclosed in the proposal: ChatGPT helped with early brainstorming and explanations. Claude helped review and edit; proposed the name, focus, ranking method, and evaluation design; calculated the example scores; and helped find and check sources. The author is responsible for the final content." }]
+    },
+    id: {
+      intro: [
+        { nums: [["120", "titik sungai dipantau DLH"], ["31", "titik tercemar berat sepanjang 2022–2026"], ["14.512", "baris pada data terbuka 2022"], ["7.888", "sumber pencemar ditemukan dalam satu survei Ciliwung"]] }
+      ],
+      solution: [
+        { reach: { k: "Contoh: BOD di Sungai Angke, data 2022",
+          from: { n: "ANK-1", v: "3,4×", d: "batas, rata-rata", s: "0,85" }, to: { n: "ANK-2", v: "5,5×", d: "batas, rata-rata", s: "0,91" },
+          mid: "BOD naik di sini", act: "Periksa ruas ini dan anak sungainya lebih dulu", up: "Hulu", down: "Hilir", score: "Skor",
+          note: "BOD adalah penanda pencemaran organik; batasnya 3 mg/L. Titik ketiga di Angke mendapat skor 0,89. Skema, bukan skala sebenarnya." } }
+      ],
+      outro: [{ h: "Referensi" }, { ul: TK_REFS }, { note: "Penggunaan AI, sesuai catatan di proposal: ChatGPT membantu brainstorming awal dan penjelasan. Claude membantu meninjau dan menyunting; mengusulkan nama, fokus, cara pemeringkatan, dan rancangan evaluasi; menghitung contoh skor; serta mencari dan memeriksa sebagian sumber. Isi akhir tetap menjadi tanggung jawab penulis." }]
+    }
   }
 };
 
@@ -493,4 +550,4 @@ const RESEARCH = [
   }
 ];
 
-module.exports = { BASE, BUILD_DATE, UI, RANK_EN, LEVEL_EN, LEVEL_ID, GROUP_EN, ID_PERSON, ID_PROJECTS, ACH_PAGES, ARTICLES, RESEARCH };
+module.exports = { BASE, BUILD_DATE, UI, RANK_EN, LEVEL_EN, LEVEL_ID, GROUP_EN, ID_PERSON, ID_PROJECTS, PROJECT_PAGES, ACH_PAGES, ARTICLES, RESEARCH };

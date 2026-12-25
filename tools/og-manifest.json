@@ -5,6 +5,11 @@
   "title": "Projects"
  },
  {
+  "key": "en-projects-telusur-kali",
+  "kicker": "PROJECTS · CONCEPT",
+  "title": "Telusur Kali"
+ },
+ {
   "key": "en-projects-smarthomeai",
   "kicker": "PROJECTS · LIVE",
   "title": "SmartHomeAI"
@@ -78,6 +83,11 @@
   "key": "id-projects",
   "kicker": "PORTFOLIO",
   "title": "Project"
+ },
+ {
+  "key": "id-projects-telusur-kali",
+  "kicker": "PROJECT · CONCEPT",
+  "title": "Telusur Kali"
  },
  {
   "key": "id-projects-smarthomeai",
