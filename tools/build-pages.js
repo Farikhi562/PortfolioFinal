@@ -125,10 +125,17 @@ const personRef = { "@type": "Person", name: "Muhamad Fauzan Al Farikhi", url: B
 const pill = (p, lang) => '<span class="pill pill--' + p.status.toLowerCase() + '"><i></i>' + esc(p.status) + "</span>";
 
 /* ---------- Blok isi dipakai ulang ---------- */
+// Video baru diunduh saat tombol ditekan. Tanpa JavaScript, kontrol bawaan browser tetap tampil.
+function richVideo(v) {
+  return '<figure class="pfig pvid"><div class="pvid__box"><video controls playsinline preload="none" width="1280" height="720" poster="/' + v.src + '.webp" aria-label="' + esc(v.label) + '"><source src="/' + v.src + '.mp4" type="video/mp4"></video>' +
+    '<button type="button" class="pvid__play" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>' + esc(v.play) + "</button></div>" +
+    "<script>(function(){var b=document.currentScript.previousElementSibling,v=b.querySelector('video'),p=b.querySelector('button');v.controls=false;p.hidden=false;p.onclick=function(){p.hidden=true;v.controls=true;v.focus();var r=v.play();if(r&&r.catch)r.catch(function(){})}})()</script>" +
+    "<figcaption>" + esc(v.cap) + "</figcaption></figure>";
+}
 function blocks(list, subs) {
   return list.map(b => b.h ? "<h2>" + esc(b.h) + "</h2>" : b.p ? "<p>" + md(b.p, subs) + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + md(x, subs) + "</li>").join("") + "</ul>"
     : b.stats ? richStats(b.stats, subs) : b.q ? richQuote(b.q, subs) : b.lag ? richLag(b.lag) : b.src ? richSrc(b.src, subs) : b.steps ? richSteps(b.steps)
-    : b.nums ? richNums(b.nums) : b.reach ? richReach(b.reach)
+    : b.video ? richVideo(b.video) : b.nums ? richNums(b.nums) : b.reach ? richReach(b.reach)
     : b.prog ? richProg(b.prog) : b.note ? '<p class="note">' + md(b.note, subs) + "</p>" : "").join("\n");
 }
 /* Blok kaya untuk artikel: angka kunci, kutipan, diagram jeda (data asli), kartu sumber data, linimasa, progres. */

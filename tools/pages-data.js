@@ -172,7 +172,8 @@ const PROJECT_PAGES = {
     event: { name: "SUBMIT IDEA 2026", org: "Google Developer Group on Campus Universitas Gunadarma", logos: [["assets/logos/gunadarma.webp", "Logo Universitas Gunadarma"], ["assets/logos/gdgoc.webp", "Logo Google Developer Group on Campus"]] },
     en: {
       intro: [
-        { nums: [["120", "river points monitored by DLH"], ["31", "points heavily polluted throughout 2022–2026"], ["14,512", "rows in the 2022 open dataset"], ["7,888", "pollution sources found in one Ciliwung survey"]] }
+        { nums: [["120", "river points monitored by DLH"], ["31", "points heavily polluted throughout 2022–2026"], ["14,512", "rows in the 2022 open dataset"], ["7,888", "pollution sources found in one Ciliwung survey"]] },
+        { video: { src: "assets/video/telusur-kali-en", play: "Play video", label: "Telusur Kali video, 43 seconds: the problem of choosing where to start, then the Angke River example", cap: "Telusur Kali in 43 seconds. The river scenes were made with AI and were not filmed at the Angke River." } }
       ],
       solution: [
         { reach: { k: "Example: BOD on the Angke River, 2022 data",
@@ -184,7 +185,8 @@ const PROJECT_PAGES = {
     },
     id: {
       intro: [
-        { nums: [["120", "titik sungai dipantau DLH"], ["31", "titik tercemar berat sepanjang 2022–2026"], ["14.512", "baris pada data terbuka 2022"], ["7.888", "sumber pencemar ditemukan dalam satu survei Ciliwung"]] }
+        { nums: [["120", "titik sungai dipantau DLH"], ["31", "titik tercemar berat sepanjang 2022–2026"], ["14.512", "baris pada data terbuka 2022"], ["7.888", "sumber pencemar ditemukan dalam satu survei Ciliwung"]] },
+        { video: { src: "assets/video/telusur-kali-id", play: "Putar video", label: "Video Telusur Kali, 43 detik: masalah memilih titik awal, lalu contoh Sungai Angke", cap: "Telusur Kali dalam 43 detik. Adegan sungai dibuat dengan AI, bukan rekaman Sungai Angke." } }
       ],
       solution: [
         { reach: { k: "Contoh: BOD di Sungai Angke, data 2022",
