@@ -4,7 +4,8 @@
    Format paragraf: **tebal**, [teks](url). Blok: {h}, {p}, {ul:[...]}. */
 
 const BASE = "https://frikhii.my.id";
-const BUILD_DATE = "2026-11-01";
+const BUILD_DATE = "2026-12-26";
+const ARTICLE_DATE = "2026-11-01";
 
 /* ---------- Teks antarmuka ---------- */
 const UI = {
@@ -47,19 +48,19 @@ const UI = {
 };
 
 /* Peta peringkat / tingkat (nama kompetisi tetap memakai judul resmi) */
-const RANK_EN = { "Peserta": "Participant", "Delegasi Utama": "Main Delegate", "Medali Perak": "Silver Medal", "Medali Perunggu": "Bronze Medal", "Medali Emas": "Gold Medal", "Top 4 (Juara Harapan 1)": "Top 4 (Juara Harapan 1)", "Semifinalis": "Semifinalist", "Tahap Penilaian Proposal · Pengumuman 27 Nov 2026": "Proposal Under Review · Results 27 Nov 2026" };
+const RANK_EN = { "Peserta": "Participant", "Delegasi Utama": "Main Delegate", "Medali Perak": "Silver Medal", "Medali Perunggu": "Bronze Medal", "Medali Emas": "Gold Medal", "Top 4 (Juara Harapan 1)": "Top 4 (Juara Harapan 1)", "Semifinalis": "Semifinalist", "Semifinalis, top 81 dari 689 tim": "Semifinalist, top 81 of 689 teams" };
 const LEVEL_EN = { "Universitas": "University", "Nasional": "National", "Internasional": "International", "Olimpiade": "Olympiad" };
 const LEVEL_ID = { "Universitas": "Universitas", "Nasional": "Nasional", "Internasional": "Internasional", "Olimpiade": "Olimpiade" };
 const GROUP_EN = { "Kompetisi": "Competition", "Kursus": "Course", "Olimpiade": "Olympiad" };
 
 /* ---------- Terjemahan Indonesia: profil ---------- */
 const ID_PERSON = {
-  tagline: "Saya tidak hanya membangun teknologi. Saya membangun apa yang akan menjalankan masa depan.",
+  tagline: "Saya mengubah data yang berantakan menjadi keputusan yang bisa dijalankan.",
   roles: ["AI Enthusiast", "Data Explorer", "Researcher"],
   edu: "Mahasiswa Informatika · Semester 3 · Universitas Gunadarma · 2025–sekarang",
   bio: [
-    "Saya mahasiswa Informatika Universitas Gunadarma, berkuliah sejak 2025 dan kini di semester 3, sekaligus founder dan antusias di bidang teknologi, dengan fokus pada Product Management, AI Engineering & Data Science, dan Software Development. Saya senang mengubah masalah yang rumit menjadi solusi praktis dengan memadukan rekayasa, pemikiran strategis, dan pemahaman mendalam tentang kebutuhan pengguna. Bagi saya, teknologi bukan sekadar menulis kode, tetapi menciptakan sesuatu yang bermakna, skalabel, dan berdampak.",
-    "Ambisi saya adalah membangun produk yang menyelesaikan masalah nyata, menciptakan nilai, dan mendorong batas. Dari bereksperimen dengan AI, mengembangkan produk perangkat lunak, hingga menjajaki peluang bisnis, saya percaya setiap proyek adalah langkah menuju sesuatu yang lebih besar. Saya tidak sekadar mengikuti masa depan, saya ikut membangunnya."
+    "Saya kuliah Informatika di Universitas Gunadarma dan menjalankan NEXA Tech Labs, yang saya dirikan. Pekerjaan saya ada di antara data science, perangkat lunak, dan produk.",
+    "Sebagian besar project saya berangkat dari masalah yang terlihat di Indonesia: sungai yang tercemar, udara yang dihirup pengemudi ojol, usaha makanan yang belanja stok pakai insting, mahasiswa yang kelewatan deadline. Saya cari datanya dulu, baru memutuskan apa yang layak dibangun."
   ],
   skillLines: {
     ai: "Merancang dan membangun solusi berbasis AI dengan memadukan machine learning, analisis data, pemodelan prediktif, dan rekayasa perangkat lunak untuk menyelesaikan masalah nyata.",
@@ -68,19 +69,6 @@ const ID_PERSON = {
     business: "Mengidentifikasi peluang bisnis dan mengembangkan model berkelanjutan yang menciptakan nilai terukur.",
     leadership: "Memimpin tim kolaboratif, mengoordinasikan eksekusi, dan mengarahkan proyek menuju tujuan bersama."
   },
-  path: {
-    "Agency Business Partner · Financial Consulting": "Agency Business Partner · Financial Consulting",
-    "SMA, jurusan MIPA": "SMA, jurusan MIPA",
-    "Anggota OSIS · Divisi Acara": "Anggota OSIS · Divisi Acara"
-  },
-  upcoming: {
-    h: "Sesi mendatang",
-    title: "NCD Learning Session — Team Formation 101: From Strangers to One Team",
-    when: "Senin, 16 November 2026 · 20.00–21.00 WIB · Live via Discord",
-    desc: "Saya akan menjadi pemateri: cara membangun tim yang efektif dari nol, mulai dari chemistry dan kepercayaan, memahami potensi individu, pembagian peran dan tanggung jawab, komunikasi dan koordinasi, mengelola konflik tim, hingga simulasi pembentukan tim interaktif.",
-    cta: "Daftar di ncd.web.id",
-    url: "https://ncd.web.id"
-  },
   descShort: "Portofolio Muhamad Fauzan Al Farikhi, mahasiswa Informatika semester 3 Universitas Gunadarma dan pendiri NEXA Tech Labs. Top 4 ICBC 2026, delegasi GEMASTIK 2026."
 };
 
@@ -88,7 +76,7 @@ const ID_PERSON = {
 const ID_PROJECTS = {
   "telusur-kali": {
     cta: "Lihat detail project",
-    category: "Data lingkungan · Konsep aplikasi web",
+    category: "Data lingkungan",
     desc: "Konsep aplikasi web yang mengubah hasil uji rutin air sungai di DKI Jakarta menjadi satu daftar prioritas: titik mana dan parameter apa yang ditelusuri petugas lebih dulu.",
     problem: "Dinas Lingkungan Hidup (DLH) DKI Jakarta memantau 120 titik sungai dengan puluhan parameter, tetapi petugas tetap harus memutuskan mulai dari mana. Menelusuri sumber pencemar di lapangan juga berat: untuk Sungai Ciliwung saja, survei dengan 12 surveyor yang direncanakan 22 hari kerja menemukan 7.888 sumber pencemar.",
     solution: "Petugas mengunggah hasil uji rutin. Aplikasi menandai data yang tidak lengkap, memberi skor 0 sampai 1 pada setiap pasangan titik dan parameter, lalu menampilkan titik teratas di peta bersama titik lain di sungai yang sama untuk mencari ruas tempat pencemaran naik. Urutannya diperbarui setiap kali hasil uji baru diunggah.",
@@ -153,7 +141,7 @@ const ID_PROJECTS = {
     solution: "BreathSafe adalah modul sensor di masker pengendara yang terhubung kabel ke baterai di pinggang. Sensor PMS5003 dan blower 5 V mengambil sampel udara di dekat wajah; tiga LED menunjukkan pita PM2.5, LED merah saat berhenti di tempat aman mengingatkan untuk memeriksa masker, lalu aplikasi menampilkan kapan dan di mana paparan memuncak. Pengendara bisa berbagi ringkasan anonim (hanya waktu per pita) dengan kelompoknya.",
     role: "Anggota tim",
     stack: ["Progressive Web App Chrome di Android (Web Bluetooth)", "Sensor PM2.5 PMS5003", "Board nRF52840", "Sensor kelembapan AHT20", "Blower 5 V untuk pengambilan sampel udara"],
-    statusNote: "Berlangsung — lolos semifinal STACK 2026 oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), tim “Mirza Batagor Phd”, kini di tahap pembuatan proposal. Abstrak sudah ditulis; perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe. Hardware freeze: 27 November 2026. Final Day, jika terpilih: 16 Desember 2026.",
+    statusNote: "BreathSafe lolos ke semifinal STACK 2026 Hackathon oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), masuk top 81 dari 689 tim, dan berhenti di tahap itu. Nama timnya “mirja batagor phd”. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe.",
     extra: [
       { title: "Catatan lapangan di balik masalah", label: "Eksploratif", items: ["Enam wawancara eksploratif pada Oktober 2026: lima pengemudi dan satu pekerja-mahasiswa", "Empat orang melaporkan iritasi mata akibat debu; empat orang berkendara 5–10 jam per hari", "Satu orang batuk hingga berhenti bekerja", "Cerita ini bersifat eksploratif dan tidak membuktikan prevalensi maupun sebab-akibat"] },
       { title: "Alur pengguna inti (desain)", label: "Desain", items: ["Tiga LED menyala tetap menunjukkan pita PM2.5 yang ditetapkan project", "Saat berhenti di tempat aman, LED merah meminta pengecekan masker", "Aplikasi menampilkan kapan dan di mana paparan memuncak, plus ringkasan pribadi akhir shift dalam bahasa Indonesia", "Opsional: ringkasan kelompok anonim untuk perencanaan cek masker (direncanakan; data sintetis di demo). Data lokasi tetap di ponsel pengendara"] },
@@ -283,102 +271,7 @@ const ACH_PAGES = {
 /* ---------- Artikel ---------- */
 const ARTICLES = [
   {
-    slug: "hotspots-pm25-palangka-raya-coming-soon", date: "2026-12-02", read: 4, project: null, relProject: "breathsafe", ach: null, cover: null,
-    en: {
-      title: "In progress: hotspots and PM2.5 air quality in Palangka Raya, my first research paper",
-      seo: "In Progress: Hotspots and PM2.5 AQI in Palangka Raya",
-      desc: "Draft complete: fire hotspots around Palangka Raya strongly track daily PM2.5 AQI in the 2026 fire season (ρ up to 0.807).",
-      badge: "Research in progress",
-      body: [
-        { h: "Why this topic" },
-        { p: "Palangka Raya, in Central Kalimantan, spent months of 2026 under haze from forest and land fires. On 6 November 2026 its air quality index (ISPU) reached 847, in the “Hazardous” category, according to Ministry of Environment data [reported by Katadata](https://katadata.co.id/ekonomi-hijau/investasi-hijau/6aed299d8c20e/polusi-udara-palangka-raya-masih-berbahaya-bagaimana-wilayah-lain)." },
-        { p: "With [BreathSafe](/projects/breathsafe/) I have been thinking about measuring PM2.5 close to the person breathing it. This paper looks one step upstream: how quickly, and how strongly, smoke from fires shows up in a city's air." },
-        { h: "Research question" },
-        { p: "How strong is the relationship between the number of fire hotspots within 50 km of Palangka Raya and the city's daily PM2.5 AQI from June to November 2026, and at what time lag is it strongest?" },
-        { h: "Initial hypothesis" },
-        { q: { k: "Initial hypothesis — not confirmed", t: "Hotspot counts are positively correlated with PM2.5 AQI, and the relationship is strongest at a **1–2 day lag**, because smoke needs time to be carried by the wind and build up over the city." } },
-        { h: "Data and method" },
-        { ul: [
-          "Fire hotspots: NASA FIRMS, VIIRS sensor on NOAA-20. 147,140 detections after cleaning; 28,360 of them within 50 km of the station",
-          "Air quality: daily PM2.5 AQI (US EPA scale) from the AQICN Palangka Raya station, sourced from BMKG, complete for all 183 days",
-          "Analysis in Python: Spearman correlation at lags of 0–7 days, plus sensitivity tests (excluding low-confidence detections, and a 100 km radius)"
-        ] },
-        { h: "Preliminary findings" },
-        { stats: [["0.807", "Highest ρ, 50 km radius", "at a 3-day lag"], ["0.871", "Highest ρ, 100 km radius", "at a 1-day lag"], ["183 days", "Full daily data", "Jun–Nov 2026"], ["28,360", "Hotspots within 50 km"]] },
-        { p: "Spearman correlation (ρ) between daily hotspot counts and PM2.5 AQI, at lags of 0 to 7 days:" },
-        { lag: { k: "Correlation by lag (ρ)", note: "Y-axis starts at 0.70, not 0 — so day-to-day differences aren't exaggerated", yMin: 0.70, yMax: 0.90, rowLabel: "Lag (days)",
-          from: "Fire hotspots detected", to: "Strongest link with PM2.5 AQI", series: [{ label: "Radius 50 km" }, { label: "Radius 100 km" }],
-          bars: [
-            { d: "Day 0", t: "same day", v: [0.794, 0.860] },
-            { d: "Day +1", t: "+1 day", v: [0.804, 0.871] },
-            { d: "Day +2", t: "+2 days", v: [0.805, 0.865] },
-            { d: "Day +3", t: "+3 days", v: [0.807, 0.859], hot: true, tag: "Highest — but barely" },
-            { d: "Day +4", t: "+4 days", v: [0.794, 0.846] },
-            { d: "Day +5", t: "+5 days", v: [0.795, 0.838] },
-            { d: "Day +6", t: "+6 days", v: [0.786, 0.827] },
-            { d: "Day +7", t: "+7 days", v: [0.779, 0.815] }
-          ] } },
-        { ul: [
-          "The smoke is regional: with a 100 km radius the correlation rises to 0.871 (1-day lag)",
-          "October was the worst month: mean AQI 514, peaking at 882 on 14 October 2026"
-        ] },
-        { note: "These numbers come from the draft and may still change before the preprint is published." },
-        { h: "Status" },
-        { prog: [{ t: "Data", done: true }, { t: "Analysis", done: true }, { t: "Draft Chapters 1–5", done: true }, { t: "Abstract", done: false }, { t: "Preprint", done: false }] },
-        { p: "What remains is the abstract and a final check; then the paper will be published here as a **preprint** with the PDF, the analysis code, and a DOI. A preprint is not peer-reviewed, and the paper page will say so." },
-        { h: "Why write it in the open" },
-        { p: "I am an Informatics student at Universitas Gunadarma practicing the scientific method before my final papers. These findings also feed my next project: forecasting next-day PM2.5 AQI with an LSTM model, using hotspot counts as one of the inputs." }
-      ]
-    },
-    id: {
-      title: "Sedang ditulis: titik panas dan kualitas udara PM2.5 di Palangka Raya, makalah riset pertama saya",
-      seo: "Sedang Ditulis: Titik Panas dan AQI PM2.5 di Palangka Raya",
-      desc: "Draf selesai: titik panas di sekitar Palangka Raya berkorelasi kuat dengan AQI PM2.5 harian selama karhutla 2026 (ρ hingga 0,807).",
-      badge: "Riset sedang berjalan",
-      body: [
-        { h: "Kenapa topik ini" },
-        { p: "Palangka Raya, Kalimantan Tengah, berbulan-bulan diselimuti asap kebakaran hutan dan lahan sepanjang 2026. Pada 6 November 2026, nilai ISPU kota ini mencapai 847 dalam kategori “Berbahaya”, berdasarkan data Kementerian Lingkungan Hidup yang [diberitakan Katadata](https://katadata.co.id/ekonomi-hijau/investasi-hijau/6aed299d8c20e/polusi-udara-palangka-raya-masih-berbahaya-bagaimana-wilayah-lain)." },
-        { p: "Lewat [BreathSafe](/id/projects/breathsafe/) saya memikirkan cara mengukur PM2.5 sedekat mungkin dengan orang yang menghirupnya. Makalah ini melihat satu langkah ke hulu: seberapa cepat dan seberapa kuat asap dari titik panas muncul di udara sebuah kota." },
-        { h: "Pertanyaan penelitian" },
-        { p: "Seberapa kuat hubungan antara jumlah titik panas dalam radius 50 km dari Kota Palangka Raya dan nilai AQI PM2.5 harian di kota tersebut selama Juni–November 2026, dan pada jeda waktu berapa hari hubungan itu paling kuat?" },
-        { h: "Hipotesis awal" },
-        { q: { k: "Hipotesis awal — belum terbukti", t: "Jumlah titik panas berkorelasi positif dengan AQI PM2.5, dan hubungannya paling kuat pada **jeda 1–2 hari**, karena asap butuh waktu untuk terbawa angin dan menumpuk di atas kota." } },
-        { h: "Data dan metode" },
-        { ul: [
-          "Titik panas: NASA FIRMS, sensor VIIRS satelit NOAA-20. Ada 147.140 deteksi setelah dibersihkan; 28.360 di antaranya berada dalam radius 50 km dari stasiun",
-          "Kualitas udara: AQI PM2.5 harian (skala US EPA) dari stasiun AQICN Palangka Raya yang bersumber dari BMKG, lengkap 183 hari",
-          "Analisis di Python: korelasi Spearman pada jeda 0–7 hari, ditambah uji sensitivitas (tanpa deteksi berkepercayaan rendah, dan radius 100 km)"
-        ] },
-        { h: "Temuan sementara" },
-        { stats: [["0,807", "ρ tertinggi, radius 50 km", "pada jeda 3 hari"], ["0,871", "ρ tertinggi, radius 100 km", "pada jeda 1 hari"], ["183 hari", "Data harian lengkap", "Jun–Nov 2026"], ["28.360", "Titik panas dalam radius 50 km"]] },
-        { p: "Korelasi Spearman (ρ) antara jumlah titik panas harian dan AQI PM2.5, pada jeda 0 sampai 7 hari:" },
-        { lag: { k: "Korelasi per jeda (ρ)", note: "Sumbu Y mulai dari 0,70, bukan 0 — jadi selisih antar hari tidak terlihat dramatis", yMin: 0.70, yMax: 0.90, rowLabel: "Jeda (hari)",
-          from: "Titik panas terdeteksi", to: "Hubungan terkuat dengan AQI PM2.5", series: [{ label: "Radius 50 km" }, { label: "Radius 100 km" }],
-          bars: [
-            { d: "Hari 0", t: "hari sama", v: [0.794, 0.860] },
-            { d: "Hari +1", t: "+1 hari", v: [0.804, 0.871] },
-            { d: "Hari +2", t: "+2 hari", v: [0.805, 0.865] },
-            { d: "Hari +3", t: "+3 hari", v: [0.807, 0.859], hot: true, tag: "Tertinggi — tapi tipis" },
-            { d: "Hari +4", t: "+4 hari", v: [0.794, 0.846] },
-            { d: "Hari +5", t: "+5 hari", v: [0.795, 0.838] },
-            { d: "Hari +6", t: "+6 hari", v: [0.786, 0.827] },
-            { d: "Hari +7", t: "+7 hari", v: [0.779, 0.815] }
-          ] } },
-        { ul: [
-          "Asapnya bersifat regional: dengan radius 100 km, korelasi naik menjadi 0,871 (jeda 1 hari)",
-          "Oktober paling parah: rata-rata AQI 514, dengan puncak 882 pada 14 Oktober 2026"
-        ] },
-        { note: "Angka-angka di atas berasal dari draf dan masih bisa berubah sampai versi preprint terbit." },
-        { h: "Status" },
-        { prog: [{ t: "Data", done: true }, { t: "Analisis", done: true }, { t: "Draf Bab 1–5", done: true }, { t: "Abstrak", done: false }, { t: "Preprint", done: false }] },
-        { p: "Tinggal abstrak dan pemeriksaan akhir, lalu makalahnya terbit di sini sebagai **preprint** lengkap dengan PDF, kode analisis, dan DOI. Preprint belum melalui telaah sejawat (peer review), dan hal itu akan saya tulis di halaman makalahnya." },
-        { h: "Kenapa ditulis terbuka" },
-        { p: "Saya mahasiswa Informatika Universitas Gunadarma yang sedang melatih metode ilmiah sebelum Penulisan Ilmiah dan skripsi. Temuan ini juga menjadi bekal proyek berikutnya: memprediksi AQI PM2.5 hari berikutnya dengan model LSTM, dengan jumlah titik panas sebagai salah satu masukan." }
-      ]
-    }
-  },
-  {
-    slug: "nexa-sphere-icbc-2026", date: BUILD_DATE, read: 4, project: "nexa-sphere", ach: "icbc-2026", cover: "assets/stage.webp",
+    slug: "nexa-sphere-icbc-2026", date: ARTICLE_DATE, read: 4, project: "nexa-sphere", ach: "icbc-2026", cover: "assets/stage.webp",
     en: {
       title: "NEXA-Sphere: an AI-SaaS concept for multi-outlet F&B inventory, and the road to ICBC 2026 Top 4",
       seo: "NEXA-Sphere: AI-SaaS for F&B Inventory and ICBC 2026 Top 4",
@@ -429,7 +322,7 @@ const ARTICLES = [
     }
   },
   {
-    slug: "breathsafe-pm25-monitor-ojol", date: BUILD_DATE, read: 3, project: "breathsafe", ach: null, cover: "assets/projects/breathsafe-board.webp",
+    slug: "breathsafe-pm25-monitor-ojol", date: ARTICLE_DATE, read: 3, project: "breathsafe", ach: null, cover: "assets/projects/breathsafe-board.webp",
     en: {
       title: "BreathSafe: a clip-on PM2.5 monitor for ojol drivers (STACK 2026 by GDGoC ITB)",
       seo: "BreathSafe: A Clip-On PM2.5 Monitor for Ojol Drivers",
@@ -445,9 +338,9 @@ const ARTICLES = [
         { h: "Planned MVP" },
         { p: "A Chrome progressive web app on Android using Web Bluetooth, with a PMS5003, an nRF52840 board, and an AHT20 humidity sensor. The plan includes weight and fit testing across masks, a breakaway connector, day-and-night LED tests, and on-road helmet validation." },
         { h: "My role" },
-        { p: "Team member, on team “Mirza Batagor Phd”." },
+        { p: "Team member, on team “mirja batagor phd”." },
         { h: "Status" },
-        { p: "Ongoing. BreathSafe advanced to the semifinal of STACK 2026 by GDGoC ITB (Case 2: Stronger Communities and Everyday Services) and is now at the proposal-making stage. The hardware is not yet built or tested, and the images are concept renders, not photos of a prototype. Hardware freeze is 27 November 2026; the Final Day, if selected, is 16 December 2026. Full details are on the [BreathSafe project page](/projects/breathsafe/)." }
+        { p: "BreathSafe reached the semifinals of the STACK 2026 Hackathon by GDGoC ITB (Case 2: Stronger Communities and Everyday Services), placing in the top 81 of 689 teams, and did not advance further. The hardware is not yet built or tested, and the images are concept renders, not photos of a prototype. Full details are on the [BreathSafe project page](/projects/breathsafe/)." }
       ]
     },
     id: {
@@ -465,14 +358,14 @@ const ARTICLES = [
         { h: "MVP yang direncanakan" },
         { p: "Progressive web app Chrome di Android memakai Web Bluetooth, dengan PMS5003, board nRF52840, dan sensor kelembapan AHT20. Rencananya mencakup uji bobot dan kecocokan di berbagai masker, konektor lepas-cepat, uji LED siang dan malam, serta validasi helm di jalan." },
         { h: "Peran saya" },
-        { p: "Anggota tim, pada tim “Mirza Batagor Phd”." },
+        { p: "Anggota tim, pada tim “mirja batagor phd”." },
         { h: "Status" },
-        { p: "Berlangsung. BreathSafe lolos ke semifinal STACK 2026 oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services) dan kini di tahap pembuatan proposal. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe. Hardware freeze 27 November 2026; Final Day, jika terpilih, 16 Desember 2026. Detail lengkap ada di [halaman project BreathSafe](/id/projects/breathsafe/)." }
+        { p: "BreathSafe lolos ke semifinal STACK 2026 Hackathon oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), masuk top 81 dari 689 tim, dan berhenti di tahap itu. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe. Detail lengkap ada di [halaman project BreathSafe](/id/projects/breathsafe/)." }
       ]
     }
   },
   {
-    slug: "python-to-ai-learning-path-2026", date: BUILD_DATE, read: 3, project: "forecasting", ach: null, cover: "assets/classroom.webp",
+    slug: "python-to-ai-learning-path-2026", date: ARTICLE_DATE, read: 3, project: "forecasting", ach: null, cover: "assets/classroom.webp",
     en: {
       title: "My 2026 learning path: from Python fundamentals to data science and cloud AI",
       seo: "My 2026 Learning Path: Python, Data Science and Cloud AI",
@@ -520,34 +413,6 @@ const ARTICLES = [
    doi          -> isi setelah unggah ke Zenodo, mis. "10.5281/zenodo.1234567" (tanpa https://doi.org/).
    lang         -> bahasa naskah PDF ("id" atau "en"). Judul & abstrak tetap diisi dua bahasa untuk halaman EN/ID.
    versions     -> tambah baris baru setiap revisi; versi terakhir = versi yang tampil. */
-const RESEARCH = [
-  {
-    slug: "titik-panas-pm25-palangka-raya-2026",
-    draft: true,
-    date: "2027-01-31",                       // tanggal terbit v1 (YYYY-MM-DD)
-    status: "preprint",
-    lang: "id",
-    authors: [{ given: "Muhamad Fauzan", family: "Al Farikhi", affiliation: "Universitas Gunadarma" }],
-    pdf: null,                                // mis. "assets/research/titik-panas-pm25-palangka-raya-2026-v1.pdf"
-    doi: null,
-    code: null,                               // mis. "https://github.com/Farikhi562/pm25-palangkaraya"
-    data: [
-      { label: "NASA FIRMS (titik panas)", url: "https://firms.modaps.eosdis.nasa.gov/" },
-      { label: "AQICN – stasiun Palangka Raya (AQI PM2.5)", url: "https://aqicn.org/" }
-    ],
-    project: "breathsafe",                    // id project terkait di content.js (boleh null)
-    versions: [{ v: "v1", date: "2027-01-31", note: { en: "First public version.", id: "Versi publik pertama." } }],
-    en: {
-      title: "Relationship Between Hotspot Counts and the PM2.5 Air Quality Index in Palangka Raya During the 2026 Forest and Land Fire Season",
-      abstract: "[TODO] Background, problem, method and data, main result in numbers, conclusion. 150–250 words.",
-      keywords: ["PM2.5", "AQI", "fire hotspots", "forest and land fires", "Palangka Raya", "Spearman correlation"]
-    },
-    id: {
-      title: "Hubungan Jumlah Titik Panas dan Indeks Kualitas Udara PM2.5 di Kota Palangka Raya selama Musim Kebakaran Hutan dan Lahan 2026",
-      abstract: "[TODO] Latar belakang, masalah, metode dan data, hasil utama dalam angka, kesimpulan. 150–250 kata.",
-      keywords: ["PM2.5", "AQI", "titik panas", "kebakaran hutan dan lahan", "Palangka Raya", "korelasi Spearman"]
-    }
-  }
-];
+const RESEARCH = [];   // isi lagi saat ada makalah yang siap terbit
 
 module.exports = { BASE, BUILD_DATE, UI, RANK_EN, LEVEL_EN, LEVEL_ID, GROUP_EN, ID_PERSON, ID_PROJECTS, PROJECT_PAGES, ACH_PAGES, ARTICLES, RESEARCH };

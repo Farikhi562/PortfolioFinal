@@ -1,22 +1,18 @@
-/* theme.js — toggle dark/light. Default dark; pilihan disimpan di localStorage.
-   Atribut awal dipasang lebih dulu oleh script inline di <head> (tanpa kedip). */
+/* theme.js: tombol terang/gelap. Bawaan terang; pilihan disimpan di localStorage.
+   Atribut awal dipasang script inline di <head> supaya tidak berkedip. */
 (function () {
   "use strict";
   var root = document.documentElement;
-  function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function dark() { return root.getAttribute("data-theme") === "dark"; }
   function sync() {
-    var light = current() === "light";
-    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) { b.setAttribute("aria-pressed", light ? "true" : "false"); });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", light ? "#FAFAF7" : "#0E0E12");
-  }
-  function set(t) {
-    if (t === "light") root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
-    try { localStorage.setItem("theme", t); } catch (e) {}
-    sync();
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) { b.setAttribute("aria-pressed", dark() ? "true" : "false"); });
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", dark() ? "#10222A" : "#FFFFFF");
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-theme-toggle]");
-    if (b) set(current() === "light" ? "dark" : "light");
+    if (!(e.target.closest && e.target.closest("[data-theme-toggle]"))) return;
+    if (dark()) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("theme", dark() ? "dark" : "light"); } catch (err) {}
+    sync();
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync); else sync();
+  sync();
 })();

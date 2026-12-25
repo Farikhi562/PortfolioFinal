@@ -3,13 +3,21 @@
 HTML + CSS + JavaScript murni (tanpa framework, tanpa build step).
 
 ```
-index.html   struktur halaman
-style.css    semua gaya
-motion.js    animasi (reveal, tilt, magnetic, parallax, progres baca)
-app.js       render konten, nav, jam, potret 3D, semua section
-content.js   SEMUA teks & daftar — edit di sini
-assets/      foto, logo, sertifikat, frame potret 3D, font (self-hosted)
+index.html   beranda (kerangka; isi dirender app.js)
+base.css     token warna, huruf, navigasi, tombol, footer (dipakai semua halaman)
+style.css    gaya beranda
+pages.css    gaya halaman dalam (/projects, /achievements, /writing, /id)
+app.js       render konten, maket 3D hero, potret 360, lightbox
+content.js   SEMUA teks & daftar: edit di sini
+assets/model frame maket 3D hero (25 sudut) + posisi label (points.json)
+tools/model  skrip Blender untuk maket hero dan sampul project
 ```
+
+## Desain (Desember 2026)
+- Konsep: tiap project adalah bagian dari satu maket kota. Warna diambil dari maket (air, plester, aspal, penanda kuning) dan ditaruh sebagai token di `base.css`.
+- Huruf: Plus Jakarta Sans (variable, self-hosted). Tema bawaan terang, tombol di navigasi untuk gelap.
+- Sampul project: `assets/projects/3d-<id>.webp`, 1600x1000. Bikin baru: tambah fungsi scene di `tools/model/covers.py`, lalu `pip install bpy` dan `python covers.py 100 40 <nama>`.
+- Sorotan prestasi: array `highlights`. Foto kegiatan: array `gallery` (`size: "big" | "tall" | "wide"` mengatur ukuran petak).
 
 ## Menjalankan di komputer
 Jangan buka dengan klik dua kali (beberapa browser memblokir aset). Pakai server lokal:
@@ -31,24 +39,10 @@ python3 -m http.server 8000      # lalu buka http://localhost:8000
 2. Seret folder `site/` ke area upload. Selesai — dapat URL `*.netlify.app` (bisa diganti namanya di Site settings).
 
 ## Mengedit
-- Teks, daftar prestasi, publikasi, caption galeri, skill: `content.js`.
-- Ganti foto: timpa file di `assets/` dengan nama sama, atau ubah path di `content.js`.
-- Potret 3D hero: 60 frame di `assets/turn/00.webp … 59.webp` (dari video putaran 360°).
-
-## Projects & sertifikat
-- Project: array `projects` di `content.js`. Field `null` tampil "To be documented". Ganti ilustrasi dengan screenshot asli lewat `thumb: "assets/projects/xxx.webp"`.
-- Sertifikat: array `certificates`. Isi `url` untuk tombol Verify; tanpa `url`, kartu membuka lightbox dari `full`.
-
-## Galeri, path, afiliasi
-- Galeri (`gallery` di content.js): tiap item punya `title`, `meta`, `desc`. Klik foto atau "Read the story" membuka deskripsi. Item video: isi `video` (poster = `src`).
-- `path`: pengalaman & pendidikan (section Person). `affiliations`: strip logo di bawah hero.
-
-## Update terbaru
-- **Skill**: 5 bidang di `skills` (urutan 1 = AI Engineering & Data Science). Kubus otomatis mengikuti jumlah item.
-- **Stage**: entri di `stage.items` (angka besar = acara yang sudah lewat; kategori di `stage.categories`). Foto = aset asli per acara. Acara mendatang: `upcoming: true` + `date` (blok tanggal, foto boleh kosong) + `cta` (tombol daftar). Setelah acara lewat, hapus `upcoming` dan `cta`, lalu ganti `date` dengan `photo`.
-- **Recommendations**: array `recommendations`. Kutipan jangan diedit. `photo: null` = kartu tanpa foto; file siap di `assets/testimonials/photo-a.webp` & `photo-b.webp` — isi path hanya setelah identitas foto dikonfirmasi.
-- **CV**: file di `assets/cv/`, diatur lewat `person.cv` (tombol hero + baris di Connect). Hapus `person.cv` untuk menyembunyikan tombol.
-- **Project**: field `supports` menampilkan skill yang didukung di modal detail. Status "Live" hanya untuk project yang terverifikasi.
+- Teks, prestasi, publikasi, galeri, skill: `content.js`. Terjemahan Indonesia: `tools/pages-data.js`.
+- Project: array `projects`. `thumb` = sampul, `visual` = gambar tambahan, `cert` = sertifikat di halaman project.
+- Sertifikat: array `certificates`. Isi `url` untuk tautan verifikasi; tanpa `url`, kartu membuka gambar dari `full`.
+- Rekomendasi: kutipan jangan diedit.
 
 ## SEO & ikon
 - `index.html` berisi title, meta description, canonical (`https://frikhii.my.id/` — ganti jika domain berbeda), Open Graph/Twitter, dan JSON-LD (Person + WebSite).
@@ -86,10 +80,3 @@ npm run build:check   # cek halaman hasil build masih sinkron dengan content.js
 - `_headers` (Netlify / Cloudflare Pages): cache aset 1 tahun + header keamanan dasar. GitHub Pages tidak membacanya.
 - `tools/backlink-snippet.html`: potongan footer untuk subdomain project (backlink ke portfolio).
 - Analytics: belum dipasang (butuh akun). Cloudflare Web Analytics / Plausible cukup dengan satu `<script>` di `index.html` dan `tools/build-pages.js` (fungsi `layout`).
-
-## Catatan update terbaru
-- **Affiliations**: field `url` membuat logo bisa diklik (NEXA → nexatechlabs.my.id, NCD → ncd.web.id); `big: true` memperbesar logo yang terlalu kecil.
-- **Project**: field `visual: { src, alt }` menampilkan gambar desain tambahan di modal dan halaman project.
-- **Relawan AIR**: entri di `affiliations`, `path` (type `Volunteer`), dan bukti skill Business & Entrepreneurship.
-
-- **Photo dump + Share WhatsApp** (section Life): array `snaps` di `content.js`. Tiap foto jadi kartu story 9:16; tombol "Share ke WhatsApp" membuat kartu estetik (grain film, caption serif, handle IG) lalu membukanya lewat menu share HP (gambar + caption). Di desktop membuka `wa.me` dengan teks, dan "Simpan kartu" mengunduh gambar 1080×1920 untuk Status. Tambah foto baru: taruh di `assets/life/`, salin satu blok di `snaps`, isi `card` (teks di foto) dan `share` (teks WhatsApp). Teks `snapsIntro` mengatur label tombol.
