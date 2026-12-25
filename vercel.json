@@ -1,8 +1,8 @@
 {
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/writing/hotspots-pm25-palangka-raya-coming-soon/:path*", "destination": "/writing/", "permanent": false },
-    { "source": "/id/writing/hotspots-pm25-palangka-raya-coming-soon/:path*", "destination": "/id/writing/", "permanent": false }
+    { "source": "/writing/hotspots-pm25-palangka-raya-coming-soon{/}?", "destination": "/writing/", "permanent": false },
+    { "source": "/id/writing/hotspots-pm25-palangka-raya-coming-soon{/}?", "destination": "/id/writing/", "permanent": false }
   ],
   "headers": [
     {
