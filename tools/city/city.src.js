@@ -1,10 +1,11 @@
 /* Kota mini 3D yang bisa diklik. Sumber: berkas ini. Hasil bundel: assets/city/city.js
-   Bangun:  npm i three esbuild  lalu  npx esbuild tools/city/city.src.js --bundle --minify --format=iife --outfile=assets/city/city.js
+   Bangun:  npm i three fflate esbuild  lalu  npx esbuild tools/city/city.src.js --bundle --minify --format=iife --outfile=assets/city/city.js
    Model:   tools/model/export_city.py (Blender) -> assets/city/city.bin.gz */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, BufferGeometry, BufferAttribute, MeshStandardMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, PointLight,
   Color, Vector2, Vector3, Vector4, Matrix4, Quaternion, Euler, Raycaster, Box3, Plane, BoxGeometry, SphereGeometry, PlaneGeometry, DynamicDrawUsage, PCFShadowMap, NeutralToneMapping, AdditiveBlending, DoubleSide, MathUtils
 } from "three";
+import { gunzipSync } from "fflate";
 
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
 const lerp = MathUtils.lerp, clamp = MathUtils.clamp, rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
@@ -25,19 +26,19 @@ const STORE = "tiny-city-found";
 
 window.TinyCity = async function (box, opt) {
   const reduced = opt && opt.reduced;
+  function fail(t) { const p = el("p", "city__fail", t); box.appendChild(p); }
   let data;
   try {
-    const r = await fetch("/assets/city/city.bin.gz?v=20261227"); if (!r.ok || !window.DecompressionStream) throw 0;
+    const r = await fetch("/assets/city/city.bin.gz?v=20261228"); if (!r.ok) throw 0;
     let buf = await r.arrayBuffer();
-    if (new Uint8Array(buf, 0, 2)[0] === 0x1f) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    data = buf;
-  } catch (e) { return; }
+    const u = new Uint8Array(buf); data = u[0] === 0x1f && u[1] === 0x8b ? gunzipSync(u).slice().buffer : buf;
+  } catch (e) { return fail("Kota 3D gagal dimuat. Coba muat ulang halaman."); }
   const hl = new DataView(data).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, hl))), META = head.meta;
 
   /* ---------- Panggung ---------- */
   const view = el("div", "city__view"); view.tabIndex = 0; view.setAttribute("role", "application"); view.setAttribute("aria-label", "Kota mini 3D. Panah kiri dan kanan untuk memutar, tombol di bawah untuk memainkan tiap bagian.");
   let renderer;
-  try { renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e) { return; }
+  try { renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e) { return fail("Browser ini tidak mendukung 3D, jadi yang tampil gambar diam."); }
   const small = Math.min(innerWidth, innerHeight) < 600;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 2)); renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;

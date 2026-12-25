@@ -315,7 +315,7 @@
     var still = new Image(); still.className = "city__still"; still.src = "assets/model/12.webp"; still.alt = "Maket 3D sepetak kota: sungai, rumah, warung, kampus, dan ojek motor"; still.width = 1280; still.height = 800; still.decoding = "async";
     box.appendChild(still); sec.appendChild(box);
     var started = false;
-    function start() { if (started) return; started = true; var s = document.createElement("script"); s.src = "assets/city/city.js?v=20261227"; s.onload = function () { window.TinyCity(box, { reduced: M.reduced }); }; document.body.appendChild(s); }
+    function start() { if (started) return; started = true; var s = document.createElement("script"); s.src = "assets/city/city.js?v=20261228"; s.onload = function () { window.TinyCity(box, { reduced: M.reduced }); }; document.body.appendChild(s); }
     if (navigator.connection && navigator.connection.saveData) { var b = el("button", "btn btn--solid city__load", "Muat kota 3D"); b.type = "button"; b.addEventListener("click", function () { b.remove(); start(); }); box.appendChild(b); return; }
     new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "300px 0px" }).observe(box);
   }
