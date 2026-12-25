@@ -19,6 +19,7 @@ window.CONTENT = {
   },
 
   nav: [
+    { id: "city",    label: "City" },
     { id: "person",  label: "Person" },
     { id: "craft",   label: "Craft" },
     { id: "projects", label: "Projects" },

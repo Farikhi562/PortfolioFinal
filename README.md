@@ -93,3 +93,10 @@ npm run build:check   # cek halaman hasil build masih sinkron dengan content.js
 - **Relawan AIR**: entri di `affiliations`, `path` (type `Volunteer`), dan bukti skill Business & Entrepreneurship.
 
 - **Photo dump + Share WhatsApp** (section Life): array `snaps` di `content.js`. Tiap foto jadi kartu story 9:16; tombol "Share ke WhatsApp" membuat kartu estetik (grain film, caption serif, handle IG) lalu membukanya lewat menu share HP (gambar + caption). Di desktop membuka `wa.me` dengan teks, dan "Simpan kartu" mengunduh gambar 1080×1920 untuk Status. Tambah foto baru: taruh di `assets/life/`, salin satu blok di `snaps`, isi `card` (teks di foto) dan `share` (teks WhatsApp). Teks `snapsIntro` mengatur label tombol.
+
+## Kota mini 3D (section City)
+- Mesin: `tools/city/city.src.js` (three.js), dibundel ke `assets/city/city.js`. Bangun ulang: `npm i three esbuild`, lalu `npx esbuild tools/city/city.src.js --bundle --minify --format=iife --outfile=assets/city/city.js`.
+- Model: `tools/model/export_city.py` (Blender lewat `pip install bpy`), hasilnya `assets/city/city.bin.gz`.
+- Kalimat dan tautan tiap benda: daftar `FINDS` di `city.src.js`. Dimuat hanya saat section mendekati layar; tanpa WebGL tampil gambar diam `assets/model/12.webp`.
+- Sampul 3D project: `assets/projects/3d-*.webp`, dibuat dengan `tools/model/covers.py`.
+- Sorotan sertifikat di Record: objek `highlight` di `content.js`.
