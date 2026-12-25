@@ -6,7 +6,7 @@ window.CONTENT = {
     first: "Muhamad Fauzan",          // baris 1 (sans tebal)
     last: "Al Farikhi",               // baris 2 (serif italic, diakhiri titik merah)
     roles: ["AI Enthusiast", "Data Explorer", "Researcher"],
-    tagline: "I turn messy data into decisions people can act on.",
+    tagline: "I don’t just build technology. I build what the future runs on.",
     edu: "Informatics Student · Semester 3 · Universitas Gunadarma · 2025–Now",   // baris status di hero
     city: "Jakarta Pusat",
     timezone: "Asia/Jakarta",
@@ -19,50 +19,51 @@ window.CONTENT = {
   },
 
   nav: [
+    { id: "person",  label: "Person" },
+    { id: "craft",   label: "Craft" },
     { id: "projects", label: "Projects" },
-    { id: "record",   label: "Achievements" },
-    { id: "about",    label: "About" },
-    { id: "life",     label: "Activities" },
-    { id: "writing",  label: "Writing" },
-    { id: "connect",  label: "Contact" }
+    { id: "record",  label: "Record" },
+    { id: "stage",   label: "Stage" },
+    { id: "recs",    label: "Recs" },
+    { id: "writing", label: "Writing" },
+    { id: "life",    label: "Life" },
+    { id: "connect", label: "Connect" }
   ],
 
   hero: {
-    portraitFrames: 60,               // potret 360: assets/turn/00.webp ... 59.webp
+    portraitFrames: 60,               // jumlah frame di assets/turn/00.webp ... 59.webp
+    autoRotateDegPerSec: 12,
     fallbackPortrait: "assets/portrait.webp",
-    alt: "Potret Muhamad Fauzan Al Farikhi yang bisa diputar 360 derajat",
-    /* Maket 3D di hero: frame di assets/model/, titik label di assets/model/points.json (lihat tools/model/) */
-    model: { frames: 25, start: 12,
-      labels: [["telusur-kali", "ank2"], ["nexa-sphere", "sphere"], ["breathsafe", "breath"], ["nexa-campus", "campus"], ["smarthomeai", "home"]] }
+    alt: "Model 3D potret Muhamad Fauzan Al Farikhi yang berputar 360 derajat"
   },
 
   /* Logo: isi `logo: "assets/logos/nama.svg"` kalau sudah punya file logonya.
      Kalau kosong, otomatis tampil sebagai wordmark teks. */
   affiliations: [
-    { name: "Universitas Gunadarma", note: "Informatics undergraduate, semester 3", logo: "assets/logos/gunadarma.webp" },
-    { name: "NEXA Tech Labs", note: "Founder and CEO", logo: "assets/logos/nexa.webp", url: "https://nexatechlabs.my.id" },
-    { name: "NCD (NEXA Community Development)", note: "Founder and Vice Chairman I", logo: "assets/logos/ncd.webp", url: "https://ncd.web.id" },
-    { name: "Y Combinator Startup School", note: "Active learner, free online course", logo: "assets/logos/yc.webp", url: "https://www.startupschool.org" },
-    { name: "AIR (Alpha Indonesia Relawan)", note: "Fundraising and Partnership, Oct–Dec 2026", logo: "assets/logos/air.webp" },
-    { name: "Prudential Indonesia", note: "Agency Business Partner, 2026", logo: "assets/logos/prudential.webp" },
-    { name: "SMA Taman Madya 1 Jakarta", note: "Science major, 2021–2024", logo: "assets/logos/tamansiswa.webp" }
+    { name: "Universitas Gunadarma", note: "Kampus · Mahasiswa Informatika · Semester 3 · IPK 3.71",             logo: "assets/logos/gunadarma.webp" },
+    { name: "NEXA Tech Labs",        note: "Perusahaan · Founder & CEO",             logo: "assets/logos/nexa.webp", url: "https://nexatechlabs.my.id" },
+    { name: "NCD",                   note: "Komunitas · NEXA Community Development · Founder & Vice Chairman I", logo: "assets/logos/ncd.webp", url: "https://ncd.web.id" },
+    { name: "Y Combinator Startup School", note: "Kursus online gratis · Belajar aktif", logo: "assets/logos/yc.webp", url: "https://www.startupschool.org" },
+    { name: "AIR (Alpha Indonesia Relawan)", note: "Komunitas relawan · Divisi Fundraising & Partnership · Okt–Des 2026", logo: "assets/logos/air.webp" },
+    { name: "Prudential Indonesia", note: "Pengalaman · Agency Business Partner · Financial Consulting · 2026", logo: "assets/logos/prudential.webp" },
+    { name: "SMA Taman Madya 1 Jakarta", note: "Sekolah · MIPA · 2021–2024", logo: "assets/logos/tamansiswa.webp" }
   ],
 
   /* Pengalaman & pendidikan (tampil di section Person). type: Experience | Education | Organization */
   path: [
-    { years: "2025–Now", role: "S1 Informatika, semester 3 (mahasiswa aktif)", roleEn: "Bachelor of Informatics, semester 3, GPA 3.71", place: "Universitas Gunadarma", type: "Education" },
-    { years: "2026–Now", role: "Startup School, kursus online gratis (belajar aktif)", roleEn: "Startup School, free online course (active learner)", place: "Y Combinator", type: "Education" },
-    { years: "Sep 2026–Now", role: "Founder & Vice Chairman I", roleEn: "Founder and Vice Chairman I", place: "NCD (NEXA Community Development)", type: "Organization" },
-    { years: "Okt–Des 2026", yearsEn: "Oct–Dec 2026", role: "Divisi Fundraising & Partnership", roleEn: "Fundraising and Partnership division", place: "AIR (Alpha Indonesia Relawan)", type: "Organization" },
-    { years: "2026", role: "Agency Business Partner, Financial Consulting", roleEn: "Agency Business Partner, Financial Consulting", place: "Prudential Indonesia", type: "Experience" },
-    { years: "2021–2024", role: "SMA, jurusan MIPA", roleEn: "High school, science major", place: "SMA Taman Madya 1 Jakarta", type: "Education" },
-    { years: "2021–2022", role: "Anggota OSIS, Divisi Acara", roleEn: "Student council, events division", place: "SMA Taman Madya 1 Jakarta", type: "Organization" }
+    { years: "2025–Now",  role: "S1 Informatika · Semester 3 (mahasiswa aktif)",   place: "Universitas Gunadarma", type: "Education" },
+    { years: "2026–Now", role: "Startup School · kursus online gratis (belajar aktif)", place: "Y Combinator", type: "Education" },
+    { years: "Okt–Des 2026", role: "Divisi Fundraising & Partnership",             place: "AIR (Alpha Indonesia Relawan)", type: "Organization" },
+    { years: "Sep 2026–Now", role: "Founder & Vice Chairman I",                  place: "NCD (NEXA Community Development)", type: "Organization" },
+    { years: "2026",      role: "Agency Business Partner · Financial Consulting", place: "Prudential Indonesia", type: "Experience" },
+    { years: "2021–2024", role: "SMA, jurusan MIPA",                               place: "SMA Taman Madya 1 Jakarta", type: "Education" },
+    { years: "2021–2022", role: "Anggota OSIS · Divisi Acara",                     place: "SMA Taman Madya 1 Jakarta", type: "Organization" }
   ],
 
   /* Sertifikat & piagam. `url` = link verifikasi (kalau ada). Tanpa url, kartu membuka lightbox dari `full`.
      Sertifikat Gunadarma/olimpiade hanya punya QR — kirim URL hasil scan kalau mau diberi tombol Verify. */
   certificates: [
-    { title: "Certificate of Achievement: Semifinalist, STACK GDGoC ITB Hackathon 2026", issuer: "GDGoC Institut Teknologi Bandung", date: "23 Desember 2026", group: "Kompetisi",
+    { title: "Semifinalis STACK GDGoC ITB Hackathon 2026", issuer: "GDGoC Institut Teknologi Bandung", date: "23 Desember 2026", group: "Kompetisi",
       image: "assets/certs/stack-2026.webp", full: ["assets/certs/stack-2026.webp"] },
     { title: "Memulai Pemrograman dengan Python", issuer: "Dicoding Indonesia", date: "23 Oktober 2026", valid: "23 Oktober 2029", group: "Kursus",
       image: "assets/certs/python-basic.webp", url: "https://www.dicoding.com/certificates/1OP8746M8ZQK" },
@@ -70,11 +71,11 @@ window.CONTENT = {
       image: "assets/certs/aws-cloud-genai.webp", url: "https://www.dicoding.com/certificates/98XW8LYR0PM3" },
     { title: "Spec-Driven Development dengan Kiro", issuer: "Dicoding Indonesia", date: "14 Oktober 2026", valid: "14 Oktober 2029", group: "Kursus",
       image: "assets/certs/kiro-spec-driven.webp", url: "https://www.dicoding.com/certificates/1RXYDL3Y3XVM" },
-    { title: "Peserta GIEF 2026, Pameran Produk Inovasi Mahasiswa", issuer: "Teknik Industri Universitas Gunadarma", date: "22–23 Juli 2026", group: "Kompetisi",
+    { title: "Peserta GIEF 2026 — Pameran Produk Inovasi Mahasiswa", issuer: "Teknik Industri Universitas Gunadarma", date: "22–23 Juli 2026", group: "Kompetisi",
       image: "assets/certs/gief-2026.webp", full: ["assets/certs/gief-2026.webp"] },
     { title: "Pengantar Ilmu Data (Fundamental of Data Science)", issuer: "Universitas Gunadarma", date: "25 Mei – 6 Juni 2026", group: "Kursus",
       image: "assets/certs/gunadarma-data-science.webp", full: ["assets/certs/gunadarma-data-science-full.webp", "assets/certs/gunadarma-data-science-back.webp"] },
-    { title: "Finalis ICBC, International Canvas Business Competition", issuer: "Universitas Dian Nuswantoro", date: "25 April 2026", group: "Kompetisi",
+    { title: "Finalis ICBC — International Canvas Business Competition", issuer: "Universitas Dian Nuswantoro", date: "25 April 2026", group: "Kompetisi",
       image: "assets/certs/icbc-2026.webp", full: ["assets/certs/icbc-2026.webp"] },
     { title: "Peserta Business Plan Competition “Zero to Cash”", issuer: "HIMAMEN Universitas Gunadarma", date: "2026", group: "Kompetisi",
       image: "assets/certs/himamen-bpc-2026.webp", full: ["assets/certs/himamen-bpc-2026.webp"] },
@@ -82,7 +83,7 @@ window.CONTENT = {
       image: "assets/certs/gunadarma-python.webp", full: ["assets/certs/gunadarma-python-full.webp", "assets/certs/gunadarma-python-back.webp"] },
     { title: "Medali Perak Olimpiade Bahasa & Sastra Indonesia", issuer: "Liga Olimpiade", date: "23 November 2022", group: "Olimpiade",
       image: "assets/certs/bahasa-silver-2022.webp", full: ["assets/certs/bahasa-silver-2022.webp"] },
-    { title: "Medali Perak Fisika, Telkom University Competition", issuer: "POSI · Telkom University", date: "1 Oktober 2022", group: "Olimpiade",
+    { title: "Medali Perak Fisika — Telkom University Competition", issuer: "POSI · Telkom University", date: "1 Oktober 2022", group: "Olimpiade",
       image: "assets/certs/telkom-physics-2022.webp", full: ["assets/certs/telkom-physics-2022.webp"] },
     { title: "Medali Perunggu Olimpiade Fisika Nasional", issuer: "Liga Olimpiade", date: "8 Maret 2022", group: "Olimpiade",
       image: "assets/certs/olfn-bronze-2022.webp", full: ["assets/certs/olfn-bronze-2022.webp"] },
@@ -90,14 +91,41 @@ window.CONTENT = {
       image: "assets/certs/fisika-gold-2021.webp", full: ["assets/certs/fisika-gold-2021.webp"] }
   ],
 
+  /* Judul section: a = kapital Archivo, b = serif italic */
+  sections: {
+    city:    { no: "01", label: "The Playground", a: "TINY CITY,",     b: "click around." },
+    person: { no: "02", label: "The Person",     a: "ONE NAME.",     b: "many ways to build." },
+    craft: { no: "03", label: "The Craft",      a: "HOW I",         b: "build." },
+    projects: { no: "04", label: "The Work",       a: "THINGS I'VE",  b: "shipped." },
+    record: { no: "05", label: "The Record",     a: "BUILT THROUGH", b: "experience." },
+    stage: { no: "06", label: "The Stage",      a: "IDEAS WORTH",   b: "sharing." },
+    recs: { no: "07", label: "Recommendations", a: "IN THEIR",     b: "own words." },
+    writing: { no: "08", label: "Writing & Press",    a: "THOUGHTS,",     b: "in print." },
+    life: { no: "09", label: "The Off-Hours",  a: "LIFE,",         b: "unfiltered." },
+    connect: { no: "10", label: "The Next Step",  a: "LET’S",         b: "connect." }
+  },
+
+  /* Ringkasan isi tiap section (hanya dipakai di kerangka tahap 1) */
+  skeleton: {
+    person:  "Bio 2 paragraf · potret · 3 angka besar",
+    craft:   "Skill Atlas — kubus 3D, 5 bidang, panel detail",
+    projects:"Kartu project · status · detail",
+    record:  "Total prestasi · cari · filter · daftar 2021–2026",
+    stage:   "Pengalaman bicara · pitching · presentasi",
+    recs:    "Kartu rekomendasi",
+    writing: "Daftar publikasi · filter · link",
+    life:    "Galeri foto · thumbnail · ← →",
+    connect: "Email · LinkedIn · GitHub · Instagram"
+  },
 
 
   /* ====== PROJECTS ======
      Field bernilai null otomatis tampil "To be documented" di modal detail (tidak ada data yang dikarang).
-     status: "Live" | "Ongoing" | "Prototype" | "Concept". thumb: sampul maket 3D di assets/projects/3d-*.webp (dibuat dengan tools/model/). */
+     status: "Live" | "Ongoing" | "Prototype" | "Concept". motif: ilustrasi vektor sederhana (BUKAN screenshot). tone: ink | cream | red.
+     Ganti `thumb: "assets/projects/xxx.webp"` kalau sudah punya screenshot asli. */
   projects: [
-    { id: "telusur-kali", name: "Telusur Kali", category: "Environmental data", status: "Concept", thumb: "assets/projects/3d-telusur-kali.webp", thumbAlt: "Maket 3D ruas Sungai Angke dengan titik pantau ANK-1 dan ANK-2, serta garis kuning di ruas tempat BOD naik",
-      program: "SUBMIT IDEA 2026, GDGoC Universitas Gunadarma",
+    { id: "telusur-kali", name: "Telusur Kali", category: "Environmental data · Web app concept", status: "Concept", motif: "chart", tone: "ink", thumb: "assets/projects/3d-telusur-kali.webp", thumbRatio: "2/1", thumbAlt: "Maket 3D ruas Sungai Angke dengan titik pantau ANK-1 dan ANK-2, serta garis kuning di ruas tempat BOD naik", featured: true,
+      program: "SUBMIT IDEA 2026 — GDGoC Universitas Gunadarma",
       desc: "A web app concept that turns routine river water tests in DKI Jakarta into one priority list: which monitoring point, and which parameter, field officers should trace first.",
       url: null, cta: "View Project Details",
       problem: "Jakarta’s environmental agency (DLH) monitors 120 river points across dozens of parameters, but officers still have to decide where to start. Tracing sources in the field is heavy work: for the Ciliwung alone, a survey with 12 surveyors planned over 22 working days found 7,888 pollution sources.",
@@ -127,26 +155,26 @@ window.CONTENT = {
             "The trial data is from 2022, so the ranking does not describe current conditions",
             "Officer needs come from documents so far; DLH feedback is still needed before real use"] }
       ] },
-    { id: "smarthomeai", name: "SmartHomeAI", category: "Web platform", status: "Live", thumb: "assets/projects/3d-smarthomeai.webp", thumbAlt: "Maket 3D ruang keluarga dengan rak penyimpanan, satu kotak ditandai lingkaran kuning",
+    { id: "smarthomeai", name: "SmartHomeAI", category: "Web platform", status: "Live", motif: "home", tone: "ink", thumb: "assets/projects/smarthomeai.webp", thumbRatio: "833/309", thumbAlt: "Sampul project SmartHomeAI — Smarter Living, Simplified by AI",
       desc: "A smart home web platform designed to help users keep track of household items and make it easier to remember or locate where their belongings are stored.",
       url: "https://smarthome.frikhii.my.id", cta: "Visit Live Project",
       problem: "Household items are easy to forget or misplace, and it is hard to remember where they are stored.",
       solution: "A smart home web platform that helps users keep track of household items and locate where their belongings are stored.",
       role: null, stack: null, statusNote: "Live — deployed at the link below.", repo: null },
-    { id: "forecasting", name: "Forecasting", category: "Data project", status: "Live", thumb: "assets/projects/3d-forecasting.webp", thumbAlt: "Maket 3D diagram batang: data historis berwarna biru dan perkiraan berwarna kuning dengan rentang ketidakpastian",
+    { id: "forecasting", name: "Forecasting", category: "Data project", status: "Live", motif: "chart", tone: "cream", thumb: "assets/projects/forecasting.webp", thumbRatio: "829/309", thumbAlt: "Sampul project Forecasting — Turning Data into Foresight",
       desc: "A forecasting project focused on exploring data-driven methods to analyze historical data and generate predictions.",
       url: "https://forecasting.frikhii.my.id", cta: "Visit Project",
       problem: null,
       solution: "A forecasting project that explores data-driven methods to analyze historical data and generate predictions.",
       role: null, stack: null, statusNote: "Live — deployed at the link below.", repo: null,
       supports: ["AI Engineering & Data Science"] },
-    { id: "petroleum", name: "Petroleum", category: "Engineering web", status: "Live", thumb: "assets/projects/3d-petroleum.webp", thumbAlt: "Maket 3D pompa angguk di atas potongan lapisan tanah dengan sumur menembus lapisan minyak",
+    { id: "petroleum", name: "Petroleum", category: "Engineering web", status: "Live", motif: "derrick", tone: "ink", thumb: "assets/projects/petroleum.webp", thumbRatio: "833/307", thumbAlt: "Sampul project Petroleum — Engineering Energy Systems",
       desc: "A petroleum engineering project focused on presenting technical concepts and information through a dedicated web experience.",
       url: "https://petroleum.frikhii.my.id", cta: "Visit Project",
       problem: null,
       solution: "A dedicated web experience that presents petroleum engineering concepts and information.",
       role: null, stack: null, statusNote: "Live — deployed at the link below.", repo: null },
-    { id: "nexa-campus", name: "NEXA Campus", category: "SaaS for students", status: "Live", thumb: "assets/projects/3d-nexa-campus.webp", thumbAlt: "Maket 3D gedung kampus dengan papan kalender dan satu tanggal tenggat yang ditandai",
+    { id: "nexa-campus", name: "NEXA Campus", category: "SaaS · NEXA Tech Labs", status: "Live", motif: "campus", tone: "cream", thumb: "assets/projects/nexa-campus.webp", thumbRatio: "829/307", thumbAlt: "Sampul project NEXA Campus — A Connected Campus Ecosystem",
       desc: "A campus-focused SaaS platform developed under NEXA Tech Labs to support student needs through a digital ecosystem.",
       url: "https://campus.nexatechlabs.my.id", cta: "Visit Live Project",
       problem: null,
@@ -159,7 +187,7 @@ window.CONTENT = {
             "7 of 17 users (about 41%) said NEXA Campus helped them, because it reminds them of the deadlines they recorded",
             "Small early sample — a reported figure, not a controlled study"] }
       ] },
-    { id: "nexa-sphere", name: "NEXA-Sphere", category: "AI for F&B inventory", program: "Top 4, ICBC 2026", status: "Prototype", thumb: "assets/projects/3d-nexa-sphere.webp", thumbAlt: "Maket 3D tiga outlet dan satu gudang pusat; kerangka kuning di atas tumpukan peti menandai perkiraan kebutuhan stok",
+    { id: "nexa-sphere", name: "NEXA-Sphere", category: "AI-SaaS · NEXA Tech Labs", status: "Prototype", motif: "chain", tone: "ink", thumb: "assets/projects/3d-nexa-sphere.webp", thumbRatio: "2/1", thumbAlt: "Maket 3D tiga outlet dan satu gudang pusat; kerangka kuning di atas tumpukan peti menandai perkiraan kebutuhan stok",
       desc: "A B2B AI-SaaS platform concept for optimizing inventory and supply-chain operations of multi-outlet F&B businesses, built around demand forecasting, procurement recommendations, and a centralized dashboard.",
       url: null, cta: "View Project Details",
       problem: "Multi-outlet F&B SMEs (2–10 branches) are too small for enterprise ERP yet too complex for manual, instinct-based purchasing — leading to overstock, stockout, and food waste.",
@@ -176,8 +204,8 @@ window.CONTENT = {
         { title: "Planned, not yet built", label: "Planned", items: ["Integration with local POS providers (Moka, Pawoon, Majoo, ESB)", "Phased rollout: API sync → shadow-mode validation → active recommendations", "Supplier B2B integration (year-2 roadmap)", "Regional expansion in Southeast Asia"] },
         { title: "Not yet validated", label: "Unvalidated", items: ["Forecast accuracy (calibration planned over a client’s first 4–6 weeks)", "Measured food-waste reduction", "Market-size, pricing, and revenue projections (indicative only)"] }
       ] },
-    { id: "breathsafe", name: "BreathSafe", category: "IoT and web app", status: "Concept", thumb: "assets/projects/3d-breathsafe.webp", thumbAlt: "Maket 3D pengemudi ojek online dengan modul sensor di masker yang terhubung kabel ke baterai di pinggang",
-      program: "Semifinalist, STACK 2026 (top 81 of 689 teams)",
+    { id: "breathsafe", name: "BreathSafe", category: "IoT · PWA · STACK 2026 (GDGoC ITB)", status: "Concept", motif: "chart", tone: "ink", thumb: "assets/projects/breathsafe.webp", thumbRatio: "1380/307", thumbAlt: "Logo BreathSafe dan ilustrasi exploded view: masker, klip pengait, modul sensor, blower 5 V, kabel penghubung, dan baterai 5.000 mAh", featured: true,
+      program: "Semifinalist, STACK 2026 — top 81 of 689 teams",
       desc: "A clip-on personal PM2.5 monitor for online motorcycle-taxi (ojol) drivers: a sensor module on the rider’s mask, cabled to a waist-worn battery, with glanceable LED air-quality bands and a Progressive Web App that summarizes each shift’s exposure.",
       url: null, cta: "View Project Details",
       problem: "Around seven million online motorcycle-taxi drivers work in Indonesia, but fixed air-quality stations cannot measure the air alongside each rider. On 30 October 2026, the RSUD Tanjung Priok rooftop station reported PM2.5 of 102.87 µg/m³ and an ISPU of 175 (“Unhealthy”).",
@@ -185,8 +213,7 @@ window.CONTENT = {
       role: "Team member",
       contribution: null,
       stack: ["Chrome Progressive Web App on Android (Web Bluetooth)", "PMS5003 PM2.5 sensor", "nRF52840 board", "AHT20 humidity sensor", "5 V blower for air sampling"],
-      statusNote: "BreathSafe reached the semifinals of the STACK 2026 Hackathon by GDGoC ITB (Case 2: Stronger Communities and Everyday Services), placing in the top 81 of 689 teams, and did not advance further. The team was “mirja batagor phd”. The hardware is not yet built or tested, and the images are concept renders, not photos of a prototype.",
-      visual: { src: "assets/projects/breathsafe.webp", alt: "Logo BreathSafe dan ilustrasi exploded view: masker, klip pengait, modul sensor, blower 5 V, kabel penghubung, dan baterai 5.000 mAh" },
+      statusNote: "Semifinalist at the STACK 2026 Hackathon by GDGoC ITB (Case 2: Stronger Communities and Everyday Services), in the top 81 of 689 teams. The run ended at the semifinal. Team: “mirja batagor phd”. The hardware is not yet built or tested, and the images are concept renders, not photos of a prototype.",
       cert: "assets/certs/stack-2026.webp",
       repo: null,
       supports: ["IoT product development", "Data Science", "User research"],
@@ -214,10 +241,16 @@ window.CONTENT = {
   ],
 
   bio: [
-    "I study Informatics at Universitas Gunadarma and run NEXA Tech Labs, which I founded. My work sits between data science, software, and product.",
-    "Most of my projects start from a problem I can see in Indonesia: polluted rivers, the air ojol drivers breathe, food stalls that buy stock by instinct, students who miss deadlines. I look for the data first, then decide what is worth building."
+    "I’m an Informatics student at Universitas Gunadarma, studying since 2025 and now in semester 3, and a founder and technology enthusiast focused on Product Management, AI Engineering & Data Science, and Software Development. I enjoy turning complex problems into practical solutions by combining engineering, strategic thinking, and a deep understanding of user needs. For me, technology is not just about writing code, it’s about creating something meaningful, scalable, and impactful.",
+    "My ambition is to build products that solve real-world problems, create value, and push boundaries. From experimenting with AI to developing software products and exploring business opportunities, I believe every project is a step toward something bigger. I’m not here just to follow the future, I’m here to help build it."
   ],
 
+  stats: [
+    { value: "3.71", label: "IPK" },
+    { value: "CEO",  label: "Founder & CEO, NEXA Tech Labs" },
+    { value: "1",    label: "Year experience as Python Developer" },
+    { value: "17",   label: "Users on NEXA Campus, 7 of them helped by deadline reminders" }
+  ],
 
   skills: [
     { id: "ai", proof: [
@@ -264,27 +297,23 @@ window.CONTENT = {
       keywords: ["Team Leadership", "Project Planning", "Team Coordination", "Problem Solving", "Communication", "Strategic Thinking"] }
   ],
 
-  /* Dua sorotan di atas daftar prestasi */
-  highlights: [
-    { image: "assets/certs/stack-2026.webp", alt: "Sertifikat semifinalis STACK GDGoC ITB Hackathon 2026 atas nama Muhamad Fauzan Al Farikhi", cert: true,
-      title: "Semifinalist, STACK 2026", text: "Top 81 of 689 teams at the hackathon by GDGoC ITB, with BreathSafe.", link: ["See BreathSafe", "/projects/breathsafe/"] },
-    { image: "assets/stage.webp", alt: "Tim berjas almamater biru berdiri di depan layar presentasi pada final ICBC 2026",
-      title: "Top 4, ICBC 2026", text: "Juara Harapan 1 at the International Canvas Business Competition, leading the NEXA-Sphere team.", link: ["Read about the final", "/achievements/icbc-2026/"] }
-  ],
+  /* Kartu sorotan di atas daftar prestasi */
+  highlight: { image: "assets/certs/stack-2026.webp", alt: "Sertifikat semifinalis STACK GDGoC ITB Hackathon 2026 atas nama Muhamad Fauzan Al Farikhi", big: "81", of: "/ 689 tim",
+    title: "Semifinalis STACK 2026", text: "Hackathon GDGoC ITB, lewat proyek BreathSafe bersama tim mirja batagor phd.", page: "/projects/breathsafe/" },
 
   achievements: [
-    { year: 2026, name: "SUBMIT IDEA 2026, GDGoC Universitas Gunadarma (Telusur Kali)", rank: "Peserta", level: "Universitas", page: "/projects/telusur-kali/" },
-    { year: 2026, name: "STACK 2026 Hackathon, GDGoC ITB (BreathSafe)", rank: "Semifinalis, top 81 dari 689 tim", level: "Universitas", page: "/projects/breathsafe/", cert: "assets/certs/stack-2026.webp" },
-    { year: 2026, name: "BPC FISIPRENEUR UNTIDAR (RITMA)", rank: "Peserta", level: "Universitas" },
-    { year: 2026, name: "8th Gunadarma Industrial Engineering Fair (GIEF) 2026, Pameran Produk Inovasi Mahasiswa (sertifikat atas nama Tim Mahasiswa Informatika)", rank: "Peserta", level: "Universitas" },
-    { year: 2026, name: "Delegasi Utama Universitas Gunadarma, GEMASTIK 2026, Divisi Pengembangan Bisnis TIK", rank: "Delegasi Utama", level: "Nasional", url: "https://kemahasiswaan.gunadarma.ac.id/pengumuman-penetapan-delegasi-universitas-gunadarma-pada-gemastik-tahun-2026-hasil-seleksi-internal-gelombang-iii", src: "Kemahasiswaan Universitas Gunadarma", page: "/achievements/gemastik-2026/" },
+    { year: 2026, name: "SUBMIT IDEA 2026 — GDGoC Universitas Gunadarma · proyek Telusur Kali", rank: "Peserta", level: "Universitas", page: "/projects/telusur-kali/" },
+    { year: 2026, name: "STACK 2026 — GDGoC ITB · proyek BreathSafe", rank: "Semifinalis · Top 81 dari 689 tim", level: "Universitas", page: "/projects/breathsafe/", cert: "assets/certs/stack-2026.webp" },
+    { year: 2026, name: "BPC FISIPRENEUR UNTIDAR · proyek RITMA", rank: "Peserta", level: "Universitas" },
+    { year: 2026, name: "8th Gunadarma Industrial Engineering Fair (GIEF) 2026 — Pameran Produk Inovasi Mahasiswa (sertifikat atas nama Tim Mahasiswa Informatika)", rank: "Peserta", level: "Universitas" },
+    { year: 2026, name: "Delegasi Utama Universitas Gunadarma — GEMASTIK 2026, Divisi Pengembangan Bisnis TIK", rank: "Delegasi Utama", level: "Nasional", url: "https://kemahasiswaan.gunadarma.ac.id/pengumuman-penetapan-delegasi-universitas-gunadarma-pada-gemastik-tahun-2026-hasil-seleksi-internal-gelombang-iii", src: "Kemahasiswaan Universitas Gunadarma", page: "/achievements/gemastik-2026/" },
     { year: 2026, name: "International Canvas Business Competition (ICBC), Universitas Dian Nuswantoro", rank: "Top 4 (Juara Harapan 1)", level: "Internasional", url: "https://kemahasiswaan.gunadarma.ac.id/tim-mahasiswa-universitas-gunadarma-raih-juara-harapan-i-pada-international-canvas-business-competition-2026", src: "Kemahasiswaan Universitas Gunadarma", page: "/achievements/icbc-2026/" },
     { year: 2026, name: "Business Plan Competition HIMAMEN Universitas Gunadarma", rank: "Peserta", level: "Universitas" },
-    { year: 2026, name: "UG GBIC, diselenggarakan UGpreneurs", rank: "Peserta", level: "Universitas" },
-    { year: 2022, name: "Olimpiade Bahasa dan Sastra Indonesia, Liga Olimpiade", rank: "Medali Perak", level: "Olimpiade" },
-    { year: 2022, name: "Olimpiade Fisika, Telkom University Competition", rank: "Medali Perak", level: "Olimpiade" },
-    { year: 2022, name: "Olimpiade Fisika Nasional, Liga Olimpiade", rank: "Medali Perunggu", level: "Nasional" },
-    { year: 2021, name: "Olimpiade Fisika, Liga Olimpiade", rank: "Medali Emas", level: "Olimpiade" }
+    { year: 2026, name: "UG GBIC — diselenggarakan UGpreneurs", rank: "Peserta", level: "Universitas" },
+    { year: 2022, name: "Olimpiade Bahasa dan Sastra Indonesia — Liga Olimpiade", rank: "Medali Perak", level: "Olimpiade" },
+    { year: 2022, name: "Olimpiade Fisika — Telkom University Competition", rank: "Medali Perak", level: "Olimpiade" },
+    { year: 2022, name: "Olimpiade Fisika Nasional — Liga Olimpiade", rank: "Medali Perunggu", level: "Nasional" },
+    { year: 2021, name: "Olimpiade Fisika — Liga Olimpiade", rank: "Medali Emas", level: "Olimpiade" }
   ],
 
   /* ====== STAGE: pengalaman bicara, pitching, presentasi ======
@@ -294,19 +323,21 @@ window.CONTENT = {
     categories: ["Pitching & Competition", "Professional Presentation", "Event Participation", "Community Leadership"],
     intro: "Pitching, presenting, and showing up — documented with the original photos from each event.",
     items: [
+      /* Sesi mendatang: `upcoming: true` → badge + tidak dihitung di angka besar. `photo` boleh dihilangkan
+         (kartu menampilkan blok tanggal dari `date`). `cta` = tombol daftar. */
       { id: "ncd-team-formation", category: "Community Leadership",
         photo: "assets/ncd-team-formation-101.webp", poster: true,
         alt: "Poster NCD Learning Session 01: Team Formation 101 — From Strangers to One Team, pembicara Muhamad Fauzan Al Farikhi, Senin 16 November 2026 pukul 20.00–21.00 WIB, live via Discord",
         title: "NCD Learning Session — Team Formation 101",
         role: "Speaker — NCD (NEXA Community Development)",
-        meta: "Mon, Nov 16, 2026, 20.00–21.00 WIB, Live via Discord",
+        meta: "Mon, Nov 16, 2026 · 20.00–21.00 WIB · Live via Discord",
         desc: "Session on “Team Formation 101: From Strangers to One Team” — how to build an effective team from scratch: team chemistry and trust, understanding individual potential, assigning roles and responsibilities, communication and coordination, managing team conflicts, and an interactive team formation simulation.",
         status: null,
         skills: ["Leadership & Project Management", "Communication"] },
       { id: "icbc", category: "Pitching & Competition",
         title: "International Canvas Business Competition (ICBC) 2026",
         role: "Team Lead / Presenter — NEXA Tech Labs",
-        meta: "ICBC 2026, Universitas Dian Nuswantoro, April 25, 2026",
+        meta: "ICBC 2026 · Universitas Dian Nuswantoro · April 25, 2026",
         desc: "Presented NEXA-Sphere, an AI-SaaS concept for optimizing inventory and supply-chain operations for multi-outlet F&B businesses, as part of the International Canvas Business Competition 2026.",
         status: "Finalist · Top 4 (Juara Harapan 1)",
         source: { label: "Official announcement — Kemahasiswaan Universitas Gunadarma", url: "https://kemahasiswaan.gunadarma.ac.id/tim-mahasiswa-universitas-gunadarma-raih-juara-harapan-i-pada-international-canvas-business-competition-2026" },
@@ -315,7 +346,7 @@ window.CONTENT = {
       { id: "prudential", category: "Professional Presentation",
         title: "Agency Partner Briefing — Prudential Indonesia",
         role: "Agency Partner representative",
-        meta: "Prudential Indonesia, 2026",
+        meta: "Prudential Indonesia · 2026",
         desc: "Delivered a presentation in the “So, What Are You Waiting For?” session as an Agency Partner representative at Prudential Indonesia.",
         status: null,
         skills: ["Communication", "Business & Entrepreneurship"],
@@ -323,7 +354,7 @@ window.CONTENT = {
       { id: "gief", category: "Event Participation",
         title: "Gunadarma Industrial Engineering Fair (GIEF) 2026",
         role: "Participant",
-        meta: "GIEF 2026, Universitas Gunadarma, July 22–23, 2026",
+        meta: "GIEF 2026 · Universitas Gunadarma · July 22–23, 2026",
         desc: "Participated in the Gunadarma Industrial Engineering Fair 2026, with event documentation featuring the presentation and certificate associated with the event.",
         status: null,
         skills: ["Software Development", "Product Management"],
@@ -331,7 +362,7 @@ window.CONTENT = {
       { id: "ncd", category: "Community Leadership",
         title: "NCD Internal Presentation",
         role: "Founder & Vice Chairman I — NCD",
-        meta: "NEXA Community Development, Online, Internal",
+        meta: "NEXA Community Development · Online · Internal",
         desc: "Online internal presentation explaining NCD’s profile, goals, and activities to its members.",
         status: null,
         skills: ["Leadership & Project Management"],
@@ -370,40 +401,33 @@ window.CONTENT = {
   /* Galeri: `title` & `meta` tampil di bawah foto; klik "Read the story" membuka `desc`.
      Item video: isi `video`, `src` dipakai sebagai poster. */
   gallery: [
-    { src: "assets/pkm-pi-meet.webp", alt: "Lima orang di panggilan video, sebagian berpose dua jari", caption: "First online meeting for PKM-PI", size: "big",
-      title: "First online meeting for PKM-PI", meta: "Online, 24 December 2026",
-      desc: "Our first online meeting with a prospective partner for a PKM-PI proposal, the Student Creativity Program scheme for applying technology to a partner’s business. The partnership is not final yet, so the business and the people in this photo are not named." },
-    { src: "assets/ncd-team-formation-101.webp", alt: "Poster NCD Learning Session 01: Team Formation 101, pembicara Muhamad Fauzan Al Farikhi, 16 November 2026", caption: "Team Formation 101", size: "tall",
-      title: "NCD Learning Session: Team Formation 101", meta: "Speaker, 16 November 2026, live via Discord",
-      desc: "Session on building an effective team from scratch: chemistry and trust, individual potential, roles and responsibilities, coordination, and managing conflict." },
-    { src: "assets/flipchart.webp", alt: "Presentasi di depan flipchart dan layar “So what are you waiting for?”", caption: "Prudential partner briefing",
-      title: "So, What Are You Waiting For?", meta: "Agency Partner Briefing, Prudential Indonesia, 2026",
+    { src: "assets/pkm-pi-meet.webp", alt: "Lima orang di panggilan video, sebagian berpose dua jari", caption: "PKM-PI — First Meeting",
+      title: "PKM-PI — First Meeting", meta: "Online · December 24, 2026",
+      desc: "Our first online meeting with a prospective partner for a PKM-PI proposal, the Student Creativity Program scheme for applying technology to a partner’s business. The partnership is not final yet, so the business and the people are not named." },
+    { src: "assets/flipchart.webp", alt: "Presentasi di depan flipchart dan layar “So what are you waiting for?”", caption: "So, What Are You Waiting For?",
+      title: "So, What Are You Waiting For?", meta: "Agency Partner Briefing · Prudential Indonesia · 2026",
       desc: "Presentation documentation from the “So, What Are You Waiting For?” session, delivered as an Agency Partner representative at Prudential Indonesia." },
-    { src: "assets/stage.webp", alt: "Tim berjas almamater biru berdiri di depan layar presentasi pada acara final ICBC 2026", caption: "ICBC 2026 finalist presentation",
-      title: "ICBC 2026 finalist presentation", meta: "ICBC 2026, Universitas Dian Nuswantoro",
+    { src: "assets/stage.webp", alt: "Tim berjas almamater biru berdiri di depan layar presentasi pada acara final ICBC 2026", caption: "ICBC 2026 — Finalist Presentation",
+      title: "ICBC 2026 — Finalist Presentation", meta: "ICBC 2026 · Universitas Dian Nuswantoro",
       desc: "Team photo in alma mater jackets at the final presentation of the International Canvas Business Competition 2026, held on April 25, 2026 under the theme “Digital Business Ecosystem for Global Market Expansion.” Our team reached the finals." },
-    { src: "assets/certificate.webp", alt: "Foto bersama sambil memegang sertifikat GIEF 2026", caption: "GIEF 2026 certificate",
-      title: "GIEF 2026 certificate", meta: "GIEF 2026, Universitas Gunadarma, July 22–23, 2026",
+    { src: "assets/certificate.webp", alt: "Foto bersama sambil memegang sertifikat GIEF 2026", caption: "GIEF 2026 — Certificate",
+      title: "GIEF 2026 — Certificate", meta: "GIEF 2026 · Universitas Gunadarma · July 22–23, 2026",
       desc: "Holding the certificate from the 8th Gunadarma Industrial Engineering Fair 2026, a student exhibition of innovative products built on digital technology and standardization." },
-    { src: "assets/classroom.webp", alt: "Foto bersama peserta kursus Data Science di ruang kelas", caption: "Data science course",
-      title: "Data science course, Universitas Gunadarma", meta: "Fundamental of Data Science, May 25 – June 6, 2026",
+    { src: "assets/classroom.webp", alt: "Foto bersama peserta kursus Data Science di ruang kelas", caption: "Data Science Course — Universitas Gunadarma",
+      title: "Data Science Course — Universitas Gunadarma", meta: "Fundamental of Data Science · May 25 – June 6, 2026",
       desc: "Group photo with fellow participants of the Fundamental of Data Science course at Universitas Gunadarma. The material covered matrices, working with data in Python, NumPy and Pandas, and the data science methodology." },
-    { src: "assets/cafe.webp", alt: "Foto bersama anggota NCD di sebuah kafe", caption: "NCD community gathering",
+    { src: "assets/cafe.webp", alt: "Foto bersama anggota NCD di sebuah kafe", caption: "NCD Community Gathering",
       title: "NCD Community Gathering", meta: "NEXA Community Development",
       desc: "Group photo with NCD (NEXA Community Development) members at a café." },
-    { src: "assets/warteg-interview.webp", alt: "Berjabat tangan dengan pemilik warteg saat wawancara validasi ide", caption: "Interview with a warteg owner",
-      title: "Ground Truth", meta: "Idea validation, AI Innovation division",
+    { src: "assets/warteg-interview.webp", alt: "Berjabat tangan dengan pemilik warteg saat wawancara validasi ide", caption: "Ground Truth",
+      title: "Ground Truth", meta: "Idea validation · AI Innovation division",
       desc: "Interviewing a warteg owner face to face to validate the “Kompres” idea for the AI Innovation division — talking to real users before building." },
-    { src: "assets/icbc-pitch.webp", alt: "Tim berjas almamater biru presentasi di depan juri dengan penghitung waktu di layar", caption: "Pitching at ICBC 2026",
+    { src: "assets/icbc-pitch.webp", alt: "Tim berjas almamater biru presentasi di depan juri dengan penghitung waktu di layar", caption: "Live on the Floor",
       title: "Live on the Floor", meta: "ICBC 2026",
       desc: "Pitching in front of the judges at ICBC 2026, with the countdown timer running on the screen behind us." },
-    { src: "assets/video/icbc-reel-poster.webp", video: "assets/video/icbc-reel.mp4", alt: "Cuplikan video tim saat pitching di ICBC 2026", caption: "ICBC reel, 17 seconds",
-      size: "wide",
-      title: "ICBC, in motion", meta: "ICBC 2026, 17-second reel",
-      desc: "A short reel from ICBC 2026 — the team on stage during the pitching session." },
-    { src: "assets/ncd-online.webp", alt: "Tangkapan layar presentasi online NCD: slide “The People Behind NCD”", caption: "NCD internal presentation",
-      title: "NCD internal presentation", meta: "NEXA Community Development, online",
-      desc: "Online presentation explaining NCD’s profile, goals, and activities to its members." }
+    { src: "assets/video/icbc-reel-poster.webp", video: "assets/video/icbc-reel.mp4", alt: "Cuplikan video tim saat pitching di ICBC 2026", caption: "ICBC, in Motion",
+      title: "ICBC, in Motion", meta: "ICBC 2026 · 17-second reel",
+      desc: "A short reel from ICBC 2026 — the team on stage during the pitching session." }
   ],
 
 };

@@ -48,19 +48,19 @@ const UI = {
 };
 
 /* Peta peringkat / tingkat (nama kompetisi tetap memakai judul resmi) */
-const RANK_EN = { "Peserta": "Participant", "Delegasi Utama": "Main Delegate", "Medali Perak": "Silver Medal", "Medali Perunggu": "Bronze Medal", "Medali Emas": "Gold Medal", "Top 4 (Juara Harapan 1)": "Top 4 (Juara Harapan 1)", "Semifinalis": "Semifinalist", "Semifinalis, top 81 dari 689 tim": "Semifinalist, top 81 of 689 teams" };
+const RANK_EN = { "Peserta": "Participant", "Delegasi Utama": "Main Delegate", "Medali Perak": "Silver Medal", "Medali Perunggu": "Bronze Medal", "Medali Emas": "Gold Medal", "Top 4 (Juara Harapan 1)": "Top 4 (Juara Harapan 1)", "Semifinalis · Top 81 dari 689 tim": "Semifinalist · Top 81 of 689 teams" };
 const LEVEL_EN = { "Universitas": "University", "Nasional": "National", "Internasional": "International", "Olimpiade": "Olympiad" };
 const LEVEL_ID = { "Universitas": "Universitas", "Nasional": "Nasional", "Internasional": "Internasional", "Olimpiade": "Olimpiade" };
 const GROUP_EN = { "Kompetisi": "Competition", "Kursus": "Course", "Olimpiade": "Olympiad" };
 
 /* ---------- Terjemahan Indonesia: profil ---------- */
 const ID_PERSON = {
-  tagline: "Saya mengubah data yang berantakan menjadi keputusan yang bisa dijalankan.",
+  tagline: "Saya tidak hanya membangun teknologi. Saya membangun apa yang akan menjalankan masa depan.",
   roles: ["AI Enthusiast", "Data Explorer", "Researcher"],
   edu: "Mahasiswa Informatika · Semester 3 · Universitas Gunadarma · 2025–sekarang",
   bio: [
-    "Saya kuliah Informatika di Universitas Gunadarma dan menjalankan NEXA Tech Labs, yang saya dirikan. Pekerjaan saya ada di antara data science, perangkat lunak, dan produk.",
-    "Sebagian besar project saya berangkat dari masalah yang terlihat di Indonesia: sungai yang tercemar, udara yang dihirup pengemudi ojol, usaha makanan yang belanja stok pakai insting, mahasiswa yang kelewatan deadline. Saya cari datanya dulu, baru memutuskan apa yang layak dibangun."
+    "Saya mahasiswa Informatika Universitas Gunadarma, berkuliah sejak 2025 dan kini di semester 3, sekaligus founder dan antusias di bidang teknologi, dengan fokus pada Product Management, AI Engineering & Data Science, dan Software Development. Saya senang mengubah masalah yang rumit menjadi solusi praktis dengan memadukan rekayasa, pemikiran strategis, dan pemahaman mendalam tentang kebutuhan pengguna. Bagi saya, teknologi bukan sekadar menulis kode, tetapi menciptakan sesuatu yang bermakna, skalabel, dan berdampak.",
+    "Ambisi saya adalah membangun produk yang menyelesaikan masalah nyata, menciptakan nilai, dan mendorong batas. Dari bereksperimen dengan AI, mengembangkan produk perangkat lunak, hingga menjajaki peluang bisnis, saya percaya setiap proyek adalah langkah menuju sesuatu yang lebih besar. Saya tidak sekadar mengikuti masa depan, saya ikut membangunnya."
   ],
   skillLines: {
     ai: "Merancang dan membangun solusi berbasis AI dengan memadukan machine learning, analisis data, pemodelan prediktif, dan rekayasa perangkat lunak untuk menyelesaikan masalah nyata.",
@@ -69,6 +69,11 @@ const ID_PERSON = {
     business: "Mengidentifikasi peluang bisnis dan mengembangkan model berkelanjutan yang menciptakan nilai terukur.",
     leadership: "Memimpin tim kolaboratif, mengoordinasikan eksekusi, dan mengarahkan proyek menuju tujuan bersama."
   },
+  path: {
+    "Agency Business Partner · Financial Consulting": "Agency Business Partner · Financial Consulting",
+    "SMA, jurusan MIPA": "SMA, jurusan MIPA",
+    "Anggota OSIS · Divisi Acara": "Anggota OSIS · Divisi Acara"
+  },
   descShort: "Portofolio Muhamad Fauzan Al Farikhi, mahasiswa Informatika semester 3 Universitas Gunadarma dan pendiri NEXA Tech Labs. Top 4 ICBC 2026, delegasi GEMASTIK 2026."
 };
 
@@ -76,7 +81,7 @@ const ID_PERSON = {
 const ID_PROJECTS = {
   "telusur-kali": {
     cta: "Lihat detail project",
-    category: "Data lingkungan",
+    category: "Data lingkungan · Konsep aplikasi web",
     desc: "Konsep aplikasi web yang mengubah hasil uji rutin air sungai di DKI Jakarta menjadi satu daftar prioritas: titik mana dan parameter apa yang ditelusuri petugas lebih dulu.",
     problem: "Dinas Lingkungan Hidup (DLH) DKI Jakarta memantau 120 titik sungai dengan puluhan parameter, tetapi petugas tetap harus memutuskan mulai dari mana. Menelusuri sumber pencemar di lapangan juga berat: untuk Sungai Ciliwung saja, survei dengan 12 surveyor yang direncanakan 22 hari kerja menemukan 7.888 sumber pencemar.",
     solution: "Petugas mengunggah hasil uji rutin. Aplikasi menandai data yang tidak lengkap, memberi skor 0 sampai 1 pada setiap pasangan titik dan parameter, lalu menampilkan titik teratas di peta bersama titik lain di sungai yang sama untuk mencari ruas tempat pencemaran naik. Urutannya diperbarui setiap kali hasil uji baru diunggah.",
@@ -141,7 +146,7 @@ const ID_PROJECTS = {
     solution: "BreathSafe adalah modul sensor di masker pengendara yang terhubung kabel ke baterai di pinggang. Sensor PMS5003 dan blower 5 V mengambil sampel udara di dekat wajah; tiga LED menunjukkan pita PM2.5, LED merah saat berhenti di tempat aman mengingatkan untuk memeriksa masker, lalu aplikasi menampilkan kapan dan di mana paparan memuncak. Pengendara bisa berbagi ringkasan anonim (hanya waktu per pita) dengan kelompoknya.",
     role: "Anggota tim",
     stack: ["Progressive Web App Chrome di Android (Web Bluetooth)", "Sensor PM2.5 PMS5003", "Board nRF52840", "Sensor kelembapan AHT20", "Blower 5 V untuk pengambilan sampel udara"],
-    statusNote: "BreathSafe lolos ke semifinal STACK 2026 Hackathon oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), masuk top 81 dari 689 tim, dan berhenti di tahap itu. Nama timnya “mirja batagor phd”. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe.",
+    statusNote: "Semifinalis STACK 2026 Hackathon oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), masuk top 81 dari 689 tim. Perjalanannya berhenti di semifinal. Nama tim: “mirja batagor phd”. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe.",
     extra: [
       { title: "Catatan lapangan di balik masalah", label: "Eksploratif", items: ["Enam wawancara eksploratif pada Oktober 2026: lima pengemudi dan satu pekerja-mahasiswa", "Empat orang melaporkan iritasi mata akibat debu; empat orang berkendara 5–10 jam per hari", "Satu orang batuk hingga berhenti bekerja", "Cerita ini bersifat eksploratif dan tidak membuktikan prevalensi maupun sebab-akibat"] },
       { title: "Alur pengguna inti (desain)", label: "Desain", items: ["Tiga LED menyala tetap menunjukkan pita PM2.5 yang ditetapkan project", "Saat berhenti di tempat aman, LED merah meminta pengecekan masker", "Aplikasi menampilkan kapan dan di mana paparan memuncak, plus ringkasan pribadi akhir shift dalam bahasa Indonesia", "Opsional: ringkasan kelompok anonim untuk perencanaan cek masker (direncanakan; data sintetis di demo). Data lokasi tetap di ponsel pengendara"] },
@@ -340,7 +345,7 @@ const ARTICLES = [
         { h: "My role" },
         { p: "Team member, on team “mirja batagor phd”." },
         { h: "Status" },
-        { p: "BreathSafe reached the semifinals of the STACK 2026 Hackathon by GDGoC ITB (Case 2: Stronger Communities and Everyday Services), placing in the top 81 of 689 teams, and did not advance further. The hardware is not yet built or tested, and the images are concept renders, not photos of a prototype. Full details are on the [BreathSafe project page](/projects/breathsafe/)." }
+        { p: "BreathSafe reached the semifinal of the STACK 2026 Hackathon by GDGoC ITB (Case 2: Stronger Communities and Everyday Services), in the top 81 of 689 teams, and stopped there. The hardware is not yet built or tested, and the images are concept renders, not photos of a prototype. Full details are on the [BreathSafe project page](/projects/breathsafe/)." }
       ]
     },
     id: {
@@ -360,7 +365,7 @@ const ARTICLES = [
         { h: "Peran saya" },
         { p: "Anggota tim, pada tim “mirja batagor phd”." },
         { h: "Status" },
-        { p: "BreathSafe lolos ke semifinal STACK 2026 Hackathon oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), masuk top 81 dari 689 tim, dan berhenti di tahap itu. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe. Detail lengkap ada di [halaman project BreathSafe](/id/projects/breathsafe/)." }
+        { p: "BreathSafe lolos ke semifinal STACK 2026 Hackathon oleh GDGoC ITB (Case 2: Stronger Communities and Everyday Services), masuk top 81 dari 689 tim, dan berhenti di sana. Perangkat keras belum dibuat atau diuji, dan gambar yang tampil adalah render konsep, bukan foto prototipe. Detail lengkap ada di [halaman project BreathSafe](/id/projects/breathsafe/)." }
       ]
     }
   },
