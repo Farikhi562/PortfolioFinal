@@ -359,6 +359,7 @@ html.lock{overflow:hidden}
 .pv .pill{position:absolute;top:.75rem;left:.75rem;z-index:1}
 .pill{display:inline-flex;align-items:center;gap:.45rem;padding:.25rem .65rem;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--surface);color:var(--text);border:2px solid var(--border)}
 .pill i{width:.55rem;height:.55rem;border-radius:50%;background:#37C46A}
+.pill--completed i{background:#37c46a}
 .pill--ongoing i{background:var(--lime);box-shadow:0 0 0 2px var(--on-lime)}
 .pill--concept i,.pill--prototype i,.pill--progress i{background:transparent;border:2px dashed var(--violet)}
 .prj__txt{padding:1.1rem 1.2rem .9rem}

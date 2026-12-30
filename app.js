@@ -669,7 +669,10 @@
       tx.appendChild(el("p", "prj__desc", p.desc));
       main.appendChild(tx); card.appendChild(main);
       var act = el("div", "prj__act");
-      if (p.url) { var a = el("a", "prj__go"); a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("data-magnetic", "");
+      if (p.caseStudy) { var cs = el("a", "prj__go"); cs.href = "/projects/" + p.id + "/"; cs.setAttribute("data-magnetic", "");
+        cs.appendChild(el("span", null, p.cta)); var ar0 = el("b", null, "→"); ar0.setAttribute("aria-hidden", "true"); cs.appendChild(ar0); act.appendChild(cs);
+        var d0 = el("button", "prj__det", "Details"); d0.type = "button"; d0.addEventListener("click", function () { openProject(p, d0); }); act.appendChild(d0);
+      } else if (p.url) { var a = el("a", "prj__go"); a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("data-magnetic", "");
         a.appendChild(el("span", null, p.cta)); var ar = el("b", null, "↗"); ar.setAttribute("aria-hidden", "true"); a.appendChild(ar);
         a.setAttribute("aria-label", p.cta + " — " + p.name + " (tab baru)"); act.appendChild(a);
         var d = el("button", "prj__det", "Details"); d.type = "button"; d.addEventListener("click", function () { openProject(p, d); }); act.appendChild(d);

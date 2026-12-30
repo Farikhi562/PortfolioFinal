@@ -125,6 +125,16 @@ window.CONTENT = {
      status: "Live" | "Ongoing" | "Prototype" | "Concept". motif: ilustrasi vektor sederhana (BUKAN screenshot). tone: ink | cream | red.
      Ganti `thumb: "assets/projects/xxx.webp"` kalau sudah punya screenshot asli. */
   projects: [
+    { id: "customer-segmentation", name: "Customer Segmentation", category: "Data science · CRISP-DM · K-Means", status: "Completed", motif: "chart", tone: "ink", thumb: "assets/projects/customer-segmentation.webp", thumbRatio: "2/1", thumbAlt: "Diagram sebar 4.338 pelanggan menurut recency dan belanja dalam dua cluster", featured: true, caseStudy: true,
+      desc: "RFM analysis and K-Means on 4,338 customers, split into two segments so a shop can aim its promotions: one low-activity group, and one active group behind 85% of spend.",
+      url: null, cta: "View Case Study",
+      problem: "Shops hold many transactions but often do not know which customers buy often, spend the most, or have stopped coming back, so promotions go to everyone alike.",
+      solution: "Transaction history is cleaned and turned into Recency, Frequency, and Monetary features, then clustered with K-Means. Each of the two segments gets its own campaign ideas.",
+      role: "Data cleaning, RFM feature engineering, clustering, evaluation, and segment reporting",
+      stack: ["Python", "pandas", "scikit-learn", "matplotlib and seaborn", "joblib"],
+      statusNote: "Completed as a notebook analysis on the public UCI Online Retail dataset (a UK online retailer, 2010–2011). The campaign ideas have not been tested with a real shop.",
+      repo: null,
+      supports: ["AI Engineering & Data Science"] },
     { id: "telusur-kali", name: "Telusur Kali", category: "Environmental data · Web app concept", status: "Concept", motif: "chart", tone: "ink", thumb: "assets/projects/3d-telusur-kali.webp", thumbRatio: "2/1", thumbAlt: "Maket 3D ruas Sungai Angke dengan titik pantau ANK-1 dan ANK-2, serta garis kuning di ruas tempat BOD naik", featured: true,
       program: "SUBMIT IDEA 2026 — GDGoC Universitas Gunadarma",
       desc: "A web app concept that turns routine river water tests in DKI Jakarta into one priority list: which monitoring point, and which parameter, field officers should trace first.",

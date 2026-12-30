@@ -79,6 +79,11 @@ const ID_PERSON = {
 
 /* ---------- Terjemahan Indonesia: project ---------- */
 const ID_PROJECTS = {
+  "customer-segmentation": {
+    cta: "Lihat studi kasus",
+    category: "Data science · CRISP-DM · K-Means",
+    desc: "Analisis RFM dan K-Means pada 4.338 pelanggan, dibagi menjadi dua segmen agar toko bisa mengarahkan promo: satu kelompok aktivitas rendah, dan satu kelompok aktif di balik 85% total belanja."
+  },
   "telusur-kali": {
     cta: "Lihat detail project",
     category: "Data lingkungan · Konsep aplikasi web",

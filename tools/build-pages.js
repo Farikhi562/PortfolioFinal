@@ -10,6 +10,7 @@ const DRAFTS = process.argv.includes("--drafts");   // pratinjau makalah draft (
 global.window = {}; require(path.join(ROOT, "content.js"));
 const C = window.CONTENT, P = C.person;
 const D = require("./pages-data.js");
+const caseSegmentation = require("./case-segmentation.js");
 const { BASE, BUILD_DATE, UI } = D;
 const RESEARCH = (D.RESEARCH || []).filter(r => !r.draft || DRAFTS);
 const HAS_RESEARCH = RESEARCH.length > 0;
@@ -104,7 +105,7 @@ function layout(o) {
     (o.extraHead || "") +
     '<script type="application/ld+json">' + jsonld(ld[0]) + "</script>\n" +
     '<script>document.documentElement.className+=" js";try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>\n' +
-    '<link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/pages.css">\n</head>\n<body>\n' +
+    '<link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/pages.css">\n' + (o.css ? '<link rel="stylesheet" href="' + o.css + '">\n' : "") + '</head>\n<body>\n' +
     '<a class="skip" href="#main">' + esc(T.skip) + "</a>\n" +
     '<header class="pnav"><a class="pnav__mark" href="' + homeHref + '" aria-label="' + esc(T.portfolio) + ' — Muhamad Fauzan Al Farikhi">FA<span>.</span></a>' +
     '<nav class="pnav__links" aria-label="Primary">' + nav + '<a class="pnav__lang" href="' + url(alt, o.path === "/" ? "/" : o.path).replace(/^\/id\/\/$/, "/id/") + '" hreflang="' + alt + '" lang="' + alt + '" title="' + esc(T.langName) + '">' + esc(T.langShort) + '</a><button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Light mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' + "</nav></header>\n" +
@@ -191,8 +192,23 @@ function field(T, title, v) {
   return '<section class="fld"><h2>' + esc(title) + "</h2>" + (Array.isArray(v) ? "<ul>" + v.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "<p>" + esc(v) + "</p>") + "</section>";
 }
 
+/* ---------- Halaman case study (layout khusus) ---------- */
+function caseStudyPage(lang, p0) {
+  const T = UI[lang], p = projectView(p0, lang), pth = "/projects/" + p0.id + "/";
+  const ogKey = register(lang, pth, lang === "id" ? "Segmentasi Pelanggan" : p0.name, T.projects.toUpperCase() + " · " + (lang === "id" ? "STUDI KASUS" : "CASE STUDY"));
+  const desc = lang === "id" ? "Studi kasus segmentasi 4.338 pelanggan dengan CRISP-DM, RFM, dan K-Means: dua segmen, metrik evaluasi, grafik, dan strategi promo per kelompok."
+    : "Case study: segmenting 4,338 customers with CRISP-DM, RFM, and K-Means, with two segments, evaluation metrics, charts, and actions for each group.";
+  const ldo = [{ "@type": "CreativeWork", "@id": abs(lang, pth) + "#project", name: p0.name, description: desc, url: abs(lang, pth), inLanguage: lang, creator: personRef, image: BASE + "/" + p0.thumb, dateModified: "2026-12-30" }];
+  write((lang === "id" ? "id/" : "") + "projects/" + p0.id + "/index.html", layout({
+    lang, path: pth, title: (lang === "id" ? "Segmentasi Pelanggan | Project Fauzan Al Farikhi" : "Customer Segmentation | Project by Fauzan Al Farikhi"), desc, h1: p0.name, body: caseSegmentation(lang, esc), og: ogKey, ld: ldo, section: url(lang, "/projects/"),
+    css: "/case.css",
+    crumbs: [[T.home, lang === "id" ? "/id/" : "/"], [T.projects, url(lang, "/projects/")], [p.name, url(lang, pth)]]
+  })); track(pth);
+}
+
 /* ---------- Halaman project ---------- */
 function projectPage(lang, p0) {
+  if (p0.caseStudy) return caseStudyPage(lang, p0);
   const T = UI[lang], p = projectView(p0, lang), pth = "/projects/" + p0.id + "/";
   const X = (D.PROJECT_PAGES || {})[p0.id], xt = X ? X[lang] : {};
   const ogKey = register(lang, pth, p.name, T.projects.toUpperCase() + " · " + p0.status.toUpperCase());
@@ -223,7 +239,7 @@ function projectsHub(lang) {
   const T = UI[lang], pth = "/projects/";
   const ogKey = register(lang, pth, T.projects, "PORTFOLIO");
   const title = lang === "id" ? "Project | Muhamad Fauzan Al Farikhi" : "Projects | Muhamad Fauzan Al Farikhi";
-  const desc = lang === "id" ? "Daftar project Muhamad Fauzan Al Farikhi: platform web, data forecasting, SaaS kampus NEXA Campus, konsep AI-SaaS NEXA-Sphere, dan monitor PM2.5 BreathSafe." : "Projects by Muhamad Fauzan Al Farikhi: web platforms, data forecasting, the NEXA Campus SaaS, the NEXA-Sphere AI-SaaS concept, and the BreathSafe PM2.5 monitor.";
+  const desc = lang === "id" ? "Project Muhamad Fauzan Al Farikhi: segmentasi pelanggan, platform web, forecasting, NEXA Campus, konsep NEXA-Sphere, dan monitor PM2.5 BreathSafe." : "Projects by Muhamad Fauzan Al Farikhi: customer segmentation, web platforms, forecasting, NEXA Campus, NEXA-Sphere, and BreathSafe.";
   const items = C.projects.map(p0 => { const p = projectView(p0, lang); return '<li class="card"><p class="card__k">' + esc(p.category) + '</p><h2><a href="' + url(lang, "/projects/" + p0.id + "/") + '">' + esc(p0.name) + "</a></h2><p>" + esc(p.desc) + "</p><p class=\"card__f\">" + pill(p0, lang) + '<a href="' + url(lang, "/projects/" + p0.id + "/") + '">' + esc(T.details) + " →</a></p></li>"; }).join("");
   const body = '<section class="pg"><header class="ph"><p class="ph__k">' + esc(T.portfolio) + "</p><h1>" + esc(T.projects) + '</h1><p class="ph__lede">' + esc(lang === "id" ? "Project yang sudah live, konsep yang sedang dikembangkan, dan prototipe — dengan status yang ditulis apa adanya." : "Live projects, concepts in development, and prototypes, with status stated as it is.") + '</p></header><div class="pc"><ul class="cards">' + items + "</ul></div></section>";
   write((lang === "id" ? "id/" : "") + "projects/index.html", layout({ lang, path: pth, title, desc, h1: T.projects, body, og: ogKey, section: url(lang, pth),

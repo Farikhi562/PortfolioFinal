@@ -5,6 +5,11 @@
   "title": "Projects"
  },
  {
+  "key": "en-projects-customer-segmentation",
+  "kicker": "PROJECTS · CASE STUDY",
+  "title": "Customer Segmentation"
+ },
+ {
   "key": "en-projects-telusur-kali",
   "kicker": "PROJECTS · CONCEPT",
   "title": "Telusur Kali"
@@ -78,6 +83,11 @@
   "key": "id-projects",
   "kicker": "PORTFOLIO",
   "title": "Project"
+ },
+ {
+  "key": "id-projects-customer-segmentation",
+  "kicker": "PROJECT · STUDI KASUS",
+  "title": "Segmentasi Pelanggan"
  },
  {
   "key": "id-projects-telusur-kali",

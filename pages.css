@@ -104,7 +104,7 @@ h1,h2,h3,p,ul,ol,dl,figure{margin:0}
 /* pill */
 .pill{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600;color:var(--cream)}
 .pill i{width:.55rem;height:.55rem;border-radius:50%;background:var(--grey)}
-.pill--live i{background:#37c46a}.pill--ongoing i,.pill--progress i{background:var(--red)}.pill--prototype i{background:#e8b13a}.pill--concept i{background:transparent;border:2px dashed var(--violet)}
+.pill--live i,.pill--completed i{background:#37c46a}.pill--ongoing i,.pill--progress i{background:var(--red)}.pill--prototype i{background:#e8b13a}.pill--concept i{background:transparent;border:2px dashed var(--violet)}
 .pc .pill{color:var(--ink)}
 
 /* facts */
