@@ -216,7 +216,7 @@ module.exports = function caseSegmentation(lang, esc) {
     t.impact.map(x => '<li class="cs-card" data-rv><h3>' + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p></li>").join("") + "</ul>" +
     '<div class="cs-grid cs-grid--lim"><div class="cs-limits" data-rv><h3>' + esc(t.limH) + "</h3><ul>" + t.lim.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" +
     '<div data-rv><h3>' + esc(t.role) + "</h3><p>" + esc(t.roleT) + "</p><h3>" + esc(t.tools) + '</h3><ul class="chips">' + ["Python", "pandas", "scikit-learn", "matplotlib", "seaborn", "joblib"].map(x => "<li>" + x + "</li>").join("") + "</ul>" +
-    '<p class="cs-src"><a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">' + esc(t.data) + "</a></p></div></div></section>";
+    '<p class="cs-src"><a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">' + esc(t.data) + '</a></p><p class="cs-src"><a href="https://github.com/Farikhi562/retail-sales-rfm-analysis" target="_blank" rel="noopener">' + esc(lang === "id" ? "Repo terkait: dashboard penjualan dengan skor RFM berbasis aturan (tanpa K-Means)" : "Related repository: sales dashboard with rule-based RFM scoring (no K-Means)") + "</a></p></div></div></section>";
 
   /* ---- next ---- */
   const pre = lang === "id" ? "/id" : "";
